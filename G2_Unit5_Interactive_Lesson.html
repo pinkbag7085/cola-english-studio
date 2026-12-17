@@ -752,14 +752,24 @@ function clearAllTimers() {
   activeTimers = [];
 }
 
+window._activeUtterance = null;
+
 function stopAllAudioAndTimers() {
   playbackToken++;
   clearAllTimers();
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  let wasBusy = false;
+  if ('speechSynthesis' in window) {
+    wasBusy = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+    if (wasBusy) window.speechSynthesis.cancel();
+  }
+  window._activeUtterance = null;
   const dot = document.getElementById('waveDot');
   if (dot) dot.classList.remove('live');
   const eb = document.getElementById('echoBadge');
   if (eb) eb.classList.remove('show');
+  const ib = document.getElementById('sectionIntroBox');
+  if (ib) ib.style.boxShadow = '';
+  return wasBusy;
 }
 
 function getPreferredVoice(lang) {
@@ -787,6 +797,7 @@ function speakOnce(text, token, onEnd) {
     return;
   }
   const u = new SpeechSynthesisUtterance(text);
+  window._activeUtterance = u; // Prevent Chrome/Safari GC mid-speech
   u.lang = speechAccent;
   u.rate = speechRate;
   u.pitch = 1.02;
@@ -808,7 +819,7 @@ function speakOnce(text, token, onEnd) {
 }
 
 function speakChunked(chunks, onDone) {
-  stopAllAudioAndTimers();
+  const wasBusy = stopAllAudioAndTimers();
   const myToken = playbackToken;
   let i = 0;
   function next() {
@@ -819,8 +830,12 @@ function speakChunked(chunks, onDone) {
       activeTimers.push(setTimeout(next, 480));
     });
   }
-  // Brief 60ms settle after cancel() so iPad Safari/Chrome never drops Chunk 0!
-  activeTimers.push(setTimeout(next, 60));
+  // Speak synchronously on idle user-tap so iPad Safari preserves gesture activation!
+  if (wasBusy) {
+    activeTimers.push(setTimeout(next, 60));
+  } else {
+    next();
+  }
 }
 
 function runEchoCountdown(seconds, token, onDone) {
@@ -905,10 +920,13 @@ const slides = [
       speech: 'Welcome to Video Lesson! Tap Play Lesson, listen as each box lights up, echo the key sentence, and answer the Quick Check at the bottom. Your goal is to finish all 8 slides!'
     },
     beats: [
-      { id: 's1-b0', chunks: ['Look at line one!', 'Every month is a proper noun.', 'So it ALWAYS starts with a capital letter.'], echo: false },
-      { id: 's1-b1', chunks: ['March, April, and May are spring months.', 'June, July, and August are hot summer months.'], echo: false },
-      { id: 's1-b2', chunks: ['September, October, and November are autumn months.', 'December, January, and February are cold winter months.'], echo: false },
-      { id: 's1-b3', chunks: ['Listen and echo:', 'My birthday is in March.'], echo: true }
+      { id: 's1-b0', chunks: ['Tap any month to hear it!', 'Every month is a proper noun, so it always starts with a capital letter.'], echo: false },
+      { id: 's1-b1', chunks: ['Spring:', 'March, April, and May are spring months.'], echo: false },
+      { id: 's1-b2', chunks: ['Summer:', 'June, July, and August are hot summer months.'], echo: false },
+      { id: 's1-b3', chunks: ['Autumn:', 'September, October, and November are autumn months.'], echo: false },
+      { id: 's1-b4', chunks: ['Winter:', 'December, January, and February are cold winter months.'], echo: false },
+      { id: 's1-b5', chunks: ['Listen and echo sentence one:', 'My birthday is in March.'], echo: true },
+      { id: 's1-b5', chunks: ['Listen and echo sentence two:', 'Summer is hot, but winter is cold.'], echo: true }
     ],
     quickCheck: {
       prompt: 'Quick Listen Check: Which word MUST start with a capital letter inside a sentence?',
@@ -927,21 +945,21 @@ const slides = [
           <h3>🌸 spring</h3>
           ${chip('March')} ${chip('April')} ${chip('May')}
         </div>
-        <div class="season-box season-summer beat-card">
+        <div class="season-box season-summer beat-card" id="s1-b2">
           <h3>☀️ summer</h3>
           ${chip('June')} ${chip('July')} ${chip('August')}
         </div>
-        <div class="season-box season-autumn beat-card" id="s1-b2">
+        <div class="season-box season-autumn beat-card" id="s1-b3">
           <h3>🍂 autumn</h3>
           ${chip('September')} ${chip('October')} ${chip('November')}
         </div>
-        <div class="season-box season-winter beat-card">
+        <div class="season-box season-winter beat-card" id="s1-b4">
           <h3>❄️ winter</h3>
           ${chip('December')} ${chip('January')} ${chip('February')}
         </div>
       </div>
-      <div class="beat-card" id="s1-b3">
-        <strong>Echo Sentence:</strong>
+      <div class="beat-card" id="s1-b5">
+        <strong>Echo Sentences:</strong>
         ${chip('My birthday is in March.', 'My birthday is in March.', 'good')}
         ${chip('Summer is hot, but winter is cold.', 'Summer is hot, but winter is cold.', 'good')}
       </div>
@@ -952,9 +970,9 @@ const slides = [
     booster: false,
     title: 'Tricky Ordinals & Days in Each Month',
     beats: [
-      { id: 's2-b0', chunks: ['For dates, watch the special endings:', 'first, second, third...', 'twenty-first, twenty-second, thirty-first.'], echo: true },
+      { id: 's2-b0', chunks: ['Special endings: first, second, third, twenty-first, twenty-second, thirty-first.', 'Watch the trap: third is 3 R D, and twenty-second is 22 N D!'], echo: true },
       { id: 's2-b1', chunks: ['Watch these spelling traps:', 'fifth, eighth, ninth, and twelfth!'], echo: false },
-      { id: 's2-b2', chunks: ['Thirty days has September, April, June, and November.', 'February has twenty-eight days, or twenty-nine in a leap year!'], echo: false }
+      { id: 's2-b2', chunks: ['Thirty days has September, April, June, and November.', 'February has twenty-eight or twenty-nine days. All the rest have thirty-one!'], echo: false }
     ],
     quickCheck: {
       prompt: 'Quick Listen Check: How do we write January 22?',
@@ -1110,7 +1128,8 @@ const slides = [
     beats: [
       { id: 's6-b0', chunks: ['Booster three! Look at this two-part prompt:', 'How old is Leo, and when is his birthday?'], echo: false },
       { id: 's6-b1', chunks: ['Never mash them together like He birthday is 8 years old!', 'Split them into two clean sentences.'], echo: false },
-      { id: 's6-b2', chunks: ['Listen and echo:', 'He is eight years old.', 'His birthday is on December twenty-fifth.'], echo: true },
+      { id: 's6-b2', chunks: ['Listen and echo sentence one:', 'He is eight years old.'], echo: true },
+      { id: 's6-b2', chunks: ['Listen and echo sentence two:', 'His birthday is on December twenty-fifth.'], echo: true },
       { id: 's6-b3', chunks: ['Same for calendar answers!', 'No, it isn\'t. It is May fourteenth.'], echo: true }
     ],
     quickCheck: {
@@ -1212,14 +1231,25 @@ let qcWrongCounts = {}; // slideIdx -> count (for 2-miss subtle Chinese hint!)
 function renderIntroBanner(text, goal, speech) {
   const safe = speech.replace(/'/g, "\\'");
   return `
-    <div class="section-intro">
+    <div class="section-intro" id="sectionIntroBox">
       <div>
         <div>${text}</div>
         <span class="goal-tag">${goal}</span>
       </div>
-      <button class="mini-pill" onclick="speakChunked(['${safe}'])">🔊 Hear Guide</button>
+      <button class="mini-pill" onclick="speakIntro('${safe}')">🔊 Hear section introduction first</button>
     </div>
   `;
+}
+
+function speakIntro(text) {
+  const box = document.getElementById('sectionIntroBox');
+  document.querySelectorAll('.beat-card').forEach(el => el.classList.remove('speaking', 'warn-speaking'));
+  if (box) box.style.boxShadow = '0 0 0 3px rgba(79, 99, 210, 0.28)';
+  const sub = document.getElementById('subtitleText');
+  if (sub) sub.textContent = text;
+  speakChunked([text], () => {
+    if (box) box.style.boxShadow = '';
+  });
 }
 
 function renderDots() {
@@ -1318,7 +1348,7 @@ function highlightBeat(beatId, isBooster) {
 }
 
 function playSlideChunks(slideIndex, keepAuto) {
-  stopAllAudioAndTimers();
+  const wasBusy = stopAllAudioAndTimers();
   const myToken = playbackToken;
   const s = slides[slideIndex];
   let bIdx = 0;
@@ -1368,8 +1398,12 @@ function playSlideChunks(slideIndex, keepAuto) {
     }
     runChunk();
   }
-  // 60ms settle after cancel() guarantees Beat 0 / Line 1 ALWAYS plays first!
-  activeTimers.push(setTimeout(runBeat, 60));
+  // Start synchronously when idle so iPad Safari never drops Line 1!
+  if (wasBusy) {
+    activeTimers.push(setTimeout(runBeat, 60));
+  } else {
+    runBeat();
+  }
 }
 
 function updatePlayBtn() {
