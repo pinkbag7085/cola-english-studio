@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cola U5 Studio">
+<title>Cola G2 Unit 5 — Interactive Video & Grammar Studio</title>
+<style>
+  :root {
+    --bg: #FDFBF7;
+    --card: #FFFDF9;
+    --surface: #F8F4EA;
+    --ink: #2C2A25;
+    --muted: #665F54;
+    --border: #E6DEC8;
+    --primary: #4F63D2;
+    --primary-soft: #EEF1FC;
+    --primary-border: #C7D1F7;
+    --accent: #C77D1F;
+    --accent-soft: #FDF5E6;
+    --accent-border: #EDD4A4;
+    --success: #2F855A;
+    --success-bg: #EEF8F2;
+    --success-border: #B7E1C8;
+    --danger: #C53030;
+    --danger-bg: #FDF2F2;
+    --danger-border: #F2B8B5;
+    --radius: 18px;
+    --shadow: 0 6px 18px rgba(92, 77, 50, 0.07);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .app {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px 14px 28px;
+  }
+
+  /* Top Bar */
+  .topbar {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--primary-soft);
+    border: 2px solid var(--primary-border);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .brand h1 { font-size: 18px; margin: 0; line-height: 1.2; }
+  .brand p { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+
+  .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab-btn {
+    min-height: 44px;
+    padding: 7px 15px;
+    border-radius: 13px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+  }
+  .tab-btn.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 3px 10px rgba(79, 99, 210, 0.14);
+  }
+
+  /* Audio Control Strip */
+  .audio-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1.5px solid var(--border);
+  }
+  .ctrl-pill-group { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .strip-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-right: 2px; }
+  .mini-pill {
+    min-height: 36px;
+    padding: 4px 11px;
+    border-radius: 10px;
+    border: 1.8px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-pill.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .mini-pill.echo-on {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success);
+  }
+  .star-pill {
+    min-height: 36px;
+    padding: 4px 12px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1.8px solid var(--accent-border);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Section Quick Intro Banner (4) */
+  .section-intro {
+    background: var(--primary-soft);
+    border: 1.8px solid var(--primary-border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .section-intro .goal-tag {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid var(--primary-border);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  /* Panels */
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  /* Video Slide Stage */
+  .stage-shell {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .stage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .slide-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-soft);
+    border: 1.5px solid var(--primary-border);
+    color: var(--primary);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .slide-badge.booster {
+    background: #FEF3EA;
+    border-color: #F4C49F;
+    color: #B45309;
+  }
+  .slide-title { font-size: 19px; font-weight: 800; margin: 4px 0 0; }
+  .stage-body { padding: 15px 18px; min-height: 340px; }
+
+  /* Beat Cards */
+  .beat-card {
+    background: #FFFEFA;
+    border: 1.8px solid var(--border);
+    border-radius: 15px;
+    padding: 11px 14px;
+    transition: all 0.22s ease;
+  }
+  .beat-card.speaking {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 3px rgba(79, 99, 210, 0.14);
+  }
+  .beat-card.warn-speaking {
+    border-color: #D97706;
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+  }
+
+  /* Speak Chips */
+  .speak-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 42px;
+    padding: 6px 12px;
+    margin: 3px;
+    border-radius: 11px;
+    border: 1.8px solid var(--primary-border);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .speak-chip:active { transform: scale(0.96); background: var(--primary-soft); }
+  .speak-chip.good { border-color: var(--success-border); background: var(--success-bg); color: var(--success); }
+  .speak-chip.amber { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+  .rime-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    background: rgba(255,255,255,0.85);
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) {
+    .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .season-box { border-radius: 14px; padding: 11px; border: 1.8px solid var(--border); }
+  .season-box h3 { margin: 0 0 6px; font-size: 15.5px; }
+  .season-spring { background: #F4FBF6; border-color: #B7E1C8; }
+  .season-summer { background: #FEF9EC; border-color: #EED59F; }
+  .season-autumn { background: #FEF4EC; border-color: #F2C9A8; }
+  .season-winter { background: #F2F7FD; border-color: #BCD3F2; }
+
+  .rule-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    border: 1.5px solid transparent;
+  }
+  .hl-blue { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); padding: 1px 7px; border-radius: 7px; font-weight: 800; }
+  .hl-green { background: var(--success-bg); color: var(--success); border-color: var(--success-border); padding: 1px 7px; border-radius: 7px; font-weight: 800; }
+  .hl-red { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); padding: 1px 7px; border-radius: 7px; font-weight: 800; text-decoration: line-through; }
+  .hl-amber { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); padding: 1px 7px; border-radius: 7px; font-weight: 800; }
+
+  /* Quick Listen Check */
+  .quick-check {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 15px;
+    border: 2px dashed var(--accent-border);
+    background: var(--accent-soft);
+    transition: all 0.2s ease;
+  }
+  .quick-check.ready {
+    border-style: solid;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(199, 125, 31, 0.14);
+  }
+  .quick-check.solved {
+    border-style: solid;
+    border-color: var(--success-border);
+    background: var(--success-bg);
+  }
+  .qc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .qc-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .qc-btn {
+    min-height: 44px;
+    padding: 7px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .qc-btn.ok { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .qc-btn.no { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+  .qc-msg { margin-top: 8px; font-size: 14px; font-weight: 700; }
+
+  /* Subtitle + Echo Bar */
+  .subtitle-bar {
+    background: #3B372E;
+    color: #FDFBF7;
+    padding: 11px 16px;
+    font-size: 15.5px;
+    font-weight: 600;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sub-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; }
+  .wave-dot { width: 11px; height: 11px; border-radius: 50%; background: #A3B5F7; flex-shrink: 0; }
+  .wave-dot.live { background: #68D391; animation: pulse 0.85s infinite; }
+  .echo-badge {
+    display: none;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #F6E05E;
+    color: #3B372E;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .echo-badge.show { display: inline-flex; align-items: center; gap: 5px; }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: 0.55; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Player Bar */
+  .player-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 16px;
+    background: var(--surface);
+    border-top: 2px solid var(--border);
+  }
+  .ctrl-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ctrl-btn {
+    min-height: 46px;
+    min-width: 46px;
+    padding: 7px 15px;
+    border-radius: 13px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .ctrl-btn.play-main { background: #5B6EE1; border-color: #4F63D2; color: #fff; min-width: 136px; }
+  .ctrl-btn.skip-btn { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+  .ctrl-btn.next-green { background: #38A169; border-color: #2F855A; color: #fff; }
+  .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .progress-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .dot-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .dot-btn.done { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+
+  /* Arcade Cards */
+  .arcade-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .train-prompt {
+    background: var(--surface);
+    border: 1.8px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .train-track {
+    min-height: 78px;
+    border: 2.5px dashed #CBBFA3;
+    border-radius: 15px;
+    padding: 11px;
+    background: #FFFEFA;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .train-track.ok { border-color: var(--success); background: var(--success-bg); }
+  .train-track.err { border-color: var(--danger); background: var(--danger-bg); }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 11px;
+    background: var(--accent-soft);
+    border: 1.8px solid var(--accent-border);
+    border-radius: 15px;
+    margin-bottom: 12px;
+  }
+  .tile-btn {
+    min-height: 46px;
+    padding: 7px 15px;
+    border-radius: 12px;
+    border: 2px solid var(--primary-border);
+    background: #fff;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--primary-border);
+  }
+  .tile-btn:active { transform: translateY(2px); box-shadow: none; }
+  .tile-btn.used { opacity: 0.28; pointer-events: none; }
+  .tile-btn.placed {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 2px 0 var(--primary-border);
+  }
+  .cops-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .cops-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+  }
+  .cops-pill.checked { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+
+  /* Boss Quiz */
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .q-pill {
+    min-width: 44px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1.8px solid var(--border);
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .q-pill.curr { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .q-pill.ok { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+  .q-pill.skipped { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .q-pill.wrong-once { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
+
+  .quiz-option {
+    width: 100%;
+    text-align: left;
+    min-height: 52px;
+    padding: 11px 15px;
+    margin-bottom: 9px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .quiz-option.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .quiz-option.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+  /* Feedback + Subtle 2-Miss Chinese Hint */
+  .feedback-box {
+    position: relative;
+    border-radius: 14px;
+    padding: 12px 15px 14px;
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-top: 10px;
+    display: none;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.good { background: var(--success-bg); border: 1.8px solid var(--success-border); color: var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); border: 1.8px solid var(--danger-border); color: var(--danger); }
+
+  .zh-hint-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+  }
+  .zh-subtle-link {
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #9e9689;
+    opacity: 0.62;
+    cursor: pointer;
+    text-decoration: underline dotted #c2b9aa;
+  }
+  .zh-subtle-link:hover, .zh-subtle-link:active { opacity: 0.92; }
+  .zh-hint-body {
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: rgba(255, 253, 249, 0.92);
+    border: 1px solid var(--border);
+    color: #4A453B;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: none;
+  }
+  .zh-hint-body.open { display: block; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP NAVIGATION + AUDIO CONTROL BAR -->
+  <header class="topbar">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-icon">U5</div>
+        <div>
+          <h1>Cola G2 Unit 5 Interactive Studio</h1>
+          <p>Chunked Audio &amp; Echo Method &bull; Quick Checks &bull; Sentence Train &bull; Boss Quiz</p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Activity Modes">
+        <button class="tab-btn active" onclick="switchMode('slides')" id="tab-slides">🎬 Video Lesson</button>
+        <button class="tab-btn" onclick="switchMode('train')" id="tab-train">🚂 Sentence Train</button>
+        <button class="tab-btn" onclick="switchMode('quiz')" id="tab-quiz">🕵️ Boss Quiz</button>
+      </nav>
+    </div>
+
+    <div class="audio-strip">
+      <div class="ctrl-pill-group">
+        <span class="strip-label">ACCENT:</span>
+        <button class="mini-pill active" id="acc-us" onclick="setAccent('en-US')">🇺🇸 US</button>
+        <button class="mini-pill" id="acc-uk" onclick="setAccent('en-GB')">🇬🇧 UK</button>
+      </div>
+
+      <div class="ctrl-pill-group">
+        <span class="strip-label">SPEED:</span>
+        <button class="mini-pill" id="spd-07" onclick="setSpeed(0.7)">🐢 0.7x</button>
+        <button class="mini-pill active" id="spd-085" onclick="setSpeed(0.85)">🚶 0.85x</button>
+        <button class="mini-pill" id="spd-10" onclick="setSpeed(1.0)">🐇 1.0x</button>
+      </div>
+
+      <div class="ctrl-pill-group">
+        <button class="mini-pill echo-on" id="echoBtn" onclick="toggleEcho()">👂 Echo Pause (3s): ON</button>
+        <div class="star-pill">⭐ <span id="starCount">0</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MODE 1: VIDEO LESSON -->
+  <section id="view-slides" class="view-panel active">
+    <div class="stage-shell">
+      <div class="stage-header">
+        <div>
+          <span class="slide-badge" id="slideBadge">Unit 5 Lesson</span>
+          <h2 class="slide-title" id="slideTitle">Loading...</h2>
+        </div>
+        <button class="ctrl-btn" onclick="playSlideChunks(currentSlide, false)" style="min-height:42px; font-size:14px;">🔊 Hear This Slide</button>
+      </div>
+
+      <div class="stage-body" id="slideContent"></div>
+
+      <div class="subtitle-bar">
+        <div class="sub-left">
+          <div class="wave-dot" id="waveDot"></div>
+          <div id="subtitleText">Tap "Play Lesson" to listen with chunked pauses &amp; Echo Method, then answer the Quick Check!</div>
+        </div>
+        <div class="echo-badge" id="echoBadge">👂 Echo... 3</div>
+      </div>
+
+      <div class="player-bar">
+        <div class="ctrl-group">
+          <button class="ctrl-btn" id="prevSlideBtn" onclick="goSlide(currentSlide - 1)">⏮ Prev</button>
+          <button class="ctrl-btn play-main" id="playBtn" onclick="toggleAutoPlay()">▶ Play Lesson</button>
+          <button class="ctrl-btn" onclick="playSlideChunks(currentSlide, false)">🔁 Replay</button>
+          <button class="ctrl-btn" id="nextSlideBtn" onclick="goSlide(currentSlide + 1)">Next ⏭</button>
+        </div>
+        <div class="progress-dots" id="slideDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 2: SENTENCE TRAIN LAB -->
+  <section id="view-train" class="view-panel">
+    <div class="arcade-card">
+      <div id="trainIntroSlot"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <span class="slide-badge booster">🚂 Sentence Train Lab</span>
+          <h2 style="margin:5px 0 0; font-size:19px;">Tap the word tiles in order to build a 100% correct sentence!</h2>
+        </div>
+        <div style="font-weight:800; color:var(--muted);" id="trainProgress">Level 1 / 6</div>
+      </div>
+
+      <div class="train-prompt">
+        <div>
+          <div style="font-size:12.5px; font-weight:800; color:var(--primary); text-transform:uppercase;" id="trainTag">Mission</div>
+          <div style="font-size:17.5px; font-weight:800; margin-top:2px;" id="trainQuestion"></div>
+        </div>
+        <button class="ctrl-btn" onclick="speakChunked([trainLevels[trainIdx].promptSpeech])" style="min-height:42px;">🔊 Hear Mission</button>
+      </div>
+
+      <div class="cops-strip">
+        <span class="cops-pill" id="cops-c">C: Capital Start</span>
+        <span class="cops-pill" id="cops-o">O: Right Order</span>
+        <span class="cops-pill" id="cops-p">P: Punctuation (. ? ,)</span>
+        <span class="cops-pill" id="cops-s">S: Subject + Verb Match</span>
+      </div>
+
+      <div class="train-track" id="trainTrack"></div>
+      <div class="word-bank" id="wordBank"></div>
+
+      <div class="ctrl-group">
+        <button class="ctrl-btn play-main" onclick="checkTrain()">✅ Check Sentence</button>
+        <button class="ctrl-btn" onclick="resetTrain()">🧹 Clear</button>
+        <button class="ctrl-btn next-green" id="nextTrainBtn" onclick="nextTrain()" style="display:none;">Next Level ⏭</button>
+      </div>
+
+      <div class="feedback-box" id="trainFeedback"></div>
+    </div>
+  </section>
+
+  <!-- MODE 3: BOSS QUIZ & REPAIR LAB -->
+  <section id="view-quiz" class="view-panel">
+    <div class="arcade-card">
+      <div id="quizIntroSlot"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <span class="slide-badge booster">🕵️ Boss Quiz &amp; Error Repair Lab</span>
+          <h2 style="margin:5px 0 0; font-size:19px;" id="quizCategory">Grammar Challenge</h2>
+        </div>
+        <div style="font-weight:800; color:var(--muted);" id="quizProgress">Question 1 / 10</div>
+      </div>
+
+      <div class="nav-pills" id="quizNavPills"></div>
+
+      <div id="quizActiveArea">
+        <div class="train-prompt">
+          <div style="font-size:18px; font-weight:800;" id="quizPrompt"></div>
+          <button class="ctrl-btn" onclick="speakChunked([quizActive[quizIdx].speech])" style="min-height:42px;">🔊 Read Aloud</button>
+        </div>
+
+        <div id="quizOptions"></div>
+        <div class="feedback-box" id="quizFeedback"></div>
+
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between;">
+          <div class="ctrl-group">
+            <button class="ctrl-btn skip-btn" id="skipQuizBtn" onclick="skipQuizQuestion()">⏭ Skip (Come Back Later)</button>
+          </div>
+          <div class="ctrl-group">
+            <button class="ctrl-btn next-green" id="nextQuizBtn" onclick="nextQuiz()" style="display:none;">Next Question ⏭</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizSummaryArea" style="display:none;"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// ================= AUDIO & ECHO METHOD ENGINE (with playbackToken anti-skip guard) =================
+let speechRate = 0.85;
+let speechAccent = 'en-US';
+let echoEnabled = true;
+let autoPlaying = false;
+let activeTimers = [];
+let playbackToken = 0; // Increments on every stop/switch so stale Safari/Chrome onerror never skips Line 1!
+let stars = 0;
+
+function clearAllTimers() {
+  activeTimers.forEach(t => clearTimeout(t));
+  activeTimers = [];
+}
+
+function stopAllAudioAndTimers() {
+  playbackToken++;
+  clearAllTimers();
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const dot = document.getElementById('waveDot');
+  if (dot) dot.classList.remove('live');
+  const eb = document.getElementById('echoBadge');
+  if (eb) eb.classList.remove('show');
+}
+
+function getPreferredVoice(lang) {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return null;
+  if (lang === 'en-GB') {
+    return voices.find(v => /Daniel|Kate|Serena|Martha|Google UK English/i.test(v.name) && v.lang.startsWith('en-GB')) ||
+           voices.find(v => v.lang.startsWith('en-GB')) ||
+           voices.find(v => v.lang.startsWith('en'));
+  }
+  return voices.find(v => /Samantha|Alex|Nicky|Aaron|Google US English/i.test(v.name) && v.lang.startsWith('en-US')) ||
+         voices.find(v => v.lang === 'en-US') ||
+         voices.find(v => v.lang.startsWith('en'));
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+function speakOnce(text, token, onEnd) {
+  if (token !== playbackToken) return;
+  if (!('speechSynthesis' in window)) {
+    activeTimers.push(setTimeout(() => { if (token === playbackToken && onEnd) onEnd(); }, 1200));
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = speechAccent;
+  u.rate = speechRate;
+  u.pitch = 1.02;
+  const voice = getPreferredVoice(speechAccent);
+  if (voice) u.voice = voice;
+  const dot = document.getElementById('waveDot');
+  u.onstart = () => { if (token === playbackToken && dot) dot.classList.add('live'); };
+  u.onend = () => {
+    if (token !== playbackToken) return;
+    if (dot) dot.classList.remove('live');
+    if (onEnd) onEnd();
+  };
+  u.onerror = () => {
+    if (token !== playbackToken) return;
+    if (dot) dot.classList.remove('live');
+    if (onEnd) onEnd();
+  };
+  window.speechSynthesis.speak(u);
+}
+
+function speakChunked(chunks, onDone) {
+  stopAllAudioAndTimers();
+  const myToken = playbackToken;
+  let i = 0;
+  function next() {
+    if (myToken !== playbackToken) return;
+    if (i >= chunks.length) { if (onDone) onDone(); return; }
+    const text = chunks[i++];
+    speakOnce(text, myToken, () => {
+      activeTimers.push(setTimeout(next, 480));
+    });
+  }
+  // Brief 60ms settle after cancel() so iPad Safari/Chrome never drops Chunk 0!
+  activeTimers.push(setTimeout(next, 60));
+}
+
+function runEchoCountdown(seconds, token, onDone) {
+  const eb = document.getElementById('echoBadge');
+  let rem = seconds;
+  function tick() {
+    if (token !== playbackToken) return;
+    if (rem <= 0) {
+      eb.classList.remove('show');
+      onDone && onDone();
+      return;
+    }
+    eb.textContent = `👂 Echo in your mind... ${rem}`;
+    eb.classList.add('show');
+    rem--;
+    activeTimers.push(setTimeout(tick, 1000));
+  }
+  tick();
+}
+
+function setAccent(lang) {
+  stopAllAudioAndTimers();
+  speechAccent = lang;
+  document.getElementById('acc-us').classList.toggle('active', lang === 'en-US');
+  document.getElementById('acc-uk').classList.toggle('active', lang === 'en-GB');
+  speakChunked([lang === 'en-US' ? 'American English.' : 'British English.']);
+}
+
+function setSpeed(rate) {
+  stopAllAudioAndTimers();
+  speechRate = rate;
+  document.getElementById('spd-07').classList.toggle('active', rate === 0.7);
+  document.getElementById('spd-085').classList.toggle('active', rate === 0.85);
+  document.getElementById('spd-10').classList.toggle('active', rate === 1.0);
+  speakChunked([rate === 0.7 ? 'Slow speed, zero point seven.' : rate === 0.85 ? 'Standard speed.' : 'Normal speed.']);
+}
+
+function toggleEcho() {
+  echoEnabled = !echoEnabled;
+  const btn = document.getElementById('echoBtn');
+  btn.textContent = echoEnabled ? '👂 Echo Pause (3s): ON' : '👂 Echo Pause (3s): OFF';
+  btn.classList.toggle('echo-on', echoEnabled);
+}
+
+function playBeep(good) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = good ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(good ? 587 : 250, ctx.currentTime);
+    if (good) osc.frequency.setValueAtTime(880, ctx.currentTime + 0.09);
+    gain.gain.setValueAtTime(0.13, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.26);
+  } catch (e) {}
+}
+
+function addStar(n = 1) {
+  stars += n;
+  document.getElementById('starCount').textContent = stars;
+}
+
+function chip(label, speechText, cls = '', rime = '') {
+  const safe = (speechText || label).replace(/'/g, "\\'");
+  const rimeHtml = rime ? `<span class="rime-tag">${rime}</span>` : '';
+  return `<button class="speak-chip ${cls}" onclick="speakChunked(['${safe}'])"><span>🔊</span>${label}${rimeHtml}</button>`;
+}
+
+// ================= SLIDES DATA (100% AUDIO-TEXT PARITY + 2-MISS ZH HINTS + INTRO ON SLIDE 1) =================
+const slides = [
+  {
+    badge: 'Unit 5 Core — Part 1',
+    booster: false,
+    title: '12 Months, 4 Seasons & Proper Nouns',
+    intro: {
+      text: '<strong>Welcome to Video Lesson!</strong> Tap <strong>Play Lesson</strong> to listen as each box lights up, repeat silently during the 3-second Echo Pause, and answer the Quick Check at the bottom.',
+      goal: '🎯 Goal: Finish all 8 slides and earn 7 stars!',
+      speech: 'Welcome to Video Lesson! Tap Play Lesson, listen as each box lights up, echo the key sentence, and answer the Quick Check at the bottom. Your goal is to finish all 8 slides!'
+    },
+    beats: [
+      { id: 's1-b0', chunks: ['Look at line one!', 'Every month is a proper noun.', 'So it ALWAYS starts with a capital letter.'], echo: false },
+      { id: 's1-b1', chunks: ['March, April, and May are spring months.', 'June, July, and August are hot summer months.'], echo: false },
+      { id: 's1-b2', chunks: ['September, October, and November are autumn months.', 'December, January, and February are cold winter months.'], echo: false },
+      { id: 's1-b3', chunks: ['Listen and echo:', 'My birthday is in March.'], echo: true }
+    ],
+    quickCheck: {
+      prompt: 'Quick Listen Check: Which word MUST start with a capital letter inside a sentence?',
+      options: ['winter', 'March', 'spring'],
+      correct: 1,
+      replay: 'Months always get a capital letter, like March. Seasons stay lowercase!',
+      zhHint: '解題技巧：十二個月份（如 March）是專有名詞，在句子裡「一定要大寫」；但四季（spring, winter）不是專有名詞，在句中用小寫即可！',
+      okMsg: 'Yes! March is a month (Proper Noun), so it gets a capital M!'
+    },
+    html: () => `
+      <div class="beat-card" id="s1-b0" style="margin-bottom:10px;">
+        <strong>Tap any month to hear it!</strong> Every month is a <span class="hl-blue">Proper Noun</span> = ALWAYS Capitalized!
+      </div>
+      <div class="grid-4" style="margin-bottom:10px;">
+        <div class="season-box season-spring beat-card" id="s1-b1">
+          <h3>🌸 spring</h3>
+          ${chip('March')} ${chip('April')} ${chip('May')}
+        </div>
+        <div class="season-box season-summer beat-card">
+          <h3>☀️ summer</h3>
+          ${chip('June')} ${chip('July')} ${chip('August')}
+        </div>
+        <div class="season-box season-autumn beat-card" id="s1-b2">
+          <h3>🍂 autumn</h3>
+          ${chip('September')} ${chip('October')} ${chip('November')}
+        </div>
+        <div class="season-box season-winter beat-card">
+          <h3>❄️ winter</h3>
+          ${chip('December')} ${chip('January')} ${chip('February')}
+        </div>
+      </div>
+      <div class="beat-card" id="s1-b3">
+        <strong>Echo Sentence:</strong>
+        ${chip('My birthday is in March.', 'My birthday is in March.', 'good')}
+        ${chip('Summer is hot, but winter is cold.', 'Summer is hot, but winter is cold.', 'good')}
+      </div>
+    `
+  },
+  {
+    badge: 'Unit 5 Core — Part 2',
+    booster: false,
+    title: 'Tricky Ordinals & Days in Each Month',
+    beats: [
+      { id: 's2-b0', chunks: ['For dates, watch the special endings:', 'first, second, third...', 'twenty-first, twenty-second, thirty-first.'], echo: true },
+      { id: 's2-b1', chunks: ['Watch these spelling traps:', 'fifth, eighth, ninth, and twelfth!'], echo: false },
+      { id: 's2-b2', chunks: ['Thirty days has September, April, June, and November.', 'February has twenty-eight days, or twenty-nine in a leap year!'], echo: false }
+    ],
+    quickCheck: {
+      prompt: 'Quick Listen Check: How do we write January 22?',
+      options: ['January 22th', 'January 22nd', 'January 22st'],
+      correct: 1,
+      replay: 'Twenty-second ends in N D: January twenty-second!',
+      zhHint: '解題技巧：22 的序數是 twenty-second（第 22），字尾要寫 22nd，不可以寫 22th 喔！',
+      okMsg: 'Awesome! 22 is twenty-second (22nd), never 22th!'
+    },
+    html: () => `
+      <div class="grid-2">
+        <div class="beat-card" id="s2-b0">
+          <div class="rule-pill hl-blue">Special Endings: st / nd / rd</div>
+          <div>
+            ${chip('1st', 'first')} ${chip('2nd', 'second')} ${chip('3rd', 'third')}
+            ${chip('21st', 'twenty-first')} ${chip('22nd', 'twenty-second')} ${chip('31st', 'thirty-first')}
+          </div>
+          <div style="margin-top:6px; font-size:14px;">Trap: <span class="hl-red">3th</span> → <span class="hl-green">3rd</span> &nbsp;|&nbsp; <span class="hl-red">22th</span> → <span class="hl-green">22nd</span></div>
+        </div>
+        <div class="beat-card" id="s2-b1">
+          <div class="rule-pill hl-amber">Spelling &amp; Teen Traps</div>
+          <div>
+            ${chip('5th — fifth', 'fifth')} ${chip('8th — eighth', 'eighth')}
+            ${chip('9th — ninth', 'ninth')} ${chip('12th — twelfth', 'twelfth')}
+          </div>
+        </div>
+      </div>
+      <div class="beat-card" id="s2-b2" style="margin-top:10px;">
+        <div class="rule-pill hl-green">Days in Each Month</div>
+        <div style="font-size:14.5px;"><strong>30 days:</strong> Sep, Apr, Jun, Nov &nbsp;|&nbsp; <strong>28/29 days:</strong> February &nbsp;|&nbsp; <strong>31 days:</strong> All the rest!</div>
+      </div>
+    `
+  },
+  {
+    badge: 'Unit 5 Phonics (Onset–Rime)',
+    booster: false,
+    title: 'Short I vs. Long I (Watch the "pie" Trap!)',
+    beats: [
+      { id: 's3-b0', chunks: ['Short I makes the short ih sound:', 'bin, pin, fish, swim.'], echo: true },
+      { id: 's3-b1', chunks: ['Long I says its own name, eye:', 'pie, bike, knight, July.'], echo: true },
+      { id: 's3-b2', chunks: ['Watch two phonics traps!', 'Apple pie is spelled P I E, not pin.', 'And pie has Long I, while cookie has Long E!'], echo: false }
+    ],
+    quickCheck: {
+      prompt: 'Quick Listen Check: Which word has a DIFFERENT vowel sound?',
+      options: ['pie (p-ie)', 'tie (t-ie)', 'cookie (cook-ie)'],
+      correct: 2,
+      replay: 'Pie and tie say Long I. Cookie says Long E!',
+      zhHint: '解題技巧：pie 和 tie 的 ie 發長母音 Long I（/aɪ/），但 cookie 的 ie 發長母音 Long E（/iː/），所以 cookie 發音不同！',
+      okMsg: 'Sharp ears! cookie has Long E /iː/, while pie and tie have Long I /aɪ/!'
+    },
+    html: () => `
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="beat-card" id="s3-b0">
+          <div class="rule-pill hl-blue">Short I — /ɪ/ ("ih") Onset–Rime</div>
+          <div>
+            ${chip('bin', 'bin', '', 'b-in')} ${chip('pin', 'pin', '', 'p-in')}
+            ${chip('fish', 'fish', '', 'f-ish')} ${chip('swim', 'swim', '', 'sw-im')}
+          </div>
+        </div>
+        <div class="beat-card" id="s3-b1">
+          <div class="rule-pill hl-green">Long I — /aɪ/ ("eye") Onset–Rime</div>
+          <div>
+            ${chip('pie', 'pie', '', 'p-ie')} ${chip('bike', 'bike', '', 'b-ike')}
+            ${chip('knight', 'knight', '', 'kn-ight')} ${chip('July', 'July', '', 'Ju-ly')}
+          </div>
+        </div>
+      </div>
+      <div class="beat-card" id="s3-b2">
+        <div class="rule-pill hl-amber">⚠️ Phonics Traps</div>
+        ${chip('apple pie', 'apple pie', 'good', 'p-ie')} vs ${chip('pin', 'pin', 'amber', 'p-in')}
+        &nbsp;|&nbsp;
+        ${chip('pie', 'pie', 'good', 'Long I')} vs ${chip('cookie', 'cookie', 'amber', 'Long E')}
+      </div>
+    `
+  },
+  {
+    badge: 'Weak-Spot Booster #1',
+    booster: true,
+    title: 'The Magic Helper Rule: Do / Does + HAVE!',
+    beats: [
+      { id: 's4-b0', chunks: ['Booster one! With no helper, we say:', 'Ben has a warm jacket.'], echo: false },
+      { id: 's4-b1', chunks: ['Now add a Magic Helper: do, does, don\'t, or doesn\'t.', 'The helper steals the S, so HAS turns back into HAVE!'], echo: false },
+      { id: 's4-b2', chunks: ['Listen and echo:', 'Ben doesn\'t have a jacket.'], echo: true },
+      { id: 's4-b3', chunks: ['Count first: one, or two plus?', 'Emma is one: How old is Emma?', 'Monkeys are two plus: Do the monkeys have long tails?'], echo: true }
+    ],
+    quickCheck: {
+      prompt: 'Quick Listen Check: Ben ___ ___ a warm jacket.',
+      options: ["doesn't has", "doesn't have", "don't has"],
+      correct: 1,
+      replay: "Magic Helper doesn't steals the S! Always say: Ben doesn't have a warm jacket.",
+      zhHint: '解題技巧：只要看到魔術幫手 doesn\'t / does / do，後面的動詞一定要還原成原形 have（絕對不能寫 doesn\'t has）！',
+      okMsg: "Boom! Magic Helper doesn't + base verb HAVE!"
+    },
+    html: () => `
+      <div class="beat-card" id="s4-b0" style="margin-bottom:8px;">
+        <strong>No Helper:</strong> ${chip('Ben has a warm jacket.', 'Ben has a warm jacket.', 'good')}
+      </div>
+      <div class="beat-card" id="s4-b1" style="margin-bottom:8px;">
+        <div class="rule-pill hl-amber">🧲 Magic Helpers: do / does / don't / doesn't</div>
+        <div style="font-size:16px; font-weight:800;">Magic Helper + <span class="hl-green">have</span> (NEVER <span class="hl-red">has</span>!)</div>
+      </div>
+      <div class="grid-2">
+        <div class="beat-card" id="s4-b2">
+          <strong>Fix the Trap:</strong> <span class="hl-red">doesn't has</span> → ${chip("Ben doesn't have a jacket.", "Ben doesn't have a jacket.", 'good')}
+        </div>
+        <div class="beat-card" id="s4-b3">
+          <strong>Count: 1 or 2+?</strong><br>
+          Emma (1) → ${chip('How old is Emma?', 'How old is Emma?', 'good')}<br>
+          monkeys (2+) → ${chip('Do the monkeys have long tails?', 'Do the monkeys have long tails?', 'good')}
+        </div>
+      </div>
+    `
+  },
+  {
+    badge: 'Weak-Spot Booster #2',
+    booster: true,
+    title: 'Time Target: IN (Month) vs. ON (Exact Date)',
+    beats: [
+      { id: 's5-b0', chunks: ['Booster two!', 'Quick test: Does the date have a day number?'], echo: false },
+      { id: 's5-b1', chunks: ['No day number? Use IN.', 'Listen and echo:', 'Fred\'s birthday is in February.'], echo: true },
+      { id: 's5-b2', chunks: ['Month plus a day number? Use ON.', 'Listen and echo:', 'Mia\'s birthday is on July twenty-first.'], echo: true }
+    ],
+    quickCheck: {
+      prompt: "Quick Listen Check: Fred's birthday is ___ February. (No day number!)",
+      options: ['on', 'in'],
+      correct: 1,
+      replay: 'Month alone with no day number uses IN: in February!',
+      zhHint: '解題技巧：只有「月份」沒有幾號（例如 February）要用 in；有「幾月幾號」（例如 July 21st）才用 on！',
+      okMsg: 'Yes! Month only = IN February!'
+    },
+    html: () => `
+      <div class="beat-card" id="s5-b0" style="margin-bottom:10px;">
+        <strong>Quick Test:</strong> Does the date have a <strong>day number</strong> (like 3rd or 21st)?
+      </div>
+      <div class="grid-2">
+        <div class="beat-card" id="s5-b1">
+          <div class="rule-pill hl-blue">📦 IN = Month ONLY (No Number)</div>
+          <div>${chip("Fred's birthday is in February.", "Fred's birthday is in February.", 'good')}</div>
+          <div style="font-size:13.5px; margin-top:4px;">Not: <span class="hl-red">on February</span></div>
+        </div>
+        <div class="beat-card" id="s5-b2">
+          <div class="rule-pill hl-green">🎯 ON = Month + Day Number</div>
+          <div>${chip("Mia's birthday is on July 21st.", "Mia's birthday is on July 21st.", 'good')}</div>
+          <div style="font-size:13.5px; margin-top:4px;">Not: <span class="hl-red">in July 21st</span></div>
+        </div>
+      </div>
+    `
+  },
+  {
+    badge: 'Weak-Spot Booster #3',
+    booster: true,
+    title: "Don't Mash Sentences! The 2-Sentence Blueprint",
+    beats: [
+      { id: 's6-b0', chunks: ['Booster three! Look at this two-part prompt:', 'How old is Leo, and when is his birthday?'], echo: false },
+      { id: 's6-b1', chunks: ['Never mash them together like He birthday is 8 years old!', 'Split them into two clean sentences.'], echo: false },
+      { id: 's6-b2', chunks: ['Listen and echo:', 'He is eight years old.', 'His birthday is on December twenty-fifth.'], echo: true },
+      { id: 's6-b3', chunks: ['Same for calendar answers!', 'No, it isn\'t. It is May fourteenth.'], echo: true }
+    ],
+    quickCheck: {
+      prompt: 'Quick Listen Check: Which answer splits age & birthday into 2 correct sentences?',
+      options: ['He birthday is 8 years old.', 'He is eight years old. His birthday is on December 25th.'],
+      correct: 1,
+      replay: 'Split into two sentences: He is eight years old. His birthday is on December twenty-fifth.',
+      zhHint: '解題技巧：題目問了「幾歲」和「生日是什麼時候」兩個問題，不能混成一句 He birthday is 8 years old，要分開寫成兩句完整句子！',
+      okMsg: 'Perfect! Two questions = two clean, complete sentences!'
+    },
+    html: () => `
+      <div class="beat-card" id="s6-b0" style="margin-bottom:8px;">
+        <strong>Prompt:</strong> <em>"How old is Leo, and when is his birthday? (Write 2 short complete sentences.)"</em>
+      </div>
+      <div class="beat-card" id="s6-b1" style="margin-bottom:8px;">
+        <span class="hl-red">He birthday is 8 years old.</span> ← Mashed together! Missing sentence #2!
+      </div>
+      <div class="grid-2">
+        <div class="beat-card" id="s6-b2">
+          <div class="rule-pill hl-green">✂️ 2 Clean Sentences</div>
+          <div>${chip('He is eight years old.', 'He is eight years old.', 'good')}</div>
+          <div>${chip('His birthday is on December 25th.', 'His birthday is on December 25th.', 'good')}</div>
+        </div>
+        <div class="beat-card" id="s6-b3">
+          <div class="rule-pill hl-blue">📅 Calendar = 2 Sentences</div>
+          <div style="font-size:13.5px;">Not: <span class="hl-red">No it isn't , it is May 14th.</span></div>
+          ${chip("No, it isn't. It is May 14th.", "No, it isn't. It is May 14th.", 'good')}
+        </div>
+      </div>
+    `
+  },
+  {
+    badge: 'Weak-Spot Booster #4',
+    booster: true,
+    title: 'COPS Detective: Catch Every Missing ? and .',
+    beats: [
+      { id: 's7-b0', chunks: ['Booster four!', 'Real detective proofreading gives you free points on every quiz!'], echo: false },
+      { id: 's7-b1', chunks: ['C: Capital start, plus Months and Names.', 'O: Check tiny words like in October, not is October!'], echo: false },
+      { id: 's7-b2', chunks: ['P: Starts with When, What, How, Is, or Do? Then end with a question mark!', 'Listen and echo:', 'When is your sister\'s birthday?'], echo: true }
+    ],
+    quickCheck: {
+      prompt: 'Quick Listen Check: What punctuation goes at the end of "When is your sister\'s birthday___"?',
+      options: ['Period ( . )', 'Question mark ( ? )'],
+      correct: 1,
+      replay: 'It starts with the question word When, so it MUST end with a question mark!',
+      zhHint: '解題技巧：只要句子開頭是 When / What / How / Is / Do 等問句字，句尾就一定要打問號「?」，不能打句號「.」！',
+      okMsg: 'Detective win! Question words always end with "?"!'
+    },
+    html: () => `
+      <div class="beat-card" id="s7-b0" style="margin-bottom:8px;">
+        <strong>Real Detective Proofreading = Free Points on Every Quiz!</strong>
+      </div>
+      <div class="grid-2">
+        <div class="beat-card" id="s7-b1">
+          <div class="rule-pill hl-blue">C &amp; O Check</div>
+          <div style="font-size:14.5px;">
+            <strong>C:</strong> Big start + Months/Names (<strong>M</strong>y, <strong>A</strong>pril)<br>
+            <strong>O:</strong> Tiny words! <span class="hl-red">excited is October</span> → <span class="hl-green">excited in October</span>
+          </div>
+        </div>
+        <div class="beat-card" id="s7-b2">
+          <div class="rule-pill hl-amber">P: Punctuation Radar</div>
+          <div style="font-size:14.5px;">
+            Starts with <strong>When / What / How / Is / Do</strong> → <span class="hl-green">?</span><br>
+            ${chip("When is your sister's birthday?", "When is your sister's birthday?", 'good')}
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    badge: 'Mission Ready!',
+    booster: false,
+    title: 'Awesome Job! Time for Sentence Train & Boss Quiz!',
+    beats: [
+      { id: 's8-b0', chunks: ['You finished the Unit 5 Video Lesson!', 'Now test your skills in Sentence Train and Boss Quiz!'], echo: false }
+    ],
+    quickCheck: null,
+    html: () => `
+      <div class="beat-card" id="s8-b0" style="text-align:center; padding:24px 16px;">
+        <div style="font-size:44px; margin-bottom:6px;">🏆🎉</div>
+        <h3 style="font-size:21px; margin:0 0 8px;">Ready to Level Up?</h3>
+        <p style="font-size:15.5px; color:var(--muted); margin:0 auto 18px;">
+          Build complete sentences in <strong>Sentence Train</strong>, then beat the <strong>10-Question Boss Quiz</strong>!
+        </p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="ctrl-btn play-main" onclick="switchMode('train')" style="font-size:16px; padding:10px 20px;">🚂 Go to Sentence Train</button>
+          <button class="ctrl-btn skip-btn" onclick="switchMode('quiz')" style="font-size:16px; padding:10px 20px;">🕵️ Go to Boss Quiz</button>
+        </div>
+      </div>
+    `
+  }
+];
+
+let currentSlide = 0;
+let slideSolved = new Set();
+let qcWrongCounts = {}; // slideIdx -> count (for 2-miss subtle Chinese hint!)
+
+function renderIntroBanner(text, goal, speech) {
+  const safe = speech.replace(/'/g, "\\'");
+  return `
+    <div class="section-intro">
+      <div>
+        <div>${text}</div>
+        <span class="goal-tag">${goal}</span>
+      </div>
+      <button class="mini-pill" onclick="speakChunked(['${safe}'])">🔊 Hear Guide</button>
+    </div>
+  `;
+}
+
+function renderDots() {
+  const wrap = document.getElementById('slideDots');
+  wrap.innerHTML = slides.map((_, i) => {
+    const cls = i === currentSlide ? 'active' : (slideSolved.has(i) ? 'done' : '');
+    return `<button class="dot-btn ${cls}" onclick="goSlide(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function renderSlide() {
+  const s = slides[currentSlide];
+  const badge = document.getElementById('slideBadge');
+  badge.textContent = `Slide ${currentSlide + 1}/${slides.length} — ${s.badge}`;
+  badge.className = 'slide-badge' + (s.booster ? ' booster' : '');
+  document.getElementById('slideTitle').textContent = s.title;
+
+  const introHtml = s.intro ? renderIntroBanner(s.intro.text, s.intro.goal, s.intro.speech) : '';
+
+  let qcHtml = '';
+  if (s.quickCheck) {
+    const solved = slideSolved.has(currentSlide);
+    qcHtml = `
+      <div class="quick-check ${solved ? 'solved' : ''}" id="quickCheckBox">
+        <div class="qc-header">
+          <strong>🎯 ${s.quickCheck.prompt}</strong>
+          <span style="font-size:12px; color:var(--muted);">${solved ? '✅ Completed!' : 'Answer to earn ⭐ +1'}</span>
+        </div>
+        <div class="qc-opts">
+          ${s.quickCheck.options.map((opt, idx) =>
+            `<button class="qc-btn ${solved && idx === s.quickCheck.correct ? 'ok' : ''}" id="qc-opt-${idx}" onclick="answerQuickCheck(${idx})">${opt}</button>`
+          ).join('')}
+        </div>
+        <div class="qc-msg" id="qcMsg">${solved ? '⭐ ' + s.quickCheck.okMsg : ''}</div>
+      </div>
+    `;
+  }
+
+  document.getElementById('slideContent').innerHTML = introHtml + s.html() + qcHtml;
+  document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+  document.getElementById('nextSlideBtn').disabled = currentSlide === slides.length - 1;
+  document.getElementById('subtitleText').textContent = s.beats[0].chunks.join(' ');
+  renderDots();
+}
+
+function answerQuickCheck(idx) {
+  const s = slides[currentSlide];
+  if (!s.quickCheck) return;
+  const box = document.getElementById('quickCheckBox');
+  const msg = document.getElementById('qcMsg');
+  if (idx === s.quickCheck.correct) {
+    playBeep(true);
+    if (!slideSolved.has(currentSlide)) {
+      slideSolved.add(currentSlide);
+      addStar(1);
+    }
+    document.getElementById(`qc-opt-${idx}`).classList.add('ok');
+    box.classList.remove('ready');
+    box.classList.add('solved');
+    msg.style.color = 'var(--success)';
+    msg.innerHTML = '⭐ ' + s.quickCheck.okMsg;
+    renderDots();
+    speakChunked([s.quickCheck.okMsg], () => {
+      if (autoPlaying && currentSlide < slides.length - 1) {
+        activeTimers.push(setTimeout(() => {
+          currentSlide++;
+          renderSlide();
+          playSlideChunks(currentSlide, true);
+        }, 700));
+      }
+    });
+  } else {
+    qcWrongCounts[currentSlide] = (qcWrongCounts[currentSlide] || 0) + 1;
+    playBeep(false);
+    document.getElementById(`qc-opt-${idx}`).classList.add('no');
+    msg.style.color = 'var(--danger)';
+    let subtleZh = '';
+    if (qcWrongCounts[currentSlide] >= 2 && s.quickCheck.zhHint) {
+      const uid = `qc-${currentSlide}`;
+      subtleZh = `
+        <div class="zh-hint-footer">
+          <button type="button" class="zh-subtle-link" onclick="toggleZhHint('${uid}')">繁中提示</button>
+        </div>
+        <div class="zh-hint-body" id="zh-${uid}">${s.quickCheck.zhHint}</div>
+      `;
+    }
+    msg.innerHTML = `<div>Listen again carefully! ${s.quickCheck.replay}</div>${subtleZh}`;
+    speakChunked(['Listen again!', s.quickCheck.replay]);
+  }
+}
+
+function highlightBeat(beatId, isBooster) {
+  document.querySelectorAll('.beat-card').forEach(el => el.classList.remove('speaking', 'warn-speaking'));
+  const el = document.getElementById(beatId);
+  if (el) el.classList.add(isBooster ? 'warn-speaking' : 'speaking');
+}
+
+function playSlideChunks(slideIndex, keepAuto) {
+  stopAllAudioAndTimers();
+  const myToken = playbackToken;
+  const s = slides[slideIndex];
+  let bIdx = 0;
+
+  function runBeat() {
+    if (myToken !== playbackToken || currentSlide !== slideIndex) return;
+    if (bIdx >= s.beats.length) {
+      document.querySelectorAll('.beat-card').forEach(el => el.classList.remove('speaking', 'warn-speaking'));
+      const qcBox = document.getElementById('quickCheckBox');
+      if (qcBox && !slideSolved.has(slideIndex)) {
+        qcBox.classList.add('ready');
+        document.getElementById('subtitleText').textContent = '🎯 Your turn! Tap the Quick Listen Check answer below!';
+        speakOnce('Now answer the quick check below!', myToken);
+      } else if (keepAuto && autoPlaying && slideIndex < slides.length - 1) {
+        activeTimers.push(setTimeout(() => {
+          if (myToken !== playbackToken) return;
+          currentSlide = slideIndex + 1;
+          renderSlide();
+          playSlideChunks(currentSlide, true);
+        }, 700));
+      } else {
+        autoPlaying = false;
+        updatePlayBtn();
+      }
+      return;
+    }
+
+    const beat = s.beats[bIdx++];
+    highlightBeat(beat.id, s.booster);
+    let cIdx = 0;
+
+    function runChunk() {
+      if (myToken !== playbackToken || currentSlide !== slideIndex) return;
+      if (cIdx >= beat.chunks.length) {
+        if (beat.echo && echoEnabled) {
+          runEchoCountdown(3, myToken, () => activeTimers.push(setTimeout(runBeat, 350)));
+        } else {
+          activeTimers.push(setTimeout(runBeat, 450));
+        }
+        return;
+      }
+      const chunkText = beat.chunks[cIdx++];
+      document.getElementById('subtitleText').textContent = chunkText;
+      speakOnce(chunkText, myToken, () => {
+        activeTimers.push(setTimeout(runChunk, 500));
+      });
+    }
+    runChunk();
+  }
+  // 60ms settle after cancel() guarantees Beat 0 / Line 1 ALWAYS plays first!
+  activeTimers.push(setTimeout(runBeat, 60));
+}
+
+function updatePlayBtn() {
+  document.getElementById('playBtn').textContent = autoPlaying ? '⏸ Pause' : '▶ Play Lesson';
+}
+
+function toggleAutoPlay() {
+  if (autoPlaying) {
+    autoPlaying = false;
+    stopAllAudioAndTimers();
+    updatePlayBtn();
+  } else {
+    autoPlaying = true;
+    updatePlayBtn();
+    playSlideChunks(currentSlide, true);
+  }
+}
+
+function goSlide(idx) {
+  if (idx < 0 || idx >= slides.length) return;
+  stopAllAudioAndTimers();
+  currentSlide = idx;
+  renderSlide();
+  if (autoPlaying) playSlideChunks(currentSlide, true);
+}
+
+// ================= HELPER: BUILD FEEDBACK WITH 2-MISS SUBTLE ZH HINT =================
+function renderBilingualFeedback(el, isGood, enText, zhText, wrongCount, uid) {
+  el.className = `feedback-box show ${isGood ? 'good' : 'bad'}`;
+  let subtleZh = '';
+  if (!isGood && wrongCount >= 2 && zhText) {
+    subtleZh = `
+      <div class="zh-hint-footer">
+        <button type="button" class="zh-subtle-link" onclick="toggleZhHint('${uid}')">繁中提示</button>
+      </div>
+      <div class="zh-hint-body" id="zh-${uid}">${zhText}</div>
+    `;
+  }
+  el.innerHTML = `<div>${enText}</div>${subtleZh}`;
+}
+
+function toggleZhHint(uid) {
+  const el = document.getElementById(`zh-${uid}`);
+  if (el) el.classList.toggle('open');
+}
+
+// ================= MODE 2: SENTENCE TRAIN LAB =================
+const trainLevels = [
+  {
+    tag: 'Question Mark Check (Sec 4 Q1)',
+    question: "Build a question asking about a sister's birthday.",
+    promptSpeech: "Build a question asking: When is your sister's birthday?",
+    answer: ['When', 'is', 'your', "sister's", 'birthday', '?'],
+    tiles: ['birthday', '?', 'When', 'your', 'is', "sister's", '.'],
+    enHint: 'Tip: Start with the question word "When" and end with "?" (not ".").',
+    zhHint: '解題技巧：問句開頭是 When（什麼時候），句型為「When + is + 所有格 + birthday?」，句尾一定要放問號「?」喔！',
+    explain: "Awesome! Questions starting with 'When' ALWAYS end with a question mark (?)."
+  },
+  {
+    tag: 'Calendar 2-Sentence Answer (Sec 4 Q3)',
+    question: 'Calendar shows MAY 14. Answer: "Is it May 4th?"',
+    promptSpeech: 'The calendar shows May 14th. Answer: Is it May 4th?',
+    answer: ['No,', 'it', "isn't.", 'It', 'is', 'May', '14th.'],
+    tiles: ['May', 'It', '14th.', 'No,', 'is', "isn't.", 'it', ', it'],
+    enHint: 'Tip: Put a comma after "No,", a period after "isn\'t.", then start a new sentence "It is May 14th."',
+    zhHint: '解題技巧：這題要分成兩句！第一句「No, it isn\'t.」（No 後面有逗號、isn\'t 後面要句號）；第二句大寫開頭「It is May 14th.」。',
+    explain: "Spot on! 'No, it isn't.' is sentence one, and 'It is May 14th.' is sentence two!"
+  },
+  {
+    tag: 'Sentence 1 of 2: Age (Sec 4 Q4)',
+    question: 'Leo is 8. Build Sentence #1 to answer: "How old is Leo?"',
+    promptSpeech: 'Leo is eight. Build sentence one: How old is Leo?',
+    answer: ['He', 'is', 'eight', 'years', 'old.'],
+    tiles: ['years', 'He', 'old.', 'is', 'eight', 'birthday'],
+    enHint: 'Tip: Use "He is..." + number + "years old." Do NOT mix in the word "birthday"!',
+    zhHint: '解題技巧：先專心回答年齡就好，不要把 birthday 混進來！標準句型是「He is + 數字 + years old.」。',
+    explain: "Great job! Keep age clean and simple: 'He is eight years old.'"
+  },
+  {
+    tag: 'Sentence 2 of 2: Birthday (Sec 4 Q4)',
+    question: "Leo's birthday is DEC 25. Build Sentence #2!",
+    promptSpeech: 'Now build sentence two: His birthday is on December 25th.',
+    answer: ['His', 'birthday', 'is', 'on', 'December', '25th.'],
+    tiles: ['December', 'on', 'His', '25th.', 'birthday', 'is', 'in'],
+    enHint: 'Tip: Start with "His birthday is...", and use "on" before a month + day number!',
+    zhHint: '解題技巧：第二句用「His birthday（他的生日）」開頭，後面有明確日期（December 25th）所以介系詞要用 on，不是 in！',
+    explain: "Perfect! We use 'His birthday' and 'on' before December 25th."
+  },
+  {
+    tag: 'Magic Helper Do + have (Sec 3 Q8)',
+    question: 'Ask if the zoo monkeys have long tails.',
+    promptSpeech: 'Build the question: Do the zoo monkeys have long tails?',
+    answer: ['Do', 'the', 'zoo', 'monkeys', 'have', 'long', 'tails', '?'],
+    tiles: ['monkeys', 'have', 'Do', 'tails', 'the', '?', 'long', 'zoo', 'Does', 'has'],
+    enHint: 'Tip: "monkeys" is plural (2+), so use "Do" + base verb "have"!',
+    zhHint: '解題技巧：monkeys 是複數（2 隻以上），所以助動詞用 Do（不是 Does）；而且有 Do/Does 幫忙時，後面動詞一定要還原成原形 have！',
+    explain: "Super! Plural 'monkeys' uses 'Do', and the Magic Helper keeps 'have' in base form!"
+  },
+  {
+    tag: "Negative Helper doesn't + have (Sec 3 Q12)",
+    question: 'Say that Ben does not have a warm jacket in December.',
+    promptSpeech: "Build the sentence: Ben doesn't have a warm jacket in December.",
+    answer: ['Ben', "doesn't", 'have', 'a', 'warm', 'jacket', 'in', 'December.'],
+    tiles: ['jacket', 'Ben', 'December.', 'a', "doesn't", 'have', 'in', 'warm', 'has', 'on'],
+    enHint: 'Tip: Magic Helper "doesn\'t" steals the -s, so use base verb "have" + "in December"!',
+    zhHint: '解題技巧：看到 doesn\'t（魔術幫手）後面動詞一定要還原成 have（絕不能寫 doesn\'t has）；而且只有月份沒有幾號，介系詞要用 in！',
+    explain: "Boom! 'doesn't have' + 'in December' (month alone = in, capital D)!"
+  }
+];
+
+let trainIdx = 0;
+let placedIndices = [];
+let trainWrongCount = 0;
+
+function renderTrain() {
+  const lvl = trainLevels[trainIdx];
+  placedIndices = [];
+  trainWrongCount = 0;
+
+  document.getElementById('trainIntroSlot').innerHTML = trainIdx === 0
+    ? renderIntroBanner(
+        '<strong>How to play Sentence Train:</strong> Tap word tiles in the yellow box in order to build a complete sentence on the track (watch out for extra trap tiles!). Tap any placed tile to remove it.',
+        '🎯 Goal: Light up all 4 COPS badges and finish all 6 levels!',
+        'Welcome to Sentence Train! Tap word tiles in the yellow box in order to build a complete sentence on the track. Your goal is to light up all four COPS badges and finish all six levels!'
+      )
+    : '';
+
+  document.getElementById('trainProgress').textContent = `Level ${trainIdx + 1} / ${trainLevels.length}`;
+  document.getElementById('trainTag').textContent = lvl.tag;
+  document.getElementById('trainQuestion').textContent = lvl.question;
+  document.getElementById('nextTrainBtn').style.display = 'none';
+  const fb = document.getElementById('trainFeedback');
+  fb.className = 'feedback-box';
+  fb.innerHTML = '';
+  ['cops-c', 'cops-o', 'cops-p', 'cops-s'].forEach(id => document.getElementById(id).classList.remove('checked'));
+  updateTrainUI();
+}
+
+function updateTrainUI() {
+  const lvl = trainLevels[trainIdx];
+  const track = document.getElementById('trainTrack');
+  track.className = 'train-track';
+  if (placedIndices.length === 0) {
+    track.innerHTML = '<span style="color:#9e9689; font-weight:700;">Tap word tiles below to load the Sentence Train...</span>';
+  } else {
+    track.innerHTML = placedIndices.map((tileIdx, pos) =>
+      `<button class="tile-btn placed" onclick="removeTile(${pos})">${lvl.tiles[tileIdx]}</button>`
+    ).join('');
+  }
+  const bank = document.getElementById('wordBank');
+  bank.innerHTML = lvl.tiles.map((word, idx) =>
+    `<button class="tile-btn ${placedIndices.includes(idx) ? 'used' : ''}" onclick="addTile(${idx})">${word}</button>`
+  ).join('');
+}
+
+function addTile(idx) {
+  if (placedIndices.includes(idx)) return;
+  placedIndices.push(idx);
+  const w = trainLevels[trainIdx].tiles[idx];
+  if (!/^[.,?]$/.test(w)) speakChunked([w.replace(/[.,?]/g, '')]);
+  updateTrainUI();
+}
+
+function removeTile(pos) {
+  placedIndices.splice(pos, 1);
+  updateTrainUI();
+}
+
+function resetTrain() {
+  placedIndices = [];
+  ['cops-c', 'cops-o', 'cops-p', 'cops-s'].forEach(id => document.getElementById(id).classList.remove('checked'));
+  updateTrainUI();
+}
+
+function checkTrain() {
+  const lvl = trainLevels[trainIdx];
+  const userWords = placedIndices.map(i => lvl.tiles[i]);
+  const track = document.getElementById('trainTrack');
+  const fb = document.getElementById('trainFeedback');
+  const ok = userWords.length === lvl.answer.length && userWords.every((w, i) => w === lvl.answer[i]);
+
+  if (ok) {
+    playBeep(true);
+    addStar(2);
+    track.classList.add('ok');
+    ['cops-c', 'cops-o', 'cops-p', 'cops-s'].forEach(id => document.getElementById(id).classList.add('checked'));
+    const fullSent = lvl.answer.join(' ').replace(/ \?/g, '?');
+    renderBilingualFeedback(fb, true, `⭐ +2 Stars! <strong>${fullSent}</strong><br>${lvl.explain}`, '', 0, 'tr');
+    speakChunked([fullSent, lvl.explain]);
+    document.getElementById('nextTrainBtn').style.display = 'inline-flex';
+  } else {
+    trainWrongCount++;
+    playBeep(false);
+    track.classList.add('err');
+    renderBilingualFeedback(
+      fb,
+      false,
+      `Almost! ${lvl.enHint} (Tap any placed tile to remove it.)`,
+      lvl.zhHint,
+      trainWrongCount,
+      `tr-${trainIdx}`
+    );
+    speakChunked(['Almost!', lvl.enHint]);
+  }
+}
+
+function nextTrain() {
+  trainIdx = (trainIdx + 1) % trainLevels.length;
+  renderTrain();
+}
+
+// ================= MODE 3: BOSS QUIZ & REPAIR LAB =================
+const allQuizQuestions = [
+  {
+    id: 1,
+    cat: "Magic Helper Trap (doesn't + base verb)",
+    prompt: 'Choose the 100% correct sentence:',
+    speech: 'Choose the 100 percent correct sentence.',
+    options: [
+      "Ben doesn't has a warm jacket in December.",
+      "Ben doesn't have a warm jacket in December.",
+      "Ben don't have a warm jacket in december."
+    ],
+    correct: 1,
+    enHint: "Hint: Magic Helper 'doesn't' steals the -s, so use base verb 'have' and capital 'December'!",
+    zhHint: '解題技巧：Ben 是單數要用 doesn\'t，且助動詞後面動詞必須還原成原形 have（不能寫 has），月份 December 字首要大寫。',
+    explain: "Right! Magic Helper 'doesn't' steals the S, so use base verb 'have' and capital 'December'."
+  },
+  {
+    id: 2,
+    cat: 'Time Preposition (in vs. on)',
+    prompt: "Fred's birthday is ___ February.",
+    speech: "Fred's birthday is blank February.",
+    options: ['on', 'in', 'is'],
+    correct: 1,
+    enHint: "Hint: Is there a day number after February? No! Month alone uses 'in'.",
+    zhHint: '解題技巧：February 後面「沒有幾號」，單純講在某個月份要用介系詞 in（in February）。',
+    explain: "Yes! Month alone with NO day number always uses 'in' (in February)."
+  },
+  {
+    id: 3,
+    cat: 'Time Preposition (in vs. on)',
+    prompt: "Mia's birthday is ___ July 21st.",
+    speech: "Mia's birthday is blank July twenty-first.",
+    options: ['on', 'in', 'at'],
+    correct: 0,
+    enHint: "Hint: July 21st has an exact day number! Pinpoint dates use 'on'.",
+    zhHint: '解題技巧：July 21st 有明確的「幾月幾號」，指定某一天要用介系詞 on（on July 21st）。',
+    explain: "Nice! Month PLUS a day number pinpoints an exact day, so use 'on'."
+  },
+  {
+    id: 4,
+    cat: 'Count First: 1 or 2+? (Subject-Verb)',
+    prompt: 'How old ___ Emma? She is eight years old.',
+    speech: 'How old blank Emma? She is eight years old.',
+    options: ['are', 'is', 'do'],
+    correct: 1,
+    enHint: "Hint: Count Emma! Emma is ONE girl, so match with singular 'is'.",
+    zhHint: '解題技巧：先數人數！Emma 只有「1 個人」，問單數年齡要用 How old is Emma?（複數才用 are）。',
+    explain: "Spot on! Emma is ONE person, so we use 'is' (How old is Emma?)."
+  },
+  {
+    id: 5,
+    cat: '1 or 2+? + Magic Helper',
+    prompt: '___ the zoo monkeys ___ long tails? Yes, they do.',
+    speech: 'Blank the zoo monkeys blank long tails? Yes, they do.',
+    options: ['Does / has', 'Does / have', 'Do / have'],
+    correct: 2,
+    enHint: "Hint: 'monkeys' is 2+ (plural), so use 'Do' + base verb 'have'!",
+    zhHint: '解題技巧：monkeys 有加 s 是複數，助動詞要用 Do；而且有 Do/Does 出現，後面的動詞必須還原成 have！',
+    explain: "Awesome! Plural 'monkeys' uses 'Do', and the Magic Helper keeps 'have' in base form!"
+  },
+  {
+    id: 6,
+    cat: 'Positive Short Answer Trap',
+    prompt: 'Is it August 8th? Choose the ONLY correct answer:',
+    speech: 'Is it August eighth? Choose the only correct answer.',
+    options: ["Yes, it's.", 'Yes, it does.', 'Yes, it is.'],
+    correct: 2,
+    enHint: "Hint: NEVER use a contraction in a positive short answer! Keep 'is' from 'Is it...?'.",
+    zhHint: '解題技巧：高頻考試陷阱！肯定簡答「絕對不能縮寫」（Yes, it\'s 是錯的），必須寫完整的 Yes, it is.。',
+    explain: "Boom! We NEVER contract a positive short answer. Always say 'Yes, it is.'"
+  },
+  {
+    id: 7,
+    cat: '2-Sentence Blueprint (Age & Birthday)',
+    prompt: 'How old is Leo (Age 8), and when is his birthday (Dec 25)?',
+    speech: 'How old is Leo, and when is his birthday?',
+    options: [
+      'He birthday is 8 years old.',
+      'He is eight years old. His birthday is on December 25th.',
+      'He is eight year old. His birthday is in December 25th.'
+    ],
+    correct: 1,
+    enHint: "Hint: Split into 2 clean sentences! Check plural 'years' and 'on December 25th'.",
+    zhHint: '解題技巧：有兩個問題就要寫成「兩句話」！第一句是 He is eight years old.（8歲 years 要加 s），第二句是 His birthday is on December 25th.（明確日期用 on）。',
+    explain: "Perfect! Split it into TWO clean sentences, with plural 'years' and 'on December 25th'."
+  },
+  {
+    id: 8,
+    cat: 'COPS Punctuation Detective',
+    prompt: 'Which sentence has 100% correct punctuation and capitals?',
+    speech: 'Which sentence has 100 percent correct punctuation and capitals?',
+    options: [
+      "When is your sister's birthday.",
+      "No it isn't , it is May 14th.",
+      "No, it isn't. It is May 14th."
+    ],
+    correct: 2,
+    enHint: "Hint: Check for comma after 'No,', period after 'isn\'t.', and capital 'It'!",
+    zhHint: '解題技巧：A 是問句卻漏了問號「?」；B 少了 No 後面的逗號且把兩句用逗號黏在一起；只有 C 的「No, it isn\'t. It is May 14th.」標點和大寫完全正確！',
+    explain: "Great detective work! Comma after 'No', period after 'isn't', and capital 'It' for sentence two!"
+  },
+  {
+    id: 9,
+    cat: 'Phonics Onset–Rime Trap (Short I vs Long I)',
+    prompt: 'Lucas eats a slice of warm apple ___ after dinner.',
+    speech: 'Lucas eats a slice of warm apple pie after dinner. How do you spell pie?',
+    options: ['pin (p-in)', 'pie (p-ie)', 'pig (p-ig)'],
+    correct: 1,
+    enHint: "Hint: Listen to the Long I sound /aɪ/ in pie! (pin has Short I /ɪ/).",
+    zhHint: '解題技巧：拆音檢查！apple pie 的 pie 是長母音 Long I（p-ie，發 /aɪ/），pin 是短母音 Short I（p-in，大頭針），不要看太快寫錯囉！',
+    explain: "Yum! pie uses Long I pattern i e, not Short I pin!"
+  },
+  {
+    id: 10,
+    cat: 'Pronoun + Tiny Word Check',
+    prompt: 'Change "Ben and Mia" to a pronoun: Ben and Mia are excited in October.',
+    speech: 'Change Ben and Mia to a pronoun: Ben and Mia are excited in October.',
+    options: [
+      'They are excited is October.',
+      'Its are excited in October.',
+      'They are excited in October.'
+    ],
+    correct: 2,
+    enHint: "Hint: Two people = 'They', and watch the tiny word 'in' (not 'is') before October!",
+    zhHint: '解題技巧：Ben and Mia 是兩個人，代名詞改為 They；後面的介系詞是 in October（小心別抄成 is October）。',
+    explain: "100% correct! Two people become 'They', keep 'in October', and don't forget the period!"
+  }
+];
+
+let quizActive = [...allQuizQuestions];
+let quizIdx = 0;
+let quizStatus = {};
+let quizWrongCounts = {};
+let quizSolvedThisRound = {};
+
+function initQuiz(questionList) {
+  quizActive = [...questionList];
+  quizIdx = 0;
+  quizStatus = {};
+  quizWrongCounts = {};
+  quizSolvedThisRound = {};
+  document.getElementById('quizActiveArea').style.display = 'block';
+  document.getElementById('quizSummaryArea').style.display = 'none';
+  renderQuiz();
+}
+
+function renderQuizNav() {
+  const nav = document.getElementById('quizNavPills');
+  nav.innerHTML = quizActive.map((q, i) => {
+    const st = quizStatus[q.id] || '';
+    const curr = i === quizIdx ? 'curr' : '';
+    return `<button class="q-pill ${st} ${curr}" onclick="jumpQuiz(${i})">Q${q.id}</button>`;
+  }).join('');
+}
+
+function jumpQuiz(i) {
+  stopAllAudioAndTimers();
+  quizIdx = i;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const q = quizActive[quizIdx];
+  document.getElementById('quizIntroSlot').innerHTML = quizIdx === 0
+    ? renderIntroBanner(
+        '<strong>How to play Boss Quiz:</strong> Read or tap <strong>Read Aloud</strong>, then choose the 100% correct answer. Stuck? Tap <strong>Skip</strong> to come back later, and retry only missed questions at the end!',
+        '🎯 Goal: Master all 10 grammar traps to become a Unit 5 Grammar Boss!',
+        'Welcome to Boss Quiz! Read or tap Read Aloud, then choose the 100 percent correct answer. Your goal is to master all ten grammar traps!'
+      )
+    : '';
+
+  renderQuizNav();
+  document.getElementById('quizProgress').textContent = `Question ${quizIdx + 1} / ${quizActive.length}`;
+  document.getElementById('quizCategory').textContent = q.cat;
+  document.getElementById('quizPrompt').textContent = q.prompt;
+
+  const solved = !!quizSolvedThisRound[q.id];
+  document.getElementById('nextQuizBtn').style.display = solved ? 'inline-flex' : 'none';
+  document.getElementById('skipQuizBtn').style.display = solved ? 'none' : 'inline-flex';
+
+  const fb = document.getElementById('quizFeedback');
+  if (solved) {
+    renderBilingualFeedback(fb, true, `⭐ ${q.explain}`, '', 0, `qz-${q.id}`);
+  } else {
+    fb.className = 'feedback-box';
+    fb.innerHTML = '';
+  }
+
+  const letters = ['A', 'B', 'C'];
+  document.getElementById('quizOptions').innerHTML = q.options.map((text, i) =>
+    `<button class="quiz-option ${solved && i === q.correct ? 'correct' : ''}" id="qopt-${i}" onclick="answerQuiz(${i})">
+      <span><strong>${letters[i]}.</strong> &nbsp;${text}</span>
+      <span style="font-size:17px;" id="qmark-${i}">${solved && i === q.correct ? '✅' : ''}</span>
+    </button>`
+  ).join('');
+}
+
+function answerQuiz(choice) {
+  const q = quizActive[quizIdx];
+  if (quizSolvedThisRound[q.id]) return;
+  const fb = document.getElementById('quizFeedback');
+
+  if (choice === q.correct) {
+    quizSolvedThisRound[q.id] = true;
+    quizStatus[q.id] = (quizWrongCounts[q.id] || 0) === 0 ? 'ok' : 'wrong-once';
+    addStar(2);
+    playBeep(true);
+    document.getElementById(`qopt-${choice}`).classList.add('correct');
+    document.getElementById(`qmark-${choice}`).textContent = '✅';
+    renderBilingualFeedback(fb, true, `⭐ +2 Stars! ${q.explain}`, '', 0, `qz-${q.id}`);
+    speakChunked([q.explain]);
+    document.getElementById('nextQuizBtn').style.display = 'inline-flex';
+    document.getElementById('skipQuizBtn').style.display = 'none';
+    renderQuizNav();
+  } else {
+    quizWrongCounts[q.id] = (quizWrongCounts[q.id] || 0) + 1;
+    quizStatus[q.id] = 'wrong-once';
+    playBeep(false);
+    document.getElementById(`qopt-${choice}`).classList.add('wrong');
+    document.getElementById(`qmark-${choice}`).textContent = '❌';
+    renderBilingualFeedback(
+      fb,
+      false,
+      `Try again! ${q.enHint}`,
+      q.zhHint,
+      quizWrongCounts[q.id],
+      `qz-${q.id}`
+    );
+    speakChunked(['Try again!', q.enHint]);
+    renderQuizNav();
+  }
+}
+
+function skipQuizQuestion() {
+  stopAllAudioAndTimers();
+  const q = quizActive[quizIdx];
+  quizStatus[q.id] = 'skipped';
+  renderQuizNav();
+  if (quizIdx < quizActive.length - 1) {
+    quizIdx++;
+    renderQuiz();
+  } else {
+    showQuizSummary();
+  }
+}
+
+function nextQuiz() {
+  stopAllAudioAndTimers();
+  if (quizIdx < quizActive.length - 1) {
+    quizIdx++;
+    renderQuiz();
+  } else {
+    showQuizSummary();
+  }
+}
+
+function showQuizSummary() {
+  document.getElementById('quizActiveArea').style.display = 'none';
+  const sum = document.getElementById('quizSummaryArea');
+  sum.style.display = 'block';
+
+  const firstTryCount = quizActive.filter(q => quizStatus[q.id] === 'ok').length;
+  const needPractice = quizActive.filter(q => quizStatus[q.id] !== 'ok');
+
+  sum.innerHTML = `
+    <div class="beat-card" style="text-align:center; padding:22px 16px;">
+      <div style="font-size:42px;">🏆</div>
+      <h3 style="margin:6px 0; font-size:21px;">Boss Quiz Complete!</h3>
+      <p style="font-size:16px; color:var(--muted); margin:0 0 14px;">
+        First-Try Perfect: <strong>${firstTryCount} / ${quizActive.length}</strong> &nbsp;|&nbsp;
+        Needs Retry (Wrong / Skipped): <strong>${needPractice.length}</strong>
+      </p>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        ${needPractice.length > 0
+          ? `<button class="ctrl-btn play-main" onclick="retryWrongAndSkipped()">🔥 Retry Wrong &amp; Skipped Only (${needPractice.length})</button>`
+          : `<div class="hl-green" style="padding:8px 16px; font-size:16px;">🎉 100% Mastered on First Try!</div>`
+        }
+        <button class="ctrl-btn" onclick="initQuiz(allQuizQuestions)">🔁 Play All 10 Questions</button>
+      </div>
+    </div>
+  `;
+}
+
+function retryWrongAndSkipped() {
+  const retryList = quizActive.filter(q => quizStatus[q.id] !== 'ok');
+  if (retryList.length) initQuiz(retryList);
+}
+
+// ================= MODE SWITCHING =================
+function switchMode(mode) {
+  autoPlaying = false;
+  updatePlayBtn();
+  stopAllAudioAndTimers();
+  ['slides', 'train', 'quiz'].forEach(m => {
+    document.getElementById(`view-${m}`).classList.toggle('active', m === mode);
+    document.getElementById(`tab-${m}`).classList.toggle('active', m === mode);
+  });
+  if (mode === 'train') renderTrain();
+  if (mode === 'quiz') initQuiz(allQuizQuestions);
+}
+
+// Init
+renderSlide();
+</script>
+</body>
+</html>
