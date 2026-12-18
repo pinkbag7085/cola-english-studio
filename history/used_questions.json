@@ -1,0 +1,384 @@
+{
+  "version": 1,
+  "updated": "2026-12-18",
+  "entries": [
+    {
+      "key": "kangaroo",
+      "type": "MC2",
+      "audioScript": "kangaroo",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "sleigh",
+      "type": "MC2",
+      "audioScript": "sleigh",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "computer",
+      "type": "MC2",
+      "audioScript": "computer",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "jacket",
+      "type": "MC2",
+      "audioScript": "jacket",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "freckles",
+      "type": "MC2",
+      "audioScript": "freckles",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "apron",
+      "type": "PART_B",
+      "audioScript": "apron",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "quiet",
+      "type": "PART_B",
+      "audioScript": "quiet",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "island",
+      "type": "PART_B",
+      "audioScript": "island",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "blanket",
+      "type": "PART_B",
+      "audioScript": "blanket",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "elbow",
+      "type": "PART_B",
+      "audioScript": "elbow",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "train",
+      "type": "MC3",
+      "audioScript": "train",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "black",
+      "type": "MC3",
+      "audioScript": "black",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "weigh",
+      "type": "MC3",
+      "audioScript": "weigh",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "pen",
+      "type": "MC3",
+      "audioScript": "pen",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "clay",
+      "type": "MC3",
+      "audioScript": "clay",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "do the students have blue eyes",
+      "type": "MC4",
+      "audioScript": "Do the students have blue eyes?",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "his hair is short and black, and his glasses are black",
+      "type": "TF",
+      "audioScript": "His hair is short and black, and his glasses are black.",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "look at leo! he doesn't have straight hair. he has long curly blond hair",
+      "type": "MC3",
+      "audioScript": "Look at Leo! He doesn't have straight hair. He has long curly blond hair.",
+      "unit": "baseline_seed",
+      "date": "2026-11-05"
+    },
+    {
+      "key": "dinosaur",
+      "type": "MC2",
+      "audioScript": "dinosaur",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "thirsty",
+      "type": "MC2",
+      "audioScript": "thirsty",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "sprout",
+      "type": "MC2",
+      "audioScript": "sprout",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "nervous",
+      "type": "MC2",
+      "audioScript": "nervous",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "butterfly",
+      "type": "MC2",
+      "audioScript": "butterfly",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "angry",
+      "type": "PART_B",
+      "audioScript": "angry",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "scarf",
+      "type": "PART_B",
+      "audioScript": "scarf",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "upset",
+      "type": "PART_B",
+      "audioScript": "upset",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "tired",
+      "type": "PART_B",
+      "audioScript": "tired",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "itchy",
+      "type": "PART_B",
+      "audioScript": "itchy",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "leaf",
+      "type": "MC3",
+      "audioScript": "leaf",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "nest",
+      "type": "MC3",
+      "audioScript": "nest",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "street",
+      "type": "MC3",
+      "audioScript": "street",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "snail",
+      "type": "MC3",
+      "audioScript": "snail",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "elf",
+      "type": "MC3",
+      "audioScript": "elf",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "are you hungry",
+      "type": "MC3",
+      "audioScript": "Are you hungry?",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "the red cups are clean",
+      "type": "MC3",
+      "audioScript": "The red cups are clean.",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "mia says, i am cold. what should mia do",
+      "type": "MC3",
+      "audioScript": "Mia says, I am cold. What should Mia do?",
+      "unit": "G2_Unit4",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "october",
+      "type": "MC2",
+      "audioScript": "October",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "spring",
+      "type": "MC2",
+      "audioScript": "spring",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "winter",
+      "type": "MC2",
+      "audioScript": "winter",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "september",
+      "type": "MC2",
+      "audioScript": "September",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "autumn",
+      "type": "MC2",
+      "audioScript": "autumn",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "august",
+      "type": "PART_B",
+      "audioScript": "August",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "spray",
+      "type": "PART_B",
+      "audioScript": "spray",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "insect",
+      "type": "PART_B",
+      "audioScript": "insect",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "march",
+      "type": "PART_B",
+      "audioScript": "March",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "orange",
+      "type": "PART_B",
+      "audioScript": "orange",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "bike",
+      "type": "MC3",
+      "audioScript": "bike",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "string",
+      "type": "MC3",
+      "audioScript": "string",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "knight",
+      "type": "MC3",
+      "audioScript": "knight",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "squid",
+      "type": "MC3",
+      "audioScript": "squid",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "stripe",
+      "type": "MC3",
+      "audioScript": "stripe",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "ben's birthday is on may third",
+      "type": "MC3",
+      "audioScript": "Ben's birthday is on May third.",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "is it august fifth? no, it isn't. it is august fifteenth",
+      "type": "TF",
+      "audioScript": "Is it August fifth? No, it isn't. It is August fifteenth.",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    },
+    {
+      "key": "june, july, and august are hot months. emma wears shorts and a t-shirt",
+      "type": "MC3",
+      "audioScript": "June, July, and August are hot months. Emma wears shorts and a T-shirt.",
+      "unit": "G2_Unit5",
+      "date": "2026-12-18"
+    }
+  ]
+}
