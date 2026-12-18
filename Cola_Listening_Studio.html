@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cola Listening" />
+  <title>Cola English Listening &amp; Flashcard Studio</title>
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --card-surface: #FFFDF9;
+      --soft-surface: #F8F4EA;
+      --soft-surface-2: #F3EDE0;
+      --border-oat: #E6DEC8;
+      --border-oat-strong: #D6CBB5;
+      --text-main: #2D3748;
+      --text-muted: #5A6577;
+      --text-light: #718096;
+      --indigo-bg: #EEF2FF;
+      --indigo-bg-hover: #E0E7FF;
+      --indigo-border: #818CF8;
+      --indigo-text: #312E81;
+      --emerald-bg: #ECFDF5;
+      --emerald-bg-hover: #D1FAE5;
+      --emerald-border: #34D399;
+      --emerald-text: #064E3B;
+      --amber-bg: #FFFBEB;
+      --amber-bg-hover: #FEF3C7;
+      --amber-border: #FBBF24;
+      --amber-text: #78350F;
+      --rose-bg: #FFF1F2;
+      --rose-bg-hover: #FFE4E6;
+      --rose-border: #FDA4AF;
+      --rose-text: #881337;
+      --sky-bg: #F0F9FF;
+      --sky-border: #7DD3FC;
+      --sky-text: #0C4A6E;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --shadow-card: 0 12px 28px -12px rgba(120, 105, 80, 0.12), 0 4px 10px -2px rgba(120, 105, 80, 0.06);
+      --shadow-xs: 0 1px 2px rgba(45, 55, 72, 0.05);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "PingFang TC", "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      --font-en: "SF Pro Rounded", "Verdana", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 72px;
+      font-family: var(--font-sans);
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--border-oat) 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .hidden { display: none !important; }
+    .en { font-family: var(--font-en); letter-spacing: 0.02em; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    .card {
+      background: var(--card-surface);
+      border: 2px solid var(--border-oat);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-oat-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); background: var(--soft-surface); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.42; pointer-events: none; }
+    .btn-sm { min-height: 36px; padding: 5px 11px; font-size: 12px; border-radius: var(--radius-sm); }
+
+    .btn-indigo {
+      background: var(--indigo-bg);
+      border: 2px solid var(--indigo-border);
+      color: var(--indigo-text);
+    }
+    .btn-indigo:hover:not(:disabled) { background: var(--indigo-bg-hover); }
+
+    .btn-emerald {
+      background: var(--emerald-bg);
+      border: 2px solid var(--emerald-border);
+      color: var(--emerald-text);
+    }
+    .btn-emerald:hover:not(:disabled) { background: var(--emerald-bg-hover); }
+
+    .btn-amber {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+    .btn-amber:hover:not(:disabled) { background: var(--amber-bg-hover); }
+
+    .btn-rose {
+      background: var(--rose-bg);
+      border: 1.5px solid var(--rose-border);
+      color: var(--rose-text);
+    }
+    .btn-rose:hover:not(:disabled) { background: var(--rose-bg-hover); }
+
+    .btn-sky {
+      background: var(--sky-bg);
+      border: 1.5px solid var(--sky-border);
+      color: var(--sky-text);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border-oat);
+      padding: 8px 0 9px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-oat-strong);
+      background: var(--soft-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+    .home-link {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--indigo-text);
+      text-decoration: none;
+      padding: 2px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--indigo-border);
+      background: var(--indigo-bg);
+    }
+    .deck-sub-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    @media (min-width: 980px) {
+      .header-top { flex-wrap: nowrap; }
+      .nav-tabs { flex-wrap: nowrap; flex-shrink: 0; }
+    }
+    .deck-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--indigo-text);
+    }
+    .deck-select {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      min-height: 32px;
+      border-radius: 10px;
+      border: 1.5px solid var(--indigo-border);
+      background: var(--indigo-bg);
+      color: var(--indigo-text);
+      cursor: pointer;
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      background: var(--soft-surface);
+      padding: 4px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-oat);
+    }
+    .tab-btn {
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 11px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--indigo-text);
+      border-color: var(--border-oat-strong);
+      box-shadow: var(--shadow-xs);
+    }
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border: 1px solid var(--rose-border);
+    }
+
+    /* Timer Row */
+    .timer-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      overflow-x: auto;
+      background: var(--soft-surface);
+      border: 1.5px solid var(--border-oat);
+      border-radius: var(--radius-md);
+      padding: 6px 14px;
+      scrollbar-width: none;
+    }
+    .timer-row::-webkit-scrollbar { display: none; }
+    @media (min-width: 768px) {
+      .timer-row { justify-content: center; }
+    }
+    .timer-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .timer-label {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .timer-label small {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .timer-val {
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--indigo-text);
+      background: #FFFFFF;
+      border: 1px solid var(--border-oat-strong);
+      border-radius: 8px;
+      padding: 2px 8px;
+    }
+    .timer-elapsed .timer-val {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--rose-text);
+    }
+    .timer-sep { color: var(--border-oat-strong); flex-shrink: 0; }
+
+    /* TTS Control Bar */
+    .tts-bar { margin-top: 14px; }
+    .tts-inner { padding: 12px 16px; display: flex; flex-direction: column; gap: 9px; }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .ctrl-row + .ctrl-row {
+      padding-top: 9px;
+      border-top: 1px solid var(--soft-surface-2);
+    }
+    .ctrl-label {
+      font-weight: 900;
+      color: var(--text-main);
+      white-space: nowrap;
+      margin-right: 2px;
+    }
+    .speed-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--soft-surface);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--border-oat);
+    }
+    .voice-select {
+      min-height: 36px;
+      max-width: 270px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-oat-strong);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 5px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-oat-strong);
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-chip.echo { border-color: var(--emerald-border); color: var(--emerald-text); }
+    .toggle-chip input { width: 17px; height: 17px; accent-color: #6366F1; margin: 0; }
+    .toggle-chip.echo input { accent-color: #10B981; }
+
+    /* Mode Switcher */
+    .mode-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--soft-surface);
+      border: 1.5px solid var(--border-oat);
+      border-radius: var(--radius-md);
+    }
+    .mode-pills {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mode-pill {
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-oat-strong);
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mode-pill.active-exam {
+      background: var(--indigo-bg);
+      border: 2px solid var(--indigo-border);
+      color: var(--indigo-text);
+    }
+    .mode-pill.active-study {
+      background: var(--emerald-bg);
+      border: 2px solid var(--emerald-border);
+      color: var(--emerald-text);
+    }
+    .mode-desc { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+
+    /* Main spacing */
+    main { margin-top: 14px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+
+    /* Navigator */
+    .nav-card { padding: 14px 16px; }
+    .nav-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+    }
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .q-pill {
+      font-family: var(--font-en);
+      min-width: 54px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-oat-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .q-pill.answered {
+      background: var(--indigo-bg);
+      border: 2px solid var(--indigo-border);
+      color: var(--indigo-text);
+    }
+    .q-pill.solved {
+      background: var(--emerald-bg);
+      border: 2px solid var(--emerald-border);
+      color: var(--emerald-text);
+    }
+    .q-pill.skipped {
+      background: var(--amber-bg);
+      border: 2px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+    .q-pill.current {
+      outline: 2.5px solid #6366F1;
+      outline-offset: 2px;
+      transform: scale(1.04);
+    }
+
+    /* Question Card */
+    .q-card { overflow: hidden; }
+    .q-banner {
+      background: var(--soft-surface);
+      border-bottom: 2px solid var(--border-oat);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+    .q-num {
+      font-family: var(--font-en);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--indigo-text);
+      background: #FFFFFF;
+      border: 1.5px solid var(--indigo-border);
+      padding: 3px 11px;
+      border-radius: 10px;
+    }
+    .q-id { font-size: 14px; font-weight: 900; color: var(--text-main); }
+    .q-type-badge {
+      font-size: 12px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border: 1px solid var(--border-oat-strong);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .q-status {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-oat-strong);
+      background: #FFFFFF;
+      color: var(--text-muted);
+    }
+    .q-status.answered {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+    .q-status.skipped {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .q-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .reading-width {
+      width: 100%;
+      max-width: 62ch;
+      margin: 0 auto;
+    }
+    .prompt-box {
+      background: #FBF8EF;
+      border: 1.5px solid var(--border-oat);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      text-align: center;
+    }
+    .prompt-kicker {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .prompt-text {
+      font-size: 17px;
+      font-weight: 900;
+      color: #1A202C;
+      line-height: 1.7;
+    }
+
+    .audio-stage {
+      background: #F3F6FA;
+      border: 1.5px solid #C7D2FE;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .blind-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--indigo-text);
+      background: #FFFFFF;
+      border: 1px solid #C7D2FE;
+      padding: 3px 11px;
+      border-radius: 10px;
+    }
+    .play-btn {
+      min-height: 50px;
+      padding: 10px 24px;
+      font-size: 16px;
+      font-weight: 900;
+      border-radius: 16px;
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.35); }
+      70% { box-shadow: 0 0 0 12px rgba(99, 102, 241, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+    }
+    .speaking-pulse { animation: pulse-ring 1.5s infinite; }
+    .audio-feedback {
+      min-height: 24px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* Answer area */
+    .ans-area {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ans-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .mc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .mc-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .mc-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .mc-opt {
+      min-height: 62px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-oat);
+      background: #FFFFFF;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+    .mc-opt:hover { background: #FAF8F3; border-color: var(--border-oat-strong); }
+    .mc-opt.selected {
+      background: var(--indigo-bg);
+      border-color: var(--indigo-border);
+      color: var(--indigo-text);
+    }
+    .mc-opt.correct {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+    .mc-opt.wrong {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+      color: var(--rose-text);
+    }
+    .mc-opt-left { display: flex; align-items: center; gap: 11px; }
+    .opt-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-oat-strong);
+      background: var(--soft-surface);
+      font-family: var(--font-en);
+      font-weight: 900;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mc-opt.selected .opt-letter {
+      background: #E0E7FF;
+      border-color: var(--indigo-border);
+      color: var(--indigo-text);
+    }
+    .mc-opt.correct .opt-letter {
+      background: #D1FAE5;
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+    .opt-text {
+      font-family: var(--font-en);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .opt-mark { font-size: 12px; font-weight: 900; flex-shrink: 0; }
+
+    /* Part B */
+    .partb-box {
+      background: #FAF6EE;
+      border: 1.5px solid var(--border-oat);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .partb-step-title { font-size: 14.5px; font-weight: 900; color: var(--text-main); }
+    .partb-letter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (min-width: 640px) {
+      .partb-letter-row { flex-direction: row; align-items: stretch; }
+    }
+    .partb-input {
+      width: 92px;
+      height: 82px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 900;
+      font-family: var(--font-en);
+      text-transform: lowercase;
+      background: #FFFFFF;
+      border: 2px solid var(--indigo-border);
+      border-radius: 16px;
+      color: var(--indigo-text);
+      outline: none;
+      flex-shrink: 0;
+    }
+    .partb-input:focus { box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.28); }
+    .alpha-wrap {
+      flex: 1;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--border-oat);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .alpha-hint { font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 7px; }
+    .alpha-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 5px;
+    }
+    @media (min-width: 680px) {
+      .alpha-grid { grid-template-columns: repeat(13, 1fr); }
+    }
+    .alpha-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid #BAE6FD;
+      background: #FAFDFE;
+      color: #0C4A6E;
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .alpha-btn.vowel {
+      border-color: #FBCFE8;
+      background: #FFF9FB;
+      color: #9D174D;
+    }
+    .partb-cat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 580px) {
+      .partb-cat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .cat-btn {
+      min-height: 60px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid #FBCFE8;
+      background: #FFFBFC;
+      color: #881337;
+      font-family: var(--font-en);
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .cat-btn.consonant {
+      border-color: #BAE6FD;
+      background: #FAFDFF;
+      color: #082F49;
+    }
+    .cat-btn.vowel.active {
+      background: #FDF2F8;
+      border-color: #F472B6;
+      box-shadow: 0 0 0 2px #FBCFE8;
+    }
+    .cat-btn.consonant.active {
+      background: #F0F9FF;
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 2px #BAE6FD;
+    }
+    .cat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #FBCFE8;
+      background: #FFF1F2;
+      flex-shrink: 0;
+    }
+    .cat-btn.consonant .cat-icon {
+      border-color: #BAE6FD;
+      background: #F0F9FF;
+    }
+    .cat-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1.5px solid currentColor;
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Study Feedback & 2-Miss Subtle Chinese Hint (Cola v4) */
+    .feedback-box {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.65;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.good {
+      background: var(--emerald-bg);
+      border: 1.5px solid var(--emerald-border);
+      color: var(--emerald-text);
+    }
+    .feedback-box.bad {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+    .zh-hint-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+    .zh-subtle-link {
+      font-size: 11px;
+      color: #9e9689;
+      opacity: 0.62;
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .zh-subtle-link:hover { opacity: 0.9; }
+    .zh-hint-body {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #D6CBB5;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .zh-hint-body.open { display: block; }
+    .study-reveal-script {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--emerald-border);
+      color: var(--indigo-text);
+      font-family: var(--font-en);
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .study-replay-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .stay-banner {
+      background: var(--emerald-bg);
+      border: 1.5px solid var(--emerald-border);
+      color: var(--emerald-text);
+      border-radius: 12px;
+      padding: 9px 14px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    /* Bottom Navigation Bar (Strict single row, no mobile clipping) */
+    .bottom-nav-wrap {
+      padding-top: 14px;
+      border-top: 1.5px solid var(--soft-surface-2);
+    }
+    .bottom-nav {
+      width: 100%;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px;
+      scrollbar-width: none;
+    }
+    .bottom-nav::-webkit-scrollbar { display: none; }
+    @media (min-width: 768px) {
+      .bottom-nav { justify-content: center; }
+    }
+
+    /* Upload Tab */
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 820px) {
+      .upload-grid { grid-template-columns: 1fr 2fr; }
+    }
+    .panel { padding: 18px 20px; }
+    .drop-box {
+      border: 2px dashed var(--indigo-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      background: var(--card-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .raw-textarea {
+      width: 100%;
+      min-height: 260px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-oat);
+      background: #FBF9F4;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .raw-textarea:focus { outline: none; border-color: var(--indigo-border); background: #FFFFFF; }
+    .code-sample {
+      background: #2D3748;
+      color: #F7FAFC;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+    }
+
+    /* Report & Error Bank */
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .score-circle {
+      width: 86px;
+      height: 86px;
+      border-radius: 20px;
+      border: 2.5px solid var(--indigo-border);
+      background: var(--indigo-bg);
+      color: var(--indigo-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .score-circle.perfect {
+      border-color: var(--emerald-border);
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+    }
+    .score-circle.practice {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+    .score-num { font-family: var(--font-en); font-size: 30px; font-weight: 900; line-height: 1; }
+    .score-sub { font-size: 10.5px; font-weight: 800; margin-top: 3px; }
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(84px, 1fr));
+      gap: 10px;
+    }
+    .stat-box {
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      border: 1.5px solid var(--border-oat);
+      background: #FFFFFF;
+    }
+    .stat-box.ok { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
+    .stat-box.bad { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .stat-box.skip { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .stat-val { font-family: var(--font-en); font-size: 22px; font-weight: 900; }
+    .stat-lbl { font-size: 11px; font-weight: 800; }
+
+    .filter-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--soft-surface);
+      padding: 5px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-oat);
+    }
+    .filter-btn {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 9px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+      color: var(--rose-text);
+    }
+
+    .review-card {
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      border: 2px solid var(--border-oat);
+      background: var(--card-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .review-card.ok { border-color: var(--emerald-border); }
+    .review-card.bad { border-color: var(--rose-border); }
+    .review-card.skip { border-color: var(--amber-border); }
+    .review-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--soft-surface-2);
+    }
+    .review-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 680px) {
+      .review-2col { grid-template-columns: repeat(2, 1fr); }
+    }
+    .review-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-oat);
+      background: var(--soft-surface);
+    }
+    .review-box.script { background: var(--indigo-bg); border-color: var(--indigo-border); color: var(--indigo-text); }
+    .review-box.ans-ok { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
+    .review-box.ans-bad { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .review-box.ans-skip { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .review-kicker { font-size: 11px; font-weight: 800; opacity: 0.85; margin-bottom: 3px; }
+    .review-big { font-family: var(--font-en); font-size: 19px; font-weight: 900; }
+    .exp-box {
+      background: #F4EFE4;
+      border: 1.5px solid var(--border-oat-strong);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+    .diag-box {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .history-table th, .history-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--soft-surface-2);
+      text-align: left;
+    }
+    .history-table th { font-weight: 900; color: var(--text-muted); font-size: 11.5px; }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      max-width: 380px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-oat-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      pointer-events: auto;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.success { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
+    .toast.error { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .toast.warning { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .toast.info { background: var(--indigo-bg); border-color: var(--indigo-border); color: var(--indigo-text); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🎧</div>
+          <div>
+            <div class="brand-title-row">
+              <h1>Cola Listening Studio</h1>
+              <span class="pill-tag">v4 Offline</span>
+              <a class="home-link" href="./index.html">&larr; Home</a>
+            </div>
+            <div class="deck-sub-row">
+              <p id="currentDeckTitle" class="deck-title hidden">Grade 2 &bull; Unit 5 Listening (18 Qs)</p>
+              <select id="quickDeckSelect" class="deck-select" onchange="onQuickDeckChange()" aria-label="Switch preset deck">
+                <option value="u5">Unit 5: Months, Dates &amp; Phonics (18 Qs)</option>
+                <option value="u4">Unit 4: Feelings &amp; Phonics (18 Qs)</option>
+                <option value="error_bank" id="quickDeckErrorOpt">Saved Error Bank (0)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Main sections">
+          <button id="tabBtn-exam" class="tab-btn active" onclick="switchTab('exam')">
+            <span>🎯</span><span>Practice (測驗)</span>
+          </button>
+          <button id="tabBtn-bank" class="tab-btn" onclick="switchTab('bank')">
+            <span>📒</span><span>Error Bank (錯題本)</span>
+            <span id="bankTabBadge" class="badge-count hidden">0</span>
+          </button>
+          <button id="tabBtn-upload" class="tab-btn" onclick="switchTab('upload')">
+            <span>📥</span><span>Upload (上傳)</span>
+          </button>
+          <button id="tabBtn-report" class="tab-btn" onclick="switchTab('report')">
+            <span>📊</span><span>Report (成績)</span>
+            <span id="reportBadge" class="badge-count hidden">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Dedicated Quiz Timer Row (English on top, Chinese below) -->
+      <div class="timer-row">
+        <div class="timer-item">
+          <span aria-hidden="true">📅</span>
+          <div class="timer-label">Quiz Date<small>(測驗日期)</small></div>
+          <span id="quizDateDisplay" class="timer-val">----/--/--</span>
+        </div>
+        <span class="timer-sep" aria-hidden="true">|</span>
+        <div class="timer-item">
+          <span aria-hidden="true">🕒</span>
+          <div class="timer-label">Start Time<small>(開始時間)</small></div>
+          <span id="quizStartTimeDisplay" class="timer-val">--:--</span>
+        </div>
+        <span class="timer-sep" aria-hidden="true">|</span>
+        <div class="timer-item timer-elapsed">
+          <span aria-hidden="true">⏱️</span>
+          <div class="timer-label">Elapsed Time<small>(已作答時間)</small></div>
+          <span id="quizElapsedTimer" class="timer-val">00:00</span>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="resetQuizClock()">🔄 Reset (重置)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Native TTS Controller Bar (3 dedicated single rows) -->
+  <section id="ttsControlBar" class="wrap tts-bar" aria-label="Audio controls">
+    <div class="card tts-inner">
+      <!-- Row 1: ACCENT -->
+      <div class="ctrl-row">
+        <span class="ctrl-label">🗣️ Accent (發音腔調):</span>
+        <button type="button" id="accentUSBtn" class="btn btn-sm btn-indigo" onclick="setAccent('en-US')">🇺🇸 US Accent (美式發音)</button>
+        <button type="button" id="accentUKBtn" class="btn btn-sm" onclick="setAccent('en-GB')">🇬🇧 UK Accent (英式發音)</button>
+        <select id="voiceSelect" class="voice-select" onchange="onVoiceSelectChange()" title="Select native voice">
+          <option value="">Default Native Voice (系統預設人聲)</option>
+        </select>
+      </div>
+
+      <!-- Row 2: SPEED -->
+      <div class="ctrl-row">
+        <span class="ctrl-label">🐢 Speed (語速):</span>
+        <div class="speed-group">
+          <button type="button" id="speed-0.7" class="btn btn-sm" onclick="setSpeed(0.7)">0.7x (Slow 慢速)</button>
+          <button type="button" id="speed-0.85" class="btn btn-sm btn-emerald" onclick="setSpeed(0.85)">0.85x (Exam 考場標準)</button>
+          <button type="button" id="speed-1" class="btn btn-sm" onclick="setSpeed(1.0)">1.0x (Normal 正常)</button>
+        </div>
+      </div>
+
+      <!-- Row 3: Repeat Twice & Echo Method -->
+      <div class="ctrl-row">
+        <label class="toggle-chip">
+          <input type="checkbox" id="doublePlayToggle" checked onchange="savePrefs()" />
+          <span>🔁 Repeat Twice (考場連播2次)</span>
+        </label>
+        <label class="toggle-chip echo">
+          <input type="checkbox" id="echoHintToggle" checked onchange="savePrefs()" />
+          <span>🧠 Echo Method (回音法3秒停頓)</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- TAB 1: PRACTICE / EXAM -->
+    <section id="tabContent-exam" class="stack">
+      <!-- Mode Toggle Bar -->
+      <div class="mode-bar">
+        <div class="mode-pills">
+          <button type="button" id="modeBtn-exam" class="mode-pill active-exam" onclick="setLearningMode('exam')">
+            🎯 Exam Mode (考場模擬模式)
+          </button>
+          <button type="button" id="modeBtn-study" class="mode-pill" onclick="setLearningMode('study')">
+            💡 Study Mode (字卡練習模式)
+          </button>
+        </div>
+        <span id="modeDescText" class="mode-desc">Blind exam: answers graded together after Submit. (盲聽測驗，交卷統一算分)</span>
+      </div>
+
+      <!-- Question Navigator -->
+      <div class="card nav-card">
+        <div class="nav-head">
+          <div class="nav-legend">
+            <span>📍 Question Navigator (題號導覽) —</span>
+            <span style="color: var(--indigo-text)">🔵 Answered (已答)</span>
+            <span style="color: var(--amber-text)">🟠 Skipped (跳過)</span>
+            <span style="color: var(--text-light)">⚪ Unanswered (未答)</span>
+            <span id="retryModeBadge" class="pill-tag hidden">🔥 Retry Mode (錯題重測)</span>
+            <span id="bankModeBadge" class="pill-tag hidden" style="background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text);">📒 Saved Error Bank (累積錯題)</span>
+          </div>
+          <div style="font-weight: 800; color: var(--text-muted);">
+            Answered: <b id="statAnswered" style="color: var(--indigo-text)">0</b> / <span id="statTotalCount">18</span>
+          </div>
+        </div>
+        <div id="questionPillsContainer" class="pills-wrap"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="card q-card">
+        <div class="q-banner">
+          <div class="q-meta">
+            <span id="cardQuestionNumber" class="q-num">Q01/18</span>
+            <span id="cardQuestionId" class="q-id">Part A - Q1</span>
+            <span id="cardQuestionTypeBadge" class="q-type-badge">2-Option Choice (二選一)</span>
+            <span id="cardStreakBadge" class="pill-tag hidden" style="background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text);">⭐ Streak 0/2</span>
+          </div>
+          <div id="cardAnswerStatusBadge" class="q-status">⚪ Not Answered Yet (尚未作答)</div>
+        </div>
+
+        <div class="q-body">
+          <div class="prompt-box reading-width">
+            <div class="prompt-kicker">📖 Question Instruction (題目作答說明)</div>
+            <div id="cardPromptText" class="prompt-text en"></div>
+          </div>
+
+          <div class="audio-stage reading-width">
+            <div class="blind-pill">🙈 Blind Listening Mode (盲聽模式：作答中隱藏音檔台詞)</div>
+            <button type="button" id="playAudioBtn" class="btn btn-indigo play-btn" onclick="playCurrentQuestionAudio()">
+              <span id="playAudioIcon" style="font-size: 22px;">🔊</span>
+              <span id="playAudioText">Play Question Audio (播放題目發音)</span>
+            </button>
+            <div id="audioStatusFeedback" class="audio-feedback">💡 Tap the button above to listen (點擊上方按鈕聽音檔)</div>
+          </div>
+
+          <div class="ans-area">
+            <div class="ans-head">
+              <span>✍️ Select or Enter Your Answer (請選擇或輸入你的答案):</span>
+              <span id="copsMiniReminder" class="pill-tag hidden" style="background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text);">
+                Check: lowercase letter (a–z) + tick vowel/consonant
+              </span>
+            </div>
+
+            <div id="mcOptionsContainer" class="mc-grid cols-2"></div>
+
+            <!-- Part B Composite UI -->
+            <div id="partBContainer" class="partb-box hidden">
+              <div>
+                <div class="partb-step-title en">Step 1: Write or tap beginning letter (a–z) (步驟一：填入字首小寫字母)</div>
+                <div class="partb-letter-row" style="margin-top: 10px;">
+                  <input type="text" id="partBLetterInput" maxlength="2" placeholder="a-z" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="onPartBInputChange()" class="partb-input" aria-label="Beginning letter" />
+                  <div class="alpha-wrap">
+                    <div class="alpha-hint">Tap a letter (淺粉紅 = vowel 母音，淺粉藍 = consonant 子音):</div>
+                    <div id="alphabetQuickGrid" class="alpha-grid"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="padding-top: 12px; border-top: 1px solid var(--border-oat);">
+                <div class="partb-step-title en">Step 2: Tick "vowel" or "consonant" (步驟二：勾選母音或子音)</div>
+                <div class="partb-cat-grid" style="margin-top: 10px;">
+                  <button type="button" id="partBVowelBtn" class="cat-btn vowel" onclick="selectPartBCategory('vowel')">
+                    <span style="display:flex; align-items:center; gap:9px;">
+                      <span class="cat-icon">🔤</span>
+                      <span>vowel (母音: a, e, i, o, u)</span>
+                    </span>
+                    <span class="cat-check" id="partBVowelCheck"></span>
+                  </button>
+                  <button type="button" id="partBConsonantBtn" class="cat-btn consonant" onclick="selectPartBCategory('consonant')">
+                    <span style="display:flex; align-items:center; gap:9px;">
+                      <span class="cat-icon">🧩</span>
+                      <span>consonant (子音: 其餘21字)</span>
+                    </span>
+                    <span class="cat-check" id="partBConsonantCheck"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="partBCheckRow" class="hidden" style="display:flex; justify-content:center; padding-top:4px;">
+                <button type="button" id="partBCheckBtn" class="btn btn-emerald" onclick="checkPartBStudyAnswer()">
+                  ✔ Check Answer (檢查答案)
+                </button>
+              </div>
+            </div>
+
+            <!-- Study Mode Feedback (Cola v4 2-miss subtle Chinese hint) -->
+            <div id="studyFeedbackBox" class="feedback-box"></div>
+
+            <!-- Exam Mode Stay Notification -->
+            <div id="answerLockedStayBanner" class="stay-banner hidden">
+              ✅ Answer recorded! Screen stays still for review. Click "Next Question" below when ready. (答案已記錄！請按下方「Next Question 下一題」繼續。)
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Bar (Strict single horizontal row) -->
+          <div class="bottom-nav-wrap">
+            <div class="bottom-nav">
+              <button type="button" id="prevQuestionBtn" class="btn" onclick="goToQuestion(currentIndex - 1)">⬅️ Previous (上一題)</button>
+              <button type="button" id="skipQuestionBtn" class="btn btn-amber" onclick="skipCurrentQuestion()">⏭️ Skip (跳過)</button>
+              <button type="button" id="nextQuestionBtn" class="btn btn-indigo" onclick="goToQuestion(currentIndex + 1)">Next Question ➡️ (下一題)</button>
+              <button type="button" id="submitExamBtn" class="btn btn-emerald" onclick="submitExam()">🏁 Submit Exam (交卷看成績)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SAVED ERROR BANK (localStorage) -->
+    <section id="tabContent-bank" class="stack hidden">
+      <div class="card panel stack">
+        <div class="score-hero">
+          <div>
+            <h2 style="margin:0 0 4px; font-size: 19px; font-weight: 900;">📒 Saved Error Bank (累積錯題本)</h2>
+            <p style="margin:0; font-size: 13px; color: var(--text-muted); font-weight: 700;">
+              Every wrong or skipped question is saved on this device. Get it right <b>2 times in a row (1st try in Study Mode)</b> to clear it! (每答錯或跳過都會自動儲存；連續答對 2 次即可消滅錯題！)
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="startBankPracticeBtn" class="btn btn-rose" onclick="startSavedErrorBankPractice()">
+              🔥 Practice Saved Errors (<span id="bankCountBtnLabel">0</span>)
+            </button>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; border-top:1px solid var(--soft-surface-2);">
+          <button type="button" class="btn btn-sm btn-indigo" onclick="exportErrorBankTxt()">📥 Export .txt</button>
+          <button type="button" class="btn btn-sm" onclick="exportErrorBankJson()">💾 Backup .json</button>
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('importBankInput').click()">📂 Restore .json</button>
+          <input type="file" id="importBankInput" accept=".json" class="hidden" onchange="importErrorBankJson(event)" />
+          <button type="button" class="btn btn-sm btn-amber" onclick="clearErrorBankAll()">🗑️ Clear All (清空)</button>
+        </div>
+      </div>
+
+      <div id="errorBankList" class="stack"></div>
+
+      <div class="card panel stack">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <h3 style="margin:0; font-size: 15px; font-weight: 900;">📈 Recent Score History (近期測驗紀錄)</h3>
+          <button type="button" class="btn btn-sm" onclick="clearScoreHistory()">Clear History</button>
+        </div>
+        <div id="scoreHistoryContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: UPLOAD / PASTE -->
+    <section id="tabContent-upload" class="stack hidden">
+      <div class="card panel stack">
+        <div class="score-hero">
+          <div>
+            <h2 style="margin:0 0 4px; font-size: 18px; font-weight: 900;">📥 Upload Questions &amp; Audio Script (題庫上傳)</h2>
+            <p style="margin:0; font-size: 12.5px; color: var(--text-muted); font-weight: 700;">Paste structured text or upload .txt / .md / .csv / .json files.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-sm btn-indigo" onclick="copyAIPromptTemplate()">🤖 Copy AI Prompt</button>
+            <button type="button" class="btn btn-sm" onclick="downloadSampleFile('txt')">⬇️ .txt Sample</button>
+            <button type="button" class="btn btn-sm" onclick="downloadSampleFile('csv')">⬇️ .csv Sample</button>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-top:10px; border-top:1px solid var(--soft-surface-2);">
+          <span style="font-size:12.5px; font-weight:900; color:var(--text-muted);">Built-in Decks (內建題庫):</span>
+          <button type="button" class="btn btn-sm btn-indigo" onclick="loadPresetDeck('u5')">🎂 Grade 2 Unit 5 (18 Qs)</button>
+          <button type="button" class="btn btn-sm btn-amber" onclick="loadPresetDeck('u4')">😊 Grade 2 Unit 4 (18 Qs)</button>
+        </div>
+      </div>
+
+      <div class="upload-grid">
+        <div class="stack">
+          <div class="drop-box">
+            <div style="font-size: 28px;">📂</div>
+            <div style="font-size: 12.5px; font-weight: 800;">Choose File (.txt / .md / .csv / .json)</div>
+            <input type="file" id="fileUploadInput" accept=".txt,.md,.csv,.json" class="hidden" onchange="handleFileUpload(event)" />
+            <button type="button" class="btn btn-sm btn-indigo" onclick="document.getElementById('fileUploadInput').click()">Choose File...</button>
+          </div>
+          <div class="card panel stack">
+            <div style="font-size: 12.5px; font-weight: 900;">💡 Format Example (格式範例):</div>
+            <pre class="code-sample">[題號] Part A - Q1
+[題型] MC2
+[音檔台詞] dinosaur
+[題目] Listen and pick same syllables.
+[選項] hungry; elephant
+[正解] elephant
+[解析] dinosaur (3) matches elephant (3).</pre>
+          </div>
+        </div>
+
+        <div class="card panel stack">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:13px; font-weight:900;">📝 Paste or Edit Raw Text (貼上或編輯題庫):</span>
+            <button type="button" class="btn btn-sm btn-rose" onclick="clearRawTextarea()">Clear (清空)</button>
+          </div>
+          <textarea id="rawTextInput" class="raw-textarea" placeholder="Paste questions here..."></textarea>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <span style="font-size:12.5px; font-weight:800; color:var(--text-muted);">Loaded: <b id="loadedCountText">18</b> questions</span>
+            <button type="button" class="btn btn-indigo" onclick="parseAndLoadFromTextarea(false, 'Custom Deck')">🚀 Parse &amp; Start (解析並開始)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: REPORT -->
+    <section id="tabContent-report" class="stack hidden">
+      <div class="card panel stack">
+        <div class="score-hero">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div id="scoreBadgeCircle" class="score-circle">
+              <span id="reportScoreNumber" class="score-num">0</span>
+              <span class="score-sub">Score (總分)</span>
+            </div>
+            <div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:5px;">
+                <span id="reportGradeTag" class="pill-tag">Not Graded Yet</span>
+                <span id="reportTimestamp" style="font-size:12px; font-weight:800; color:var(--text-muted);"></span>
+              </div>
+              <h2 style="margin:0; font-size:19px; font-weight:900;">Diagnostic Score Report (成績單與錯題訂正)</h2>
+            </div>
+          </div>
+
+          <div class="stats-3">
+            <div class="stat-box ok"><div class="stat-val" id="reportCorrectCount">0</div><div class="stat-lbl">⭕ Correct (答對)</div></div>
+            <div class="stat-box bad"><div class="stat-val" id="reportWrongCount">0</div><div class="stat-lbl">❌ Wrong (答錯)</div></div>
+            <div class="stat-box skip"><div class="stat-val" id="reportSkippedCount">0</div><div class="stat-lbl">⏭️ Skipped (跳過)</div></div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:12px; border-top:1px solid var(--soft-surface-2);">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="retryWrongBtn" class="btn btn-sm btn-rose" onclick="startRetryWrongAndSkipped()">
+              🔥 <span id="retryWrongBtnTitle">Retry Wrong &amp; Skipped (重測錯題)</span>
+            </button>
+            <button type="button" class="btn btn-sm" onclick="resetFullDeckQuiz()">🔄 Restart Deck (整份重考)</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-sm btn-indigo" onclick="copyErrorReport()">📋 Copy Error Log</button>
+            <button type="button" class="btn btn-sm" onclick="downloadErrorReportTxt()">📥 Export .txt</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" id="filterBtn-issues" class="filter-btn active" onclick="setReportFilter('issues')">🚨 Wrong + Skipped (需訂正)</button>
+        <button type="button" id="filterBtn-wrong" class="filter-btn" onclick="setReportFilter('wrong')">❌ Wrong Only (只看答錯)</button>
+        <button type="button" id="filterBtn-skipped" class="filter-btn" onclick="setReportFilter('skipped')">⏭️ Skipped Only (只看跳過)</button>
+        <button type="button" id="filterBtn-all" class="filter-btn" onclick="setReportFilter('all')">📋 Show All (顯示全部)</button>
+      </div>
+
+      <div id="reportReviewList" class="stack"></div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-wrap"></div>
+
+  <script>
+    /********************************************************************
+     * 1. EMBEDDED PRESET DECKS (OFFLINE, PRIVACY-SAFE)
+     ********************************************************************/
+    const PRESET_DECKS = {
+      u4: {
+        title: 'Grade 2 • Unit 4 Listening (Feelings & Phonics)',
+        raw: "[題號] Part A - Q1\n[題型] MC2\n[音檔台詞] dinosaur\n[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)\n[選項] hungry; elephant\n[正解] elephant\n[解析] 播報基準字 dinosaur (di-no-saur，3 音節)。選項 elephant (el-e-phant，3 音節) 符合；hungry (hun-gry) 只有 2 音節。\n\n---\n[題號] Part A - Q2\n[題型] MC2\n[音檔台詞] thirsty\n[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)\n[選項] happy; scarf\n[正解] happy\n[解析] 播報基準字 thirsty (thirs-ty，2 音節)。選項 happy (hap-py，2 音節) 符合；scarf (s-blend 單音節) 只有 1 音節。\n\n---\n[題號] Part A - Q3\n[題型] MC2\n[音檔台詞] sprout\n[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)\n[選項] skates; angry\n[正解] skates\n[解析] 播報基準字 sprout (spr-out，1 音節)。選項 skates (sk-ates，1 音節) 符合；angry (an-gry) 有 2 音節。\n\n---\n[題號] Part A - Q4\n[題型] MC2\n[音檔台詞] nervous\n[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)\n[選項] smile; cookie\n[正解] cookie\n[解析] 播報基準字 nervous (ner-vous，2 音節)。選項 cookie (cook-ie，2 音節) 符合；smile (sm-ile) 只有 1 音節。\n\n---\n[題號] Part A - Q5\n[題型] MC2\n[音檔台詞] butterfly\n[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)\n[選項] scared; potato\n[正解] potato\n[解析] 播報基準字 butterfly (but-ter-fly，3 音節)。選項 potato (po-ta-to，3 音節) 符合；scared 只有 1 音節。\n\n---\n[題號] Part B - Q6\n[題型] PART_B\n[音檔台詞] angry\n[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)\n[選項] vowel, consonant\n[正解] a - vowel\n[解析] 播報字 angry 字首字母為 a，屬於母音 (vowel: a, e, i, o, u)。\n\n---\n[題號] Part B - Q7\n[題型] PART_B\n[音檔台詞] scarf\n[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)\n[選項] vowel, consonant\n[正解] s - consonant\n[解析] 播報字 scarf 是 sc- 子音群 (sc-arf)，字首字母為 s，屬於子音 (consonant)。\n\n---\n[題號] Part B - Q8\n[題型] PART_B\n[音檔台詞] upset\n[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)\n[選項] vowel, consonant\n[正解] u - vowel\n[解析] 播報字 upset (up-set) 字首字母為 u，屬於母音 (vowel: a, e, i, o, u)。\n\n---\n[題號] Part B - Q9\n[題型] PART_B\n[音檔台詞] tired\n[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)\n[選項] vowel, consonant\n[正解] t - consonant\n[解析] 播報字 tired 字首字母為 t，屬於子音 (consonant)。\n\n---\n[題號] Part B - Q10\n[題型] PART_B\n[音檔台詞] itchy\n[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)\n[選項] vowel, consonant\n[正解] i - vowel\n[解析] 播報字 itchy 字首字母為 i，屬於母音 (vowel: a, e, i, o, u)。\n\n---\n[題號] Part C - Q11\n[題型] MC3\n[音檔台詞] leaf\n[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)\n[選項] desk; bee; bat\n[正解] bee\n[解析] 播報字 leaf (l-eaf，ea 發長母音 Long E /iː/)。bee (b-ee) 同為 Long E /iː/；desk 為短 E，bat 為短 A。\n\n---\n[題號] Part C - Q12\n[題型] MC3\n[音檔台詞] nest\n[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)\n[選項] sea; key; sled\n[正解] sled\n[解析] 播報字 nest (n-est，短母音 Short E /ɛ/)。sled (sl-ed) 同為 Short E /ɛ/；sea 與 key 皆為 Long E /iː/。\n\n---\n[題號] Part C - Q13\n[題型] MC3\n[音檔台詞] street\n[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)\n[選項] key; peg; map\n[正解] key\n[解析] 播報字 street (str-eet，ee 發長母音 Long E /iː/)。key (ey) 同發 Long E /iː/；peg 為短 E，map 為短 A。\n\n---\n[題號] Part C - Q14\n[題型] MC3\n[音檔台詞] snail\n[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)\n[選項] pet; seed; gate\n[正解] gate\n[解析] 播報字 snail (sn-ail，ai 發長母音 Long A /eɪ/)。gate (a_e) 同發 Long A /eɪ/；seed 是 Long E /iː/，注意區分長 A 與長 E！\n\n---\n[題號] Part C - Q15\n[題型] MC3\n[音檔台詞] elf\n[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)\n[選項] me; test; rain\n[正解] test\n[解析] 播報字 elf (短母音 Short E /ɛ/)。test (t-est) 同為 Short E /ɛ/；me 是 Long E，rain 是 Long A。\n\n---\n[題號] Part D - Q16\n[題型] MC3\n[音檔台詞] Are you hungry?\n[題目] Listen to the question and choose the only correct positive short answer. (聽問句，選出唯一正確的肯定簡答。)\n[選項] Yes, I'm.; Yes, I am.; Yes, I do.\n[正解] Yes, I am.\n[解析] 肯定簡答「不可以縮寫」！Are you...? 的肯定簡答必須寫 Yes, I am.，不可寫成 Yes, I'm.，也不能混用助動詞 do。\n\n---\n[題號] Part D - Q17\n[題型] MC3\n[音檔台詞] The red cups are clean.\n[題目] Listen to the sentence. Which sentence replaces the underlined plural noun correctly? (聽句子，哪一句正確使用代名詞取代複數的 The red cups？)\n[選項] They are clean.; It is clean.; He is clean.\n[正解] They are clean.\n[解析] The red cups 是「複數」名詞 (多個杯子)，不論人或物品，複數都必須用代名詞 They，並搭配複數動詞 are。\n\n---\n[題號] Part D - Q18\n[題型] MC3\n[音檔台詞] Mia says, I am cold. What should Mia do?\n[題目] Listen carefully and choose the best response. (仔細聽句子，選出最適合的回應。)\n[選項] Take off your sweater.; Eat something.; Put on your jacket.\n[正解] Put on your jacket.\n[解析] 錄音中 Mia 說 I am cold. (我覺得冷)，最合理的建議是 Put on your jacket. (穿上你的外套)。"
+      },
+      u5: {
+        title: 'Grade 2 • Unit 5 Listening (Months, Dates & Phonics)',
+        raw: "[題號] Part A - Q1\n[題型] MC2\n[音檔台詞] October\n[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)\n[選項] August; November\n[正解] November\n[解析] 播報基準字 October (Oc-to-ber，3 音節)。選項 November (No-vem-ber，3 音節) 符合；August (Au-gust) 只有 2 音節。\n\n---\n[題號] Part A - Q2\n[題型] MC2\n[音檔台詞] spring\n[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)\n[選項] March; April\n[正解] March\n[解析] 播報基準字 spring (spr-ing，1 音節)。選項 March (1 音節) 符合；April (A-pril) 有 2 音節。\n\n---\n[題號] Part A - Q3\n[題型] MC2\n[音檔台詞] winter\n[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)\n[選項] July; June\n[正解] July\n[解析] 播報基準字 winter (win-ter，2 音節)。選項 July (Ju-ly，2 音節) 符合；June 只有 1 音節。\n\n---\n[題號] Part A - Q4\n[題型] MC2\n[音檔台詞] September\n[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)\n[選項] April; calendar\n[正解] calendar\n[解析] 播報基準字 September (Sep-tem-ber，3 音節)。選項 calendar (cal-en-dar，3 音節) 符合；April 只有 2 音節。\n\n---\n[題號] Part A - Q5\n[題型] MC2\n[音檔台詞] autumn\n[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)\n[選項] string; summer\n[正解] summer\n[解析] 播報基準字 autumn (au-tumn，2 音節)。選項 summer (sum-mer，2 音節) 符合；string (str-ing) 只有 1 音節。\n\n---\n[題號] Part B - Q6\n[題型] PART_B\n[音檔台詞] August\n[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)\n[選項] vowel, consonant\n[正解] a - vowel\n[解析] 播報字 August (Au-gust) 字首字母為 a，屬於母音 (vowel: a, e, i, o, u)。月份專有名詞書寫時首字母要大寫喔！\n\n---\n[題號] Part B - Q7\n[題型] PART_B\n[音檔台詞] spray\n[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)\n[選項] vowel, consonant\n[正解] s - consonant\n[解析] 播報字 spray 是 spr- 三字母子音群 (spr-ay)，字首第一個字母為 s，屬於子音 (consonant)。\n\n---\n[題號] Part B - Q8\n[題型] PART_B\n[音檔台詞] insect\n[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)\n[選項] vowel, consonant\n[正解] i - vowel\n[解析] 播報字 insect (in-sect) 字首字母為 i，屬於母音 (vowel: a, e, i, o, u)。\n\n---\n[題號] Part B - Q9\n[題型] PART_B\n[音檔台詞] March\n[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)\n[選項] vowel, consonant\n[正解] m - consonant\n[解析] 播報字 March 字首字母為 m，屬於子音 (consonant)。\n\n---\n[題號] Part B - Q10\n[題型] PART_B\n[音檔台詞] orange\n[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)\n[選項] vowel, consonant\n[正解] o - vowel\n[解析] 播報字 orange (or-ange) 字首字母為 o，屬於母音 (vowel: a, e, i, o, u)。\n\n---\n[題號] Part C - Q11\n[題型] MC3\n[音檔台詞] bike\n[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)\n[選項] fish; pie; sit\n[正解] pie\n[解析] 播報字 bike (b-ike，i_e 發長母音 Long I /aɪ/)。pie (p-ie) 同為 Long I /aɪ/；fish 與 sit 皆為短 I /ɪ/。\n\n---\n[題號] Part C - Q12\n[題型] MC3\n[音檔台詞] string\n[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)\n[選項] sky; kite; pin\n[正解] pin\n[解析] 播報字 string (str-ing，短母音 Short I /ɪ/)。pin (p-in) 同為 Short I /ɪ/；sky (y) 與 kite (i_e) 皆為 Long I /aɪ/。\n\n---\n[題號] Part C - Q13\n[題型] MC3\n[音檔台詞] knight\n[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)\n[選項] cry; rip; pig\n[正解] cry\n[解析] 播報字 knight (kn-ight，k 不發音，igh 發長母音 Long I /aɪ/)。cry (cr-y) 同為 Long I /aɪ/；rip 與 pig 皆為短 I /ɪ/。\n\n---\n[題號] Part C - Q14\n[題型] MC3\n[音檔台詞] squid\n[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)\n[選項] light; tie; pill\n[正解] pill\n[解析] 播報字 squid (squ-id，短母音 Short I /ɪ/)。pill (p-ill) 同為 Short I /ɪ/；light 與 tie 皆為 Long I /aɪ/。\n\n---\n[題號] Part C - Q15\n[題型] MC3\n[音檔台詞] stripe\n[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)\n[選項] ring; hive; fit\n[正解] hive\n[解析] 播報字 stripe (str-ipe，i_e 發長母音 Long I /aɪ/)。hive (h-ive) 同為 Long I /aɪ/；ring 與 fit 皆為短 I /ɪ/。\n\n---\n[題號] Part D - Q16\n[題型] MC3\n[音檔台詞] Ben's birthday is on May third.\n[題目] Listen to the date and choose the correct written form. (聽日期，選出正確的序數寫法。)\n[選項] May 1st; May 2nd; May 3rd\n[正解] May 3rd\n[解析] 英文日期使用序數：third (第三) 縮寫為 3rd (first=1st, second=2nd, third=3rd)。\n\n---\n[題號] Part D - Q17\n[題型] TF\n[音檔台詞] Is it August fifth? No, it isn't. It is August fifteenth.\n[題目] True or False: Today is August 5th. (是非題：今天是八月五日。)\n[選項] True (正確); False (錯誤)\n[正解] False (錯誤)\n[解析] 錄音說 No, it isn't. It is August fifteenth. (不是，今天是八月十五日)，因此今天是八月五日為錯誤 (False)。\n\n---\n[題號] Part D - Q18\n[題型] MC3\n[音檔台詞] June, July, and August are hot months. Emma wears shorts and a T-shirt.\n[題目] Listen carefully. Which season is Emma talking about? (仔細聽，Emma 正在說哪一個季節？)\n[選項] Summer; Winter; Spring\n[正解] Summer\n[解析] 六月、七月、八月 (June, July, August) 天氣炎熱、穿短褲短袖，是夏天 (Summer)。"
+      }
+    };
+
+    const STORAGE_KEYS = {
+      bank: 'cola_listening_error_bank_v1',
+      prefs: 'cola_listening_prefs_v1',
+      history: 'cola_listening_history_v1'
+    };
+
+    /********************************************************************
+     * 2. GLOBAL STATE
+     ********************************************************************/
+    let currentDeckKey = 'u5';
+    let currentDeckLabel = PRESET_DECKS.u5.title;
+    let fullQuestionDeck = [];
+    let activeQuestions = [];
+    let userAnswers = {};
+    let currentIndex = 0;
+    let isRetryMode = false;
+    let isBankPracticeMode = false;
+    let learningMode = 'exam'; // 'exam' | 'study'
+
+    // Study mode per-question state
+    let studyWrongCounts = {};
+    let studySolved = {};
+    let bankSynced = {}; // prevents double-updating error bank for same question in one attempt
+
+    // TTS Engine State (Cola v4 iPad Safari safe)
+    let selectedAccent = 'en-US';
+    let selectedSpeed = 0.85;
+    let availableVoices = [];
+    let playbackToken = 0;
+    let activeAudioTimers = [];
+    window._activeUtterance = null;
+
+    // Part B scratchpad
+    let currentPartBLetter = '';
+    let currentPartBCategory = '';
+
+    // Clock & timer (starts strictly on FIRST Play Question Audio click)
+    let quizStartDateStr = '----/--/--';
+    let quizStartTimeStr = '--:--';
+    let quizElapsedSeconds = 0;
+    let quizTimerInterval = null;
+    let isQuizTimerRunning = false;
+    let currentReportFilter = 'issues';
+
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+
+    /********************************************************************
+     * 3. SAFE LOCALSTORAGE HELPERS & ERROR BANK (2-STREAK MASTERY)
+     ********************************************************************/
+    function safeGetStorage(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function normalizeErrorKey(q) {
+      const t = String(q.type || '').trim().toUpperCase();
+      const a = String(q.audioScript || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const ans = String(q.answer || '').trim().toLowerCase();
+      return `${t}|${a}|${ans}`;
+    }
+
+    function loadErrorBank() {
+      const data = safeGetStorage(STORAGE_KEYS.bank, {});
+      return (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
+    }
+
+    function saveErrorBank(bank) {
+      safeSetStorage(STORAGE_KEYS.bank, bank);
+      refreshErrorBankBadges();
+    }
+
+    function recordMissInErrorBank(q, isSkip, userAnswer) {
+      const bank = loadErrorBank();
+      const key = normalizeErrorKey(q);
+      const prev = bank[key] || {
+        key,
+        q: { ...q },
+        wrongCount: 0,
+        skipCount: 0,
+        streak: 0,
+        lastMissedDate: '',
+        lastUserAnswer: ''
+      };
+      if (isSkip) prev.skipCount += 1;
+      else prev.wrongCount += 1;
+      prev.streak = 0; // Reset consecutive mastery streak on any miss/skip
+      prev.lastMissedDate = todayISO();
+      prev.lastUserAnswer = String(userAnswer || '');
+      prev.q = { ...q };
+      bank[key] = prev;
+      saveErrorBank(bank);
+      return prev;
+    }
+
+    function recordCorrectInErrorBank(q) {
+      const bank = loadErrorBank();
+      const key = normalizeErrorKey(q);
+      if (!bank[key]) return { inBank: false, mastered: false, streak: 0 };
+      bank[key].streak = (bank[key].streak || 0) + 1;
+      if (bank[key].streak >= 2) {
+        delete bank[key];
+        saveErrorBank(bank);
+        return { inBank: true, mastered: true, streak: 2 };
+      }
+      saveErrorBank(bank);
+      return { inBank: true, mastered: false, streak: bank[key].streak };
+    }
+
+    function getErrorBankEntries() {
+      const bank = loadErrorBank();
+      return Object.values(bank).sort((a, b) => (b.lastMissedDate || '').localeCompare(a.lastMissedDate || ''));
+    }
+
+    function refreshErrorBankBadges() {
+      const count = getErrorBankEntries().length;
+      const tabBadge = document.getElementById('bankTabBadge');
+      const btnLabel = document.getElementById('bankCountBtnLabel');
+      const opt = document.getElementById('quickDeckErrorOpt');
+      if (tabBadge) {
+        tabBadge.textContent = count;
+        tabBadge.classList.toggle('hidden', count === 0);
+      }
+      if (btnLabel) btnLabel.textContent = count;
+      if (opt) opt.textContent = `Saved Error Bank (${count})`;
+    }
+
+    function savePrefs() {
+      const doublePlay = document.getElementById('doublePlayToggle')?.checked ?? true;
+      const echoHint = document.getElementById('echoHintToggle')?.checked ?? true;
+      safeSetStorage(STORAGE_KEYS.prefs, {
+        accent: selectedAccent,
+        speed: selectedSpeed,
+        doublePlay,
+        echoHint,
+        mode: learningMode
+      });
+    }
+
+    function loadPrefs() {
+      const p = safeGetStorage(STORAGE_KEYS.prefs, null);
+      if (!p) return;
+      if (p.accent === 'en-GB' || p.accent === 'en-US') selectedAccent = p.accent;
+      if ([0.7, 0.85, 1.0].includes(Number(p.speed))) selectedSpeed = Number(p.speed);
+      if (typeof p.doublePlay === 'boolean') {
+        const el = document.getElementById('doublePlayToggle');
+        if (el) el.checked = p.doublePlay;
+      }
+      if (typeof p.echoHint === 'boolean') {
+        const el = document.getElementById('echoHintToggle');
+        if (el) el.checked = p.echoHint;
+      }
+      if (p.mode === 'study' || p.mode === 'exam') learningMode = p.mode;
+    }
+
+    function saveScoreHistory(entry) {
+      const list = safeGetStorage(STORAGE_KEYS.history, []);
+      list.unshift(entry);
+      safeSetStorage(STORAGE_KEYS.history, list.slice(0, 15));
+    }
+
+    /********************************************************************
+     * 4. QUIZ CLOCK (STARTS ON FIRST PLAY AUDIO CLICK)
+     ********************************************************************/
+    function updateElapsedTimerDisplay() {
+      const m = Math.floor(quizElapsedSeconds / 60);
+      const s = quizElapsedSeconds % 60;
+      const el = document.getElementById('quizElapsedTimer');
+      if (el) el.textContent = `${pad2(m)}:${pad2(s)}`;
+    }
+
+    function stopQuizClock() {
+      if (quizTimerInterval) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+      }
+      isQuizTimerRunning = false;
+    }
+
+    function initOrResetQuizClock(resetElapsedOnly = false) {
+      if (!resetElapsedOnly) {
+        quizStartDateStr = '----/--/--';
+        quizStartTimeStr = '--:--';
+        const dEl = document.getElementById('quizDateDisplay');
+        const tEl = document.getElementById('quizStartTimeDisplay');
+        if (dEl) dEl.textContent = quizStartDateStr;
+        if (tEl) tEl.textContent = quizStartTimeStr;
+      }
+      quizElapsedSeconds = 0;
+      updateElapsedTimerDisplay();
+      stopQuizClock();
+    }
+
+    function startQuizClock() {
+      if (isQuizTimerRunning) return;
+      isQuizTimerRunning = true;
+      if (quizStartDateStr === '----/--/--' || quizStartTimeStr === '--:--') {
+        const now = new Date();
+        quizStartDateStr = todayISO();
+        quizStartTimeStr = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        const dEl = document.getElementById('quizDateDisplay');
+        const tEl = document.getElementById('quizStartTimeDisplay');
+        if (dEl) dEl.textContent = quizStartDateStr;
+        if (tEl) tEl.textContent = quizStartTimeStr;
+      }
+      if (quizTimerInterval) clearInterval(quizTimerInterval);
+      quizTimerInterval = setInterval(() => {
+        quizElapsedSeconds += 1;
+        updateElapsedTimerDisplay();
+      }, 1000);
+    }
+
+    function resetQuizClock() {
+      initOrResetQuizClock(false);
+      showToast('🔄 Timer reset! Starts on first Play Audio. (時間已重置)', 'info');
+    }
+
+    /********************************************************************
+     * 5. IPAD-SAFARI-SAFE TTS ENGINE (wasBusy + playbackToken + GC guard)
+     ********************************************************************/
+    function clearAllAudioTimers() {
+      activeAudioTimers.forEach(t => clearTimeout(t));
+      activeAudioTimers = [];
+    }
+
+    function stopAllAudioAndTimers() {
+      playbackToken += 1;
+      clearAllAudioTimers();
+      let wasBusy = false;
+      if ('speechSynthesis' in window) {
+        wasBusy = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+        if (wasBusy) window.speechSynthesis.cancel();
+      }
+      window._activeUtterance = null;
+      const playIcon = document.getElementById('playAudioIcon');
+      const playBtn = document.getElementById('playAudioBtn');
+      if (playIcon) playIcon.textContent = '🔊';
+      if (playBtn) playBtn.classList.remove('speaking-pulse');
+      return wasBusy;
+    }
+
+    function sanitizeSpeechText(text) {
+      // Remove accidental phonics breakdown hyphens (e.g. b-in, kan-ga-roo) while keeping T-shirt
+      return String(text || '').trim().replace(/\b(?!T-shirt\b)([a-z]{1,4})-([a-z]{1,5})(?:-([a-z]{1,5}))?\b/g, '$1$2$3');
+    }
+
+    function loadNativeSpeechVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      updateVoiceDropdownForAccent();
+    }
+
+    function updateVoiceDropdownForAccent() {
+      const select = document.getElementById('voiceSelect');
+      if (!select) return;
+      select.innerHTML = '<option value="">Default Native Voice (系統預設人聲)</option>';
+      const prefix = selectedAccent === 'en-US' ? 'en-us' : 'en-gb';
+      const filtered = availableVoices.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(prefix));
+      filtered.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        select.appendChild(opt);
+      });
+    }
+
+    function onVoiceSelectChange() {}
+
+    function pickVoiceForAccent(accent) {
+      if (!availableVoices.length && 'speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+      const select = document.getElementById('voiceSelect');
+      const uri = select ? select.value : '';
+      if (uri) {
+        const custom = availableVoices.find(v => v.voiceURI === uri);
+        if (custom) return custom;
+      }
+      const target = accent.toLowerCase().replace('_', '-');
+      let matches = availableVoices.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-') === target);
+      if (!matches.length) {
+        matches = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      }
+      return matches.find(v => /Google|Natural|Enhanced|Siri|Samantha|Daniel|Arthur|Oliver/i.test(v.name)) || matches[0] || null;
+    }
+
+    function speakOnce(text, token, onEnd, accentOverride) {
+      if (token !== playbackToken || !('speechSynthesis' in window)) return;
+      const clean = sanitizeSpeechText(text);
+      const u = new SpeechSynthesisUtterance(clean);
+      window._activeUtterance = u; // GC guard for Chrome/Safari
+      const accent = accentOverride || selectedAccent;
+      u.lang = accent;
+      u.rate = selectedSpeed;
+      const v = pickVoiceForAccent(accent);
+      if (v) u.voice = v;
+      u.onend = () => { if (token === playbackToken && onEnd) onEnd(); };
+      u.onerror = () => { if (token === playbackToken && onEnd) onEnd(); };
+      window.speechSynthesis.speak(u);
+    }
+
+    function playCurrentQuestionAudio() {
+      if (!activeQuestions.length) return;
+      const q = activeQuestions[currentIndex];
+      if (!q || !q.audioScript) return;
+
+      startQuizClock();
+      const wasBusy = stopAllAudioAndTimers();
+      const myToken = playbackToken;
+
+      const statusEl = document.getElementById('audioStatusFeedback');
+      const playIcon = document.getElementById('playAudioIcon');
+      const playBtn = document.getElementById('playAudioBtn');
+      const doublePlay = document.getElementById('doublePlayToggle')?.checked ?? true;
+      const echoHint = document.getElementById('echoHintToggle')?.checked ?? true;
+
+      if (!('speechSynthesis' in window)) {
+        if (statusEl) statusEl.textContent = '⚠️ Browser does not support Web Speech API.';
+        return;
+      }
+
+      const runPlayback = () => {
+        if (myToken !== playbackToken) return;
+        if (playIcon) playIcon.textContent = '🗣️';
+        if (playBtn) playBtn.classList.add('speaking-pulse');
+        if (statusEl) {
+          statusEl.innerHTML = `<span style="color:var(--indigo-text)">🔊 Playing 1st time (${selectedAccent === 'en-US' ? 'US' : 'UK'}, ${selectedSpeed}x)...</span>`;
+        }
+
+        speakOnce(q.audioScript, myToken, () => {
+          if (!doublePlay) {
+            if (playIcon) playIcon.textContent = '🔊';
+            if (playBtn) playBtn.classList.remove('speaking-pulse');
+            if (statusEl) {
+              statusEl.innerHTML = echoHint
+                ? '<span style="color:var(--emerald-text)">🧠 Echo: Hold the sound in your mind for 3s, then answer!</span>'
+                : '<span>✅ Audio finished. Select your answer below.</span>';
+            }
+            return;
+          }
+
+          let countdown = 3;
+          const showCountdown = () => {
+            if (statusEl) {
+              statusEl.innerHTML = `<span style="color:var(--amber-text)">⏳ Echo Pause ${countdown}s before 2nd reading... (停頓 ${countdown} 秒)</span>`;
+            }
+          };
+          showCountdown();
+
+          const tick = () => {
+            if (myToken !== playbackToken) return;
+            countdown -= 1;
+            if (countdown > 0) {
+              showCountdown();
+              activeAudioTimers.push(setTimeout(tick, 1000));
+            } else {
+              if (statusEl) {
+                statusEl.innerHTML = '<span style="color:var(--indigo-text)">🔊 Playing 2nd time... (正在重播第 2 次)</span>';
+              }
+              speakOnce(q.audioScript, myToken, () => {
+                if (playIcon) playIcon.textContent = '🔊';
+                if (playBtn) playBtn.classList.remove('speaking-pulse');
+                if (statusEl) {
+                  statusEl.innerHTML = '<span style="color:var(--emerald-text)">✅ Finished! Choose your answer below.</span>';
+                }
+              });
+            }
+          };
+          activeAudioTimers.push(setTimeout(tick, 1000));
+        });
+      };
+
+      // Synchronous (0ms) when idle for iPad Safari user-gesture preservation
+      if (wasBusy) {
+        activeAudioTimers.push(setTimeout(runPlayback, 60));
+      } else {
+        runPlayback();
+      }
+    }
+
+    function playTextAudio(text, accent) {
+      const wasBusy = stopAllAudioAndTimers();
+      const myToken = playbackToken;
+      const run = () => speakOnce(text, myToken, null, accent);
+      if (wasBusy) activeAudioTimers.push(setTimeout(run, 60));
+      else run();
+    }
+
+    function setAccent(code, silent = false) {
+      stopAllAudioAndTimers();
+      selectedAccent = code;
+      const us = document.getElementById('accentUSBtn');
+      const uk = document.getElementById('accentUKBtn');
+      if (us) us.className = 'btn btn-sm' + (code === 'en-US' ? ' btn-indigo' : '');
+      if (uk) uk.className = 'btn btn-sm' + (code === 'en-GB' ? ' btn-indigo' : '');
+      updateVoiceDropdownForAccent();
+      savePrefs();
+      if (!silent) showToast(code === 'en-US' ? '🇺🇸 US Accent (美式發音)' : '🇬🇧 UK Accent (英式發音)', 'info');
+    }
+
+    function setSpeed(rate, silent = false) {
+      stopAllAudioAndTimers();
+      selectedSpeed = rate;
+      ['0.7', '0.85', '1'].forEach(k => {
+        const btn = document.getElementById(`speed-${k}`);
+        if (btn) btn.className = 'btn btn-sm' + (parseFloat(k) === rate ? ' btn-emerald' : '');
+      });
+      savePrefs();
+    }
+
+    function setLearningMode(mode, silent = false) {
+      stopAllAudioAndTimers();
+      learningMode = mode;
+      const eBtn = document.getElementById('modeBtn-exam');
+      const sBtn = document.getElementById('modeBtn-study');
+      const desc = document.getElementById('modeDescText');
+      if (eBtn) eBtn.className = 'mode-pill' + (mode === 'exam' ? ' active-exam' : '');
+      if (sBtn) sBtn.className = 'mode-pill' + (mode === 'study' ? ' active-study' : '');
+      if (desc) {
+        desc.textContent = mode === 'exam'
+          ? 'Blind exam: answers graded together after Submit. (盲聽測驗，交卷統一算分)'
+          : 'Study mode: Miss #1 = English hint; Miss 2 = subtle 中文 hint; 1st-try correct builds mastery streak! (字卡練習：錯2次出現繁中提示)';
+      }
+      savePrefs();
+      renderExamQuestionCard();
+      if (!silent) showToast(mode === 'exam' ? '🎯 Switched to Exam Mode' : '💡 Switched to Study Mode', 'info');
+    }
+
+    /********************************************************************
+     * 6. PARSER (TAG FORMAT, JSON, CSV, PIPE)
+     ********************************************************************/
+    function splitCsvLine(line) {
+      const out = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if (ch === ',' && !inQ) {
+          out.push(cur.trim()); cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function splitOptionsString(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return [];
+      // Prefer semicolon when present so commas inside options (e.g. "Yes, I am.") are preserved
+      return (s.includes(';') ? s.split(';') : s.split(',')).map(x => x.trim()).filter(Boolean);
+    }
+
+    function parseQuestionsFromRawText(rawText) {
+      const trimmed = String(rawText || '').trim();
+      if (!trimmed) return [];
+
+      // 1. JSON array
+      if (trimmed.startsWith('[')) {
+        try {
+          const arr = JSON.parse(trimmed);
+          if (Array.isArray(arr)) {
+            return arr.map((it, i) => ({
+              id: it.id || `Q${i + 1}`,
+              type: String(it.type || 'MC2').toUpperCase(),
+              audioScript: String(it.audioScript || it.audio || '').trim(),
+              prompt: String(it.prompt || 'Listen carefully and choose the correct answer.').trim(),
+              options: Array.isArray(it.options) ? it.options : splitOptionsString(it.options),
+              answer: String(it.answer || '').trim(),
+              explanation: String(it.explanation || '').trim()
+            })).filter(q => q.audioScript);
+          }
+        } catch (e) {}
+      }
+
+      // 2. Tag format ([音檔台詞])
+      if (trimmed.includes('[音檔台詞]')) {
+        const blocks = trimmed.split(/\r?\n---+\r?\n/);
+        const list = [];
+        blocks.forEach((block, idx) => {
+          const getTag = (t) => {
+            const m = block.match(new RegExp(`\\[${t}\\]\\s*(.+)`));
+            return m ? m[1].trim() : '';
+          };
+          const audio = getTag('音檔台詞');
+          if (!audio) return;
+          const type = (getTag('題型') || 'MC2').toUpperCase();
+          let options = splitOptionsString(getTag('選項'));
+          if (!options.length) options = type === 'TF' ? ['True (正確)', 'False (錯誤)'] : ['Option A', 'Option B'];
+          list.push({
+            id: getTag('題號') || `Q${idx + 1}`,
+            type,
+            audioScript: audio,
+            prompt: getTag('題目') || 'Listen carefully and choose the correct answer.',
+            options,
+            answer: getTag('正解'),
+            explanation: getTag('解析') || 'Listen again and compare the sounds carefully.'
+          });
+        });
+        return list;
+      }
+
+      // 3. Pipe-separated or CSV
+      const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const list = [];
+      lines.forEach((line, idx) => {
+        if (idx === 0 && /Question_ID|Audio_Script/i.test(line)) return;
+        const cols = line.includes('|') ? line.split('|').map(s => s.trim()) : splitCsvLine(line);
+        if (cols.length >= 6 && cols[2]) {
+          list.push({
+            id: cols[0] || `Q${idx + 1}`,
+            type: (cols[1] || 'MC2').toUpperCase(),
+            audioScript: cols[2],
+            prompt: cols[3] || 'Listen carefully and choose the correct answer.',
+            options: splitOptionsString(cols[4]),
+            answer: cols[5],
+            explanation: cols[6] || ''
+          });
+        }
+      });
+      return list;
+    }
+
+    function resetAttemptState(questions, label, opts = {}) {
+      activeQuestions = questions.map(q => ({ ...q }));
+      userAnswers = {};
+      studyWrongCounts = {};
+      studySolved = {};
+      bankSynced = {};
+      currentIndex = 0;
+      isRetryMode = Boolean(opts.retry);
+      isBankPracticeMode = Boolean(opts.bank);
+      currentDeckLabel = label;
+
+      const titleEl = document.getElementById('currentDeckTitle');
+      if (titleEl) titleEl.textContent = label;
+      document.getElementById('retryModeBadge').classList.toggle('hidden', !isRetryMode);
+      document.getElementById('bankModeBadge').classList.toggle('hidden', !isBankPracticeMode);
+
+      initOrResetQuizClock(false);
+      renderExamQuestionCard();
+    }
+
+    function parseAndLoadFromTextarea(skipToast = false, label = 'Custom Deck') {
+      const text = document.getElementById('rawTextInput').value.trim();
+      if (!text) {
+        showToast('Textarea is empty! (內容為空)', 'error');
+        return;
+      }
+      const list = parseQuestionsFromRawText(text);
+      if (!list.length) {
+        showToast('Could not parse questions. Check format tags. (解析失敗)', 'error');
+        return;
+      }
+      fullQuestionDeck = list.map(q => ({ ...q }));
+      document.getElementById('loadedCountText').textContent = list.length;
+      resetAttemptState(fullQuestionDeck, label);
+      switchTab('exam');
+      if (!skipToast) showToast(`🎉 Loaded ${list.length} questions! (已載入 ${list.length} 題)`, 'success');
+    }
+
+    function loadPresetDeck(key, silent = false) {
+      const preset = PRESET_DECKS[key];
+      if (!preset) return;
+      currentDeckKey = key;
+      const sel = document.getElementById('quickDeckSelect');
+      if (sel) sel.value = key;
+      document.getElementById('rawTextInput').value = preset.raw;
+      parseAndLoadFromTextarea(true, preset.title);
+      if (!silent) showToast(`📚 Loaded ${preset.title}`, 'info');
+    }
+
+    function onQuickDeckChange() {
+      const val = document.getElementById('quickDeckSelect').value;
+      if (val === 'error_bank') {
+        startSavedErrorBankPractice();
+      } else {
+        loadPresetDeck(val);
+      }
+    }
+
+    function clearRawTextarea() { document.getElementById('rawTextInput').value = ''; }
+
+    function handleFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('rawTextInput').value = e.target.result;
+        parseAndLoadFromTextarea(false, file.name);
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    /********************************************************************
+     * 7. RENDERING & INTERACTION
+     ********************************************************************/
+    function renderAlphabetQuickGrid() {
+      const grid = document.getElementById('alphabetQuickGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const vowels = new Set(['a', 'e', 'i', 'o', 'u']);
+      'abcdefghijklmnopqrstuvwxyz'.split('').forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = ch;
+        btn.className = 'alpha-btn' + (vowels.has(ch) ? ' vowel' : '');
+        btn.onclick = () => {
+          const input = document.getElementById('partBLetterInput');
+          if (input) { input.value = ch; onPartBInputChange(); }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderExamQuestionCard() {
+      stopAllAudioAndTimers();
+      if (!activeQuestions.length) return;
+
+      const q = activeQuestions[currentIndex];
+      const existingAns = userAnswers[currentIndex];
+      const bank = loadErrorBank();
+      const bankEntry = bank[normalizeErrorKey(q)];
+
+      document.getElementById('cardQuestionNumber').textContent = `Q${pad2(currentIndex + 1)}/${pad2(activeQuestions.length)}`;
+      document.getElementById('cardQuestionId').textContent = q.id;
+      const typeMap = {
+        TF: 'True/False (是非題)',
+        MC2: '2-Option Choice (二選一)',
+        MC3: '3-Option Choice (三選一)',
+        MC4: '4-Option Choice (四選一)',
+        PART_B: 'Beginning Letter + Vowel/Consonant (字首與子母音)'
+      };
+      document.getElementById('cardQuestionTypeBadge').textContent = typeMap[q.type] || q.type;
+
+      const streakBadge = document.getElementById('cardStreakBadge');
+      if (bankEntry) {
+        streakBadge.textContent = `📒 Error Bank Streak ${bankEntry.streak || 0}/2`;
+        streakBadge.classList.remove('hidden');
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+
+      document.getElementById('cardPromptText').textContent = q.prompt;
+      document.getElementById('audioStatusFeedback').textContent = '💡 Tap the button above to listen (點擊上方按鈕聽音檔)';
+
+      const statusBadge = document.getElementById('cardAnswerStatusBadge');
+      const stayBanner = document.getElementById('answerLockedStayBanner');
+      if (learningMode === 'study' && studySolved[currentIndex]) {
+        statusBadge.className = 'q-status answered';
+        statusBadge.textContent = '✅ Solved (已完成)';
+        stayBanner.classList.add('hidden');
+      } else if (!existingAns) {
+        statusBadge.className = 'q-status';
+        statusBadge.textContent = '⚪ Not Answered Yet (尚未作答)';
+        stayBanner.classList.add('hidden');
+      } else if (existingAns.status === 'skipped') {
+        statusBadge.className = 'q-status skipped';
+        statusBadge.textContent = '⏭️ Skipped (已跳過)';
+        stayBanner.classList.add('hidden');
+      } else {
+        statusBadge.className = 'q-status answered';
+        statusBadge.textContent = `🔵 Answered: ${existingAns.value}`;
+        stayBanner.classList.toggle('hidden', learningMode !== 'exam');
+      }
+
+      const mcBox = document.getElementById('mcOptionsContainer');
+      const pbBox = document.getElementById('partBContainer');
+      const cops = document.getElementById('copsMiniReminder');
+      const pbCheckRow = document.getElementById('partBCheckRow');
+
+      if (q.type === 'PART_B') {
+        mcBox.classList.add('hidden');
+        pbBox.classList.remove('hidden');
+        cops.classList.remove('hidden');
+        pbCheckRow.classList.toggle('hidden', learningMode !== 'study');
+        renderPartBInteractiveZone(existingAns);
+      } else {
+        pbBox.classList.add('hidden');
+        cops.classList.add('hidden');
+        mcBox.classList.remove('hidden');
+        renderMCOptionsZone(q, existingAns);
+      }
+
+      renderStudyFeedbackBox(q);
+
+      document.getElementById('prevQuestionBtn').disabled = (currentIndex === 0);
+      document.getElementById('nextQuestionBtn').classList.toggle('hidden', currentIndex >= activeQuestions.length - 1);
+      renderQuestionNavigatorPills();
+    }
+
+    function renderQuestionNavigatorPills() {
+      const container = document.getElementById('questionPillsContainer');
+      container.innerHTML = '';
+      let answered = 0;
+
+      activeQuestions.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const solved = Boolean(studySolved[idx]);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'q-pill';
+        if (solved) {
+          answered += 1;
+          cls += ' solved';
+        } else if (ans && ans.status === 'answered') {
+          answered += 1;
+          cls += ' answered';
+        } else if (ans && ans.status === 'skipped') {
+          cls += ' skipped';
+        }
+        if (idx === currentIndex) cls += ' current';
+        btn.className = cls;
+        btn.textContent = `Q${pad2(idx + 1)}`;
+        btn.title = q.id;
+        btn.onclick = () => goToQuestion(idx);
+        container.appendChild(btn);
+      });
+
+      document.getElementById('statAnswered').textContent = answered;
+      document.getElementById('statTotalCount').textContent = activeQuestions.length;
+    }
+
+    function renderMCOptionsZone(q, existingAns) {
+      const container = document.getElementById('mcOptionsContainer');
+      container.innerHTML = '';
+      container.className = 'mc-grid ' + (q.options.length === 3 ? 'cols-3' : 'cols-2');
+      const letters = ['A', 'B', 'C', 'D'];
+      const solved = learningMode === 'study' && Boolean(studySolved[currentIndex]);
+
+      q.options.forEach((optText, idx) => {
+        const isSelected = existingAns && existingAns.status === 'answered' && existingAns.value === optText;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'mc-opt';
+        let mark = '';
+        if (solved) {
+          if (evaluateQuestionAnswer(q, { status: 'answered', value: optText }).isCorrect) {
+            cls += ' correct'; mark = '✔';
+          }
+        } else if (isSelected) {
+          if (learningMode === 'study' && !evaluateQuestionAnswer(q, existingAns).isCorrect) {
+            cls += ' wrong'; mark = '✕';
+          } else {
+            cls += ' selected'; mark = '✔';
+          }
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="mc-opt-left">
+            <span class="opt-letter">${q.type === 'TF' ? (optText.toLowerCase().startsWith('true') ? '⭕' : '❌') : (letters[idx] || idx + 1)}</span>
+            <span class="opt-text">${escapeHtml(optText)}</span>
+          </span>
+          <span class="opt-mark">${mark}</span>
+        `;
+        btn.onclick = () => selectMCOption(optText);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectMCOption(val) {
+      const q = activeQuestions[currentIndex];
+      if (!q) return;
+
+      if (learningMode === 'exam') {
+        // No auto-advance in Exam Mode
+        userAnswers[currentIndex] = { status: 'answered', value: val };
+        renderExamQuestionCard();
+        return;
+      }
+
+      // Study Mode
+      if (studySolved[currentIndex]) return;
+      const evalRes = evaluateQuestionAnswer(q, { status: 'answered', value: val });
+      if (evalRes.isCorrect) {
+        const firstTry = (studyWrongCounts[currentIndex] || 0) === 0;
+        studySolved[currentIndex] = true;
+        userAnswers[currentIndex] = { status: 'answered', value: val, firstTry };
+        if (firstTry && !bankSynced[currentIndex]) {
+          bankSynced[currentIndex] = true;
+          const res = recordCorrectInErrorBank(q);
+          if (res.mastered) showToast('🏆 Mastered! Removed from Saved Error Bank! (連續答對2次，錯題已消滅！)', 'success');
+          else if (res.inBank) showToast(`⭐ Great! Error Bank streak: ${res.streak}/2`, 'info');
+        }
+        renderExamQuestionCard();
+      } else {
+        studyWrongCounts[currentIndex] = (studyWrongCounts[currentIndex] || 0) + 1;
+        userAnswers[currentIndex] = { status: 'answered', value: val, firstTry: false };
+        bankSynced[currentIndex] = true;
+        recordMissInErrorBank(q, false, val);
+        renderExamQuestionCard();
+      }
+    }
+
+    function renderPartBInteractiveZone(existingAns) {
+      currentPartBLetter = '';
+      currentPartBCategory = '';
+      if (existingAns && existingAns.status === 'answered' && existingAns.value) {
+        const parts = existingAns.value.split('-').map(s => s.trim());
+        if (parts[0]) currentPartBLetter = parts[0].toLowerCase();
+        if (parts[1]) currentPartBCategory = parts[1].toLowerCase();
+      }
+      const input = document.getElementById('partBLetterInput');
+      if (input) input.value = currentPartBLetter;
+      updatePartBCategoryButtonsUI();
+    }
+
+    function onPartBInputChange() {
+      const input = document.getElementById('partBLetterInput');
+      const cleaned = input.value.replace(/[^a-zA-Z]/g, '').toLowerCase().slice(0, 1);
+      input.value = cleaned;
+      currentPartBLetter = cleaned;
+      if (learningMode === 'exam') savePartBAnswerIfReady();
+    }
+
+    function selectPartBCategory(cat) {
+      currentPartBCategory = cat;
+      updatePartBCategoryButtonsUI();
+      if (learningMode === 'exam') savePartBAnswerIfReady();
+    }
+
+    function updatePartBCategoryButtonsUI() {
+      const vBtn = document.getElementById('partBVowelBtn');
+      const cBtn = document.getElementById('partBConsonantBtn');
+      const vChk = document.getElementById('partBVowelCheck');
+      const cChk = document.getElementById('partBConsonantCheck');
+      if (vBtn) vBtn.className = 'cat-btn vowel' + (currentPartBCategory === 'vowel' ? ' active' : '');
+      if (cBtn) cBtn.className = 'cat-btn consonant' + (currentPartBCategory === 'consonant' ? ' active' : '');
+      if (vChk) vChk.textContent = currentPartBCategory === 'vowel' ? '✓' : '';
+      if (cChk) cChk.textContent = currentPartBCategory === 'consonant' ? '✓' : '';
+    }
+
+    function savePartBAnswerIfReady() {
+      const stayBanner = document.getElementById('answerLockedStayBanner');
+      const statusBadge = document.getElementById('cardAnswerStatusBadge');
+      if (currentPartBLetter && currentPartBCategory) {
+        userAnswers[currentIndex] = { status: 'answered', value: `${currentPartBLetter} - ${currentPartBCategory}` };
+        statusBadge.className = 'q-status answered';
+        statusBadge.textContent = `🔵 Answered: ${currentPartBLetter} - ${currentPartBCategory}`;
+        stayBanner.classList.remove('hidden');
+        renderQuestionNavigatorPills();
+      } else {
+        stayBanner.classList.add('hidden');
+      }
+    }
+
+    function checkPartBStudyAnswer() {
+      if (learningMode !== 'study' || studySolved[currentIndex]) return;
+      if (!currentPartBLetter || !currentPartBCategory) {
+        showToast('Please enter a letter AND tick vowel or consonant first!', 'warning');
+        return;
+      }
+      const val = `${currentPartBLetter} - ${currentPartBCategory}`;
+      selectMCOption(val);
+    }
+
+    function getEnglishHintForQuestion(q) {
+      if (q.type === 'PART_B') {
+        const cParts = String(q.answer || '').toLowerCase().split('-').map(s => s.trim());
+        const lOk = currentPartBLetter === cParts[0];
+        const cOk = currentPartBCategory === cParts[1];
+        if (lOk && !cOk) return 'Almost! Your beginning letter is right — check vowel (a, e, i, o, u) vs. consonant.';
+        if (!lOk && cOk) return 'Almost! Your vowel/consonant group is right — listen closely to the very first letter sound.';
+        return 'Not quite! Listen again to the first sound, and remember only a, e, i, o, u are vowels.';
+      }
+      if (/syllable/i.test(q.prompt)) return 'Not quite! Clap the syllables of the spoken word, then clap each choice.';
+      if (/vowel sound/i.test(q.prompt)) return 'Not quite! Listen closely to the vowel sound (short vs. long) and try again.';
+      return 'Not quite! Tap Play Question Audio, listen carefully, and try another choice.';
+    }
+
+    function renderStudyFeedbackBox(q) {
+      const el = document.getElementById('studyFeedbackBox');
+      if (!el) return;
+      if (learningMode !== 'study') {
+        el.className = 'feedback-box';
+        el.innerHTML = '';
+        return;
+      }
+      const wrongs = studyWrongCounts[currentIndex] || 0;
+      const solved = Boolean(studySolved[currentIndex]);
+      if (!solved && wrongs === 0) {
+        el.className = 'feedback-box';
+        el.innerHTML = '';
+        return;
+      }
+
+      const uid = `q${currentIndex}`;
+      if (solved) {
+        const firstTryNote = userAnswers[currentIndex]?.firstTry
+          ? '✅ Correct on the 1st try! Great listening!'
+          : '✅ Correct! Nice job sticking with it!';
+        el.className = 'feedback-box show good';
+        el.innerHTML = `
+          <div>${firstTryNote}</div>
+          <div class="study-reveal-script">🔓 "${escapeHtml(q.audioScript)}"</div>
+          <div style="margin-top:8px; font-weight:700; color:var(--text-main);">💡 ${escapeHtml(q.explanation)}</div>
+          <div class="study-replay-row">
+            <button type="button" class="btn btn-sm btn-indigo" onclick="playTextAudio(activeQuestions[currentIndex].audioScript, 'en-US')">🔊 🇺🇸 Replay US</button>
+            <button type="button" class="btn btn-sm btn-sky" onclick="playTextAudio(activeQuestions[currentIndex].audioScript, 'en-GB')">🔊 🇬🇧 Replay UK</button>
+          </div>
+        `;
+      } else {
+        const enHint = getEnglishHintForQuestion(q);
+        let subtleZh = '';
+        if (wrongs >= 2 && q.explanation) {
+          subtleZh = `
+            <div class="zh-hint-footer">
+              <button type="button" class="zh-subtle-link" onclick="toggleZhHint('${uid}')">繁中提示</button>
+            </div>
+            <div class="zh-hint-body" id="zh-${uid}">${escapeHtml(q.explanation)}</div>
+          `;
+        }
+        el.className = 'feedback-box show bad';
+        el.innerHTML = `<div>${escapeHtml(enHint)}</div>${subtleZh}`;
+      }
+    }
+
+    function toggleZhHint(uid) {
+      const box = document.getElementById(`zh-${uid}`);
+      if (box) box.classList.toggle('open');
+    }
+
+    function skipCurrentQuestion() {
+      const q = activeQuestions[currentIndex];
+      userAnswers[currentIndex] = { status: 'skipped', value: 'SKIPPED (跳過)' };
+      if (learningMode === 'study' && q && !bankSynced[currentIndex]) {
+        bankSynced[currentIndex] = true;
+        recordMissInErrorBank(q, true, 'SKIPPED');
+      }
+      showToast(`⏭️ Question ${currentIndex + 1} skipped! (第 ${currentIndex + 1} 題已跳過)`, 'warning');
+      if (currentIndex < activeQuestions.length - 1) goToQuestion(currentIndex + 1);
+      else renderExamQuestionCard();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= activeQuestions.length) return;
+      currentIndex = idx;
+      renderExamQuestionCard();
+    }
+
+    /********************************************************************
+     * 8. GRADING & REPORT
+     ********************************************************************/
+    function evaluateQuestionAnswer(q, entry) {
+      if (!entry || entry.status === 'skipped') {
+        return {
+          isCorrect: false,
+          isSkipped: true,
+          userDisplay: entry && entry.status === 'skipped' ? '⏭️ Skipped (跳過)' : '⚪ Unanswered (未作答)',
+          diagnosticNote: '💡 Replay the US/UK audio while reading the revealed word to build sound-to-letter mapping.'
+        };
+      }
+      const u = String(entry.value || '').trim();
+      const c = String(q.answer || '').trim();
+      if (q.type === 'PART_B') {
+        const up = u.toLowerCase().split('-').map(s => s.trim());
+        const cp = c.toLowerCase().split('-').map(s => s.trim());
+        const lOk = up[0] === cp[0];
+        const cOk = up[1] === cp[1];
+        let note = '';
+        if (!lOk || !cOk) {
+          if (lOk) note = `⚠️ Partial Diagnosis: Letter "${up[0]}" is CORRECT, but vowel/consonant was wrong (only a, e, i, o, u are vowels).`;
+          else if (cOk) note = `⚠️ Partial Diagnosis: Category (${up[1]}) is CORRECT, but beginning letter "${cp[0]}" was heard as "${up[0]}".`;
+          else note = `❌ Both beginning letter and vowel/consonant need review. Correct answer: "${c}".`;
+        }
+        return { isCorrect: lOk && cOk, isSkipped: false, userDisplay: u, diagnosticNote: note };
+      }
+      const nu = u.toLowerCase(), nc = c.toLowerCase();
+      const ok = (nu === nc) || (nc.startsWith('true') && nu.startsWith('true')) || (nc.startsWith('false') && nu.startsWith('false'));
+      return { isCorrect: ok, isSkipped: false, userDisplay: u, diagnosticNote: '' };
+    }
+
+    function submitExam() {
+      stopAllAudioAndTimers();
+      stopQuizClock();
+
+      let masteredCount = 0;
+      let correctCount = 0;
+      activeQuestions.forEach((q, idx) => {
+        if (!userAnswers[idx]) {
+          userAnswers[idx] = { status: 'skipped', value: 'Unanswered' };
+        }
+        const ev = evaluateQuestionAnswer(q, userAnswers[idx]);
+        if (ev.isCorrect) correctCount += 1;
+
+        if (!bankSynced[idx]) {
+          bankSynced[idx] = true;
+          if (ev.isCorrect) {
+            const firstTry = userAnswers[idx].firstTry !== false;
+            if (firstTry) {
+              const res = recordCorrectInErrorBank(q);
+              if (res.mastered) masteredCount += 1;
+            }
+          } else {
+            recordMissInErrorBank(q, ev.isSkipped, userAnswers[idx].value);
+          }
+        }
+      });
+
+      const score = Math.round((correctCount / (activeQuestions.length || 1)) * 100);
+      const mins = Math.floor(quizElapsedSeconds / 60);
+      const secs = quizElapsedSeconds % 60;
+      saveScoreHistory({
+        date: todayISO(),
+        deck: currentDeckLabel,
+        mode: learningMode === 'exam' ? 'Exam' : 'Study',
+        score,
+        correct: correctCount,
+        total: activeQuestions.length,
+        elapsed: `${pad2(mins)}:${pad2(secs)}`
+      });
+
+      renderDiagnosticReport();
+      switchTab('report');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (masteredCount > 0) {
+        showToast(`🏆 Graded! ${masteredCount} error(s) mastered & cleared! (批改完成，消滅 ${masteredCount} 題錯題！)`, 'success');
+      } else {
+        showToast('🏁 Graded! Review your report below. (批改完成！)', 'success');
+      }
+    }
+
+    function renderDiagnosticReport() {
+      let correct = 0, wrong = 0, skipped = 0;
+      const items = activeQuestions.map((q, idx) => {
+        const ev = evaluateQuestionAnswer(q, userAnswers[idx]);
+        if (ev.isCorrect) correct += 1;
+        else if (ev.isSkipped) skipped += 1;
+        else wrong += 1;
+        return { q, idx, ev };
+      });
+      const score = Math.round((correct / (activeQuestions.length || 1)) * 100);
+      document.getElementById('reportScoreNumber').textContent = score;
+      document.getElementById('reportCorrectCount').textContent = correct;
+      document.getElementById('reportWrongCount').textContent = wrong;
+      document.getElementById('reportSkippedCount').textContent = skipped;
+
+      const mins = Math.floor(quizElapsedSeconds / 60);
+      const secs = quizElapsedSeconds % 60;
+      document.getElementById('reportTimestamp').textContent =
+        `📅 ${quizStartDateStr === '----/--/--' ? todayISO() : quizStartDateStr + ' ' + quizStartTimeStr} | ⏱️ ${pad2(mins)}:${pad2(secs)}`;
+
+      const circle = document.getElementById('scoreBadgeCircle');
+      const tag = document.getElementById('reportGradeTag');
+      if (score === 100) {
+        circle.className = 'score-circle perfect';
+        tag.textContent = '🏆 100% Perfect! (滿分)';
+      } else if (score >= 85) {
+        circle.className = 'score-circle';
+        tag.textContent = '🌟 Great Job! (表現優異)';
+      } else {
+        circle.className = 'score-circle practice';
+        tag.textContent = '💪 Keep Practicing! (繼續加油)';
+      }
+
+      const issues = wrong + skipped;
+      const rBtn = document.getElementById('retryWrongBtn');
+      if (issues > 0) {
+        rBtn.classList.remove('hidden');
+        document.getElementById('retryWrongBtnTitle').textContent = `Retry Wrong & Skipped (${issues} Qs)`;
+      } else {
+        rBtn.classList.add('hidden');
+      }
+      const rb = document.getElementById('reportBadge');
+      rb.textContent = issues;
+      rb.classList.toggle('hidden', issues === 0);
+
+      renderReportReviewCards(items);
+    }
+
+    function setReportFilter(f) {
+      currentReportFilter = f;
+      ['issues', 'wrong', 'skipped', 'all'].forEach(k => {
+        const btn = document.getElementById(`filterBtn-${k}`);
+        if (btn) btn.className = 'filter-btn' + (k === f ? ' active' : '');
+      });
+      renderDiagnosticReport();
+    }
+
+    function renderReportReviewCards(items) {
+      const list = document.getElementById('reportReviewList');
+      list.innerHTML = '';
+      const filtered = items.filter(({ ev }) => {
+        if (currentReportFilter === 'issues') return !ev.isCorrect;
+        if (currentReportFilter === 'wrong') return !ev.isCorrect && !ev.isSkipped;
+        if (currentReportFilter === 'skipped') return ev.isSkipped;
+        return true;
+      });
+      if (!filtered.length) {
+        list.innerHTML = '<div class="card panel" style="text-align:center; padding:32px;"><div style="font-size:36px;">🎉</div><div style="font-weight:900; margin-top:6px;">Zero issues in this filter! (此分類沒有錯題！)</div></div>';
+        return;
+      }
+      filtered.forEach(({ q, idx, ev }) => {
+        const div = document.createElement('div');
+        const stateCls = ev.isCorrect ? 'ok' : (ev.isSkipped ? 'skip' : 'bad');
+        const badge = ev.isCorrect ? '⭕ Correct (答對)' : (ev.isSkipped ? '⏭️ Skipped (跳過)' : '❌ Wrong (答錯)');
+        div.className = `review-card ${stateCls}`;
+        div.innerHTML = `
+          <div class="review-head">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <span class="q-num">Q${pad2(idx + 1)}</span>
+              <span class="q-id">${escapeHtml(q.id)}</span>
+              <span class="pill-tag">${badge}</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn btn-sm btn-indigo" onclick="playTextAudio(activeQuestions[${idx}].audioScript, 'en-US')">🔊 🇺🇸 Replay US</button>
+              <button type="button" class="btn btn-sm btn-sky" onclick="playTextAudio(activeQuestions[${idx}].audioScript, 'en-GB')">🔊 🇬🇧 Replay UK</button>
+            </div>
+          </div>
+          <div class="review-2col">
+            <div class="review-box script">
+              <div class="review-kicker">🔓 Revealed Audio Script (揭曉音檔台詞)</div>
+              <div class="review-big">"${escapeHtml(q.audioScript)}"</div>
+            </div>
+            <div class="review-box">
+              <div class="review-kicker">📋 Prompt &amp; Options (題目與選項)</div>
+              <div style="font-size:13px; font-weight:800;">${escapeHtml(q.prompt)}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">[ ${escapeHtml(q.options.join(' / '))} ]</div>
+            </div>
+          </div>
+          <div class="review-2col">
+            <div class="review-box ans-${stateCls}">
+              <div class="review-kicker">Your Answer (你的作答)</div>
+              <div class="review-big">${escapeHtml(ev.userDisplay)}</div>
+            </div>
+            <div class="review-box ans-ok">
+              <div class="review-kicker">⭕ Correct Answer (正確解答)</div>
+              <div class="review-big">${escapeHtml(q.answer)}</div>
+            </div>
+          </div>
+          ${ev.diagnosticNote ? `<div class="diag-box">${escapeHtml(ev.diagnosticNote)}</div>` : ''}
+          <div class="exp-box">💡 ${escapeHtml(q.explanation)}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function startRetryWrongAndSkipped() {
+      const retry = activeQuestions.filter((q, idx) => !evaluateQuestionAnswer(q, userAnswers[idx]).isCorrect);
+      if (!retry.length) { showToast('All correct already! (全部答對了！)', 'success'); return; }
+      resetAttemptState(retry, `Retry Wrong & Skipped (${retry.length} Qs)`, { retry: true });
+      switchTab('exam');
+      showToast(`🔥 Retry Mode: ${retry.length} questions!`, 'info');
+    }
+
+    function resetFullDeckQuiz() {
+      const label = PRESET_DECKS[currentDeckKey]?.title || currentDeckLabel;
+      resetAttemptState(fullQuestionDeck, label);
+      switchTab('exam');
+      showToast('🔄 Deck restarted!', 'info');
+    }
+
+    /********************************************************************
+     * 9. SAVED ERROR BANK UI & ACTIONS
+     ********************************************************************/
+    function renderErrorBankTab() {
+      refreshErrorBankBadges();
+      const entries = getErrorBankEntries();
+      const list = document.getElementById('errorBankList');
+      list.innerHTML = '';
+
+      if (!entries.length) {
+        list.innerHTML = '<div class="card panel" style="text-align:center; padding:32px;"><div style="font-size:36px;">✨</div><div style="font-weight:900; margin-top:6px;">Your Saved Error Bank is empty! (目前沒有待複習的錯題！)</div></div>';
+      } else {
+        entries.forEach((entry, i) => {
+          const q = entry.q;
+          const card = document.createElement('div');
+          card.className = 'review-card skip';
+          card.innerHTML = `
+            <div class="review-head">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <span class="q-id">${escapeHtml(q.id)}</span>
+                <span class="pill-tag" style="background:var(--emerald-bg); border-color:var(--emerald-border); color:var(--emerald-text);">⭐ Streak ${entry.streak || 0}/2</span>
+                <span class="pill-tag" style="background:var(--rose-bg); border-color:var(--rose-border); color:var(--rose-text);">❌ ${entry.wrongCount} | ⏭️ ${entry.skipCount}</span>
+                <span style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Last: ${escapeHtml(entry.lastMissedDate)}</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-indigo" data-idx="${i}" onclick="playBankAudio(${i}, 'en-US')">🔊 🇺🇸</button>
+                <button type="button" class="btn btn-sm btn-sky" data-idx="${i}" onclick="playBankAudio(${i}, 'en-GB')">🔊 🇬🇧</button>
+              </div>
+            </div>
+            <div class="review-2col">
+              <div class="review-box script">
+                <div class="review-kicker">Audio Script</div>
+                <div class="review-big">"${escapeHtml(q.audioScript)}"</div>
+              </div>
+              <div class="review-box ans-ok">
+                <div class="review-kicker">Correct Answer (Last: ${escapeHtml(entry.lastUserAnswer || '-')})</div>
+                <div class="review-big">${escapeHtml(q.answer)}</div>
+              </div>
+            </div>
+            <div class="exp-box">💡 ${escapeHtml(q.explanation)}</div>
+          `;
+          list.appendChild(card);
+        });
+      }
+
+      // Score history
+      const hist = safeGetStorage(STORAGE_KEYS.history, []);
+      const hc = document.getElementById('scoreHistoryContainer');
+      if (!hist.length) {
+        hc.innerHTML = '<p style="margin:0; font-size:12.5px; color:var(--text-muted); font-weight:700;">No completed sessions yet. (尚無測驗紀錄)</p>';
+      } else {
+        hc.innerHTML = `
+          <div style="overflow-x:auto;">
+            <table class="history-table">
+              <thead><tr><th>Date</th><th>Deck</th><th>Mode</th><th>Score</th><th>Time</th></tr></thead>
+              <tbody>
+                ${hist.map(h => `<tr><td>${escapeHtml(h.date)}</td><td>${escapeHtml(h.deck)}</td><td>${escapeHtml(h.mode)}</td><td><b>${h.score}</b> (${h.correct}/${h.total})</td><td>${escapeHtml(h.elapsed)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function playBankAudio(idx, accent) {
+      const entries = getErrorBankEntries();
+      if (entries[idx]) playTextAudio(entries[idx].q.audioScript, accent);
+    }
+
+    function startSavedErrorBankPractice() {
+      const entries = getErrorBankEntries();
+      if (!entries.length) {
+        showToast('Saved Error Bank is empty! (目前沒有錯題！)', 'info');
+        const sel = document.getElementById('quickDeckSelect');
+        if (sel && sel.value === 'error_bank') sel.value = currentDeckKey;
+        return;
+      }
+      resetAttemptState(entries.map(e => e.q), `Saved Error Bank (${entries.length} Qs)`, { bank: true });
+      switchTab('exam');
+      showToast(`📒 Practicing ${entries.length} saved error(s)!`, 'info');
+    }
+
+    function exportErrorBankTxt() {
+      const entries = getErrorBankEntries();
+      if (!entries.length) { showToast('Nothing to export.', 'info'); return; }
+      const txt = entries.map((e, i) => [
+        `[題號] Error Bank #${i + 1} (${e.q.id})`,
+        `[題型] ${e.q.type}`,
+        `[音檔台詞] ${e.q.audioScript}`,
+        `[題目] ${e.q.prompt}`,
+        `[選項] ${e.q.options.join('; ')}`,
+        `[正解] ${e.q.answer}`,
+        `[解析] (Streak ${e.streak}/2, Wrong ${e.wrongCount}, Skip ${e.skipCount}) ${e.q.explanation}`
+      ].join('\n')).join('\n\n---\n');
+      downloadTextFile(`Cola_Error_Bank_${todayISO().replace(/-/g, '')}.txt`, txt);
+      showToast('📥 Exported Error Bank .txt', 'success');
+    }
+
+    function exportErrorBankJson() {
+      const bank = loadErrorBank();
+      downloadTextFile(`Cola_Error_Bank_${todayISO().replace(/-/g, '')}.json`, JSON.stringify(bank, null, 2));
+      showToast('💾 Backed up Error Bank .json', 'success');
+    }
+
+    function importErrorBankJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const obj = JSON.parse(e.target.result);
+          if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('Invalid');
+          saveErrorBank(obj);
+          renderErrorBankTab();
+          showToast('📂 Restored Error Bank!', 'success');
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function clearErrorBankAll() {
+      if (!confirm('Clear all saved error questions on this device? (確定要清空所有累積錯題嗎？)')) return;
+      saveErrorBank({});
+      renderErrorBankTab();
+      showToast('🗑️ Error Bank cleared.', 'info');
+    }
+
+    function clearScoreHistory() {
+      safeSetStorage(STORAGE_KEYS.history, []);
+      renderErrorBankTab();
+      showToast('History cleared.', 'info');
+    }
+
+    /********************************************************************
+     * 10. EXPORT, CLIPBOARD & TABS
+     ********************************************************************/
+    function buildErrorLogContent() {
+      const issues = activeQuestions
+        .map((q, idx) => ({ q, idx, ev: evaluateQuestionAnswer(q, userAnswers[idx]) }))
+        .filter(x => !x.ev.isCorrect);
+      const correct = activeQuestions.length - issues.length;
+      const score = Math.round((correct / (activeQuestions.length || 1)) * 100);
+      let md = `# Cola Listening Studio — Error Review Log\n\n`;
+      md += `- Date: ${todayISO()}\n- Deck: ${currentDeckLabel}\n- Score: ${score} (${correct}/${activeQuestions.length})\n\n`;
+      if (!issues.length) md += `100% Perfect! Zero errors.\n`;
+      else {
+        issues.forEach(({ q, idx, ev }, i) => {
+          md += `### ${i + 1}. [Q${pad2(idx + 1)} - ${q.id}]\n`;
+          md += `- Audio: \`${q.audioScript}\`\n`;
+          md += `- Answer: \`${ev.userDisplay}\` -> \`${q.answer}\`\n`;
+          if (ev.diagnosticNote) md += `- Note: ${ev.diagnosticNote}\n`;
+          md += `- Explanation: ${q.explanation}\n\n`;
+        });
+      }
+      return md;
+    }
+
+    function copyErrorReport() {
+      copyTextToClipboard(buildErrorLogContent(), '📋 Copied Error Log!');
+    }
+
+    function downloadErrorReportTxt() {
+      downloadTextFile(`Cola_Error_Log_${todayISO().replace(/-/g, '')}.txt`, buildErrorLogContent());
+      showToast('📥 Downloaded Error Log .txt', 'success');
+    }
+
+    function copyAIPromptTemplate() {
+      const prompt = `Please create an 18-question Cola English listening test script using this exact tag format (separated by ---). Use English first with Traditional Chinese in parentheses (). Use ";" to separate options whenever an option contains a comma. Do not include hyphens inside [音檔台詞].
+
+[題號] Part A - Q1
+[題型] MC2 | PART_B | MC3 | MC4 | TF
+[音檔台詞] (spoken word or sentence, no hyphens)
+[題目] English instruction (中文說明)
+[選項] option1; option2
+[正解] exact correct option (for PART_B use "a - vowel" or "s - consonant")
+[解析] Brief bilingual phonics or grammar explanation`;
+      copyTextToClipboard(prompt, '🤖 Copied AI Prompt!');
+    }
+
+    function downloadSampleFile(ext) {
+      if (ext === 'csv') {
+        const csv = `Question_ID,Question_Type,Audio_Script,Question_Prompt,Options,Correct_Answer,Explanation\n"Part A - Q1","MC2","dinosaur","Listen and pick the word with the same syllables. (選出相同音節數)","hungry; elephant","elephant","dinosaur (3) matches elephant (3)."`;
+        downloadTextFile('cola_listening_sample.csv', csv);
+      } else {
+        downloadTextFile('cola_listening_sample.txt', PRESET_DECKS.u5.raw);
+      }
+    }
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    function copyTextToClipboard(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg, 'success')).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg, 'success'); }
+      catch (e) { showToast('Copy failed.', 'error'); }
+      document.body.removeChild(ta);
+    }
+
+    function switchTab(name) {
+      stopAllAudioAndTimers();
+      ['exam', 'bank', 'upload', 'report'].forEach(t => {
+        document.getElementById(`tabContent-${t}`).classList.toggle('hidden', t !== name);
+        document.getElementById(`tabBtn-${t}`).classList.toggle('active', t === name);
+      });
+      if (name === 'report') renderDiagnosticReport();
+      if (name === 'bank') renderErrorBankTab();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toastContainer');
+      const d = document.createElement('div');
+      d.className = `toast ${type}`;
+      d.textContent = msg;
+      c.appendChild(d);
+      setTimeout(() => {
+        d.style.opacity = '0'; d.style.transform = 'translateY(8px)';
+        setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 260);
+      }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPrefs();
+      renderAlphabetQuickGrid();
+      initOrResetQuizClock(false);
+      if ('speechSynthesis' in window) {
+        loadNativeSpeechVoices();
+        window.speechSynthesis.onvoiceschanged = loadNativeSpeechVoices;
+      }
+      setAccent(selectedAccent, true);
+      setSpeed(selectedSpeed, true);
+      loadPresetDeck('u5', true);
+      setLearningMode(learningMode, true);
+      refreshErrorBankBadges();
+    });
+  </script>
+</body>
+</html>
