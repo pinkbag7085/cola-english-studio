@@ -1,0 +1,160 @@
+[題號] Part A - Q1
+[題型] MC2
+[音檔台詞] dinosaur
+[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)
+[選項] hungry; elephant
+[正解] elephant
+[解析] 播報基準字 dinosaur (di-no-saur，3 音節)。選項 elephant (el-e-phant，3 音節) 符合；hungry (hun-gry) 只有 2 音節。
+
+---
+[題號] Part A - Q2
+[題型] MC2
+[音檔台詞] thirsty
+[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)
+[選項] happy; scarf
+[正解] happy
+[解析] 播報基準字 thirsty (thirs-ty，2 音節)。選項 happy (hap-py，2 音節) 符合；scarf (s-blend 單音節) 只有 1 音節。
+
+---
+[題號] Part A - Q3
+[題型] MC2
+[音檔台詞] sprout
+[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)
+[選項] skates; angry
+[正解] skates
+[解析] 播報基準字 sprout (spr-out，1 音節)。選項 skates (sk-ates，1 音節) 符合；angry (an-gry) 有 2 音節。
+
+---
+[題號] Part A - Q4
+[題型] MC2
+[音檔台詞] nervous
+[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)
+[選項] smile; cookie
+[正解] cookie
+[解析] 播報基準字 nervous (ner-vous，2 音節)。選項 cookie (cook-ie，2 音節) 符合；smile (sm-ile) 只有 1 音節。
+
+---
+[題號] Part A - Q5
+[題型] MC2
+[音檔台詞] butterfly
+[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)
+[選項] scared; potato
+[正解] potato
+[解析] 播報基準字 butterfly (but-ter-fly，3 音節)。選項 potato (po-ta-to，3 音節) 符合；scared 只有 1 音節。
+
+---
+[題號] Part B - Q6
+[題型] PART_B
+[音檔台詞] angry
+[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)
+[選項] vowel, consonant
+[正解] a - vowel
+[解析] 播報字 angry 字首字母為 a，屬於母音 (vowel: a, e, i, o, u)。
+
+---
+[題號] Part B - Q7
+[題型] PART_B
+[音檔台詞] scarf
+[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)
+[選項] vowel, consonant
+[正解] s - consonant
+[解析] 播報字 scarf 是 sc- 子音群 (sc-arf)，字首字母為 s，屬於子音 (consonant)。
+
+---
+[題號] Part B - Q8
+[題型] PART_B
+[音檔台詞] upset
+[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)
+[選項] vowel, consonant
+[正解] u - vowel
+[解析] 播報字 upset (up-set) 字首字母為 u，屬於母音 (vowel: a, e, i, o, u)。
+
+---
+[題號] Part B - Q9
+[題型] PART_B
+[音檔台詞] tired
+[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)
+[選項] vowel, consonant
+[正解] t - consonant
+[解析] 播報字 tired 字首字母為 t，屬於子音 (consonant)。
+
+---
+[題號] Part B - Q10
+[題型] PART_B
+[音檔台詞] itchy
+[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)
+[選項] vowel, consonant
+[正解] i - vowel
+[解析] 播報字 itchy 字首字母為 i，屬於母音 (vowel: a, e, i, o, u)。
+
+---
+[題號] Part C - Q11
+[題型] MC3
+[音檔台詞] leaf
+[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)
+[選項] desk; bee; bat
+[正解] bee
+[解析] 播報字 leaf (l-eaf，ea 發長母音 Long E /iː/)。bee (b-ee) 同為 Long E /iː/；desk 為短 E，bat 為短 A。
+
+---
+[題號] Part C - Q12
+[題型] MC3
+[音檔台詞] nest
+[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)
+[選項] sea; key; sled
+[正解] sled
+[解析] 播報字 nest (n-est，短母音 Short E /ɛ/)。sled (sl-ed) 同為 Short E /ɛ/；sea 與 key 皆為 Long E /iː/。
+
+---
+[題號] Part C - Q13
+[題型] MC3
+[音檔台詞] street
+[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)
+[選項] key; peg; map
+[正解] key
+[解析] 播報字 street (str-eet，ee 發長母音 Long E /iː/)。key (ey) 同發 Long E /iː/；peg 為短 E，map 為短 A。
+
+---
+[題號] Part C - Q14
+[題型] MC3
+[音檔台詞] snail
+[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)
+[選項] pet; seed; gate
+[正解] gate
+[解析] 播報字 snail (sn-ail，ai 發長母音 Long A /eɪ/)。gate (a_e) 同發 Long A /eɪ/；seed 是 Long E /iː/，注意區分長 A 與長 E！
+
+---
+[題號] Part C - Q15
+[題型] MC3
+[音檔台詞] elf
+[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)
+[選項] me; test; rain
+[正解] test
+[解析] 播報字 elf (短母音 Short E /ɛ/)。test (t-est) 同為 Short E /ɛ/；me 是 Long E，rain 是 Long A。
+
+---
+[題號] Part D - Q16
+[題型] MC3
+[音檔台詞] Are you hungry?
+[題目] Listen to the question and choose the only correct positive short answer. (聽問句，選出唯一正確的肯定簡答。)
+[選項] Yes, I'm.; Yes, I am.; Yes, I do.
+[正解] Yes, I am.
+[解析] 肯定簡答「不可以縮寫」！Are you...? 的肯定簡答必須寫 Yes, I am.，不可寫成 Yes, I'm.，也不能混用助動詞 do。
+
+---
+[題號] Part D - Q17
+[題型] MC3
+[音檔台詞] The red cups are clean.
+[題目] Listen to the sentence. Which sentence replaces the underlined plural noun correctly? (聽句子，哪一句正確使用代名詞取代複數的 The red cups？)
+[選項] They are clean.; It is clean.; He is clean.
+[正解] They are clean.
+[解析] The red cups 是「複數」名詞 (多個杯子)，不論人或物品，複數都必須用代名詞 They，並搭配複數動詞 are。
+
+---
+[題號] Part D - Q18
+[題型] MC3
+[音檔台詞] Mia says, I am cold. What should Mia do?
+[題目] Listen carefully and choose the best response. (仔細聽句子，選出最適合的回應。)
+[選項] Take off your sweater.; Eat something.; Put on your jacket.
+[正解] Put on your jacket.
+[解析] 錄音中 Mia 說 I am cold. (我覺得冷)，最合理的建議是 Put on your jacket. (穿上你的外套)。
