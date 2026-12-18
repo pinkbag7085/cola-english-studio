@@ -1,0 +1,160 @@
+[題號] Part A - Q1
+[題型] MC2
+[音檔台詞] October
+[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)
+[選項] August; November
+[正解] November
+[解析] 播報基準字 October (Oc-to-ber，3 音節)。選項 November (No-vem-ber，3 音節) 符合；August (Au-gust) 只有 2 音節。
+
+---
+[題號] Part A - Q2
+[題型] MC2
+[音檔台詞] spring
+[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)
+[選項] March; April
+[正解] March
+[解析] 播報基準字 spring (spr-ing，1 音節)。選項 March (1 音節) 符合；April (A-pril) 有 2 音節。
+
+---
+[題號] Part A - Q3
+[題型] MC2
+[音檔台詞] winter
+[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)
+[選項] July; June
+[正解] July
+[解析] 播報基準字 winter (win-ter，2 音節)。選項 July (Ju-ly，2 音節) 符合；June 只有 1 音節。
+
+---
+[題號] Part A - Q4
+[題型] MC2
+[音檔台詞] September
+[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)
+[選項] April; calendar
+[正解] calendar
+[解析] 播報基準字 September (Sep-tem-ber，3 音節)。選項 calendar (cal-en-dar，3 音節) 符合；April 只有 2 音節。
+
+---
+[題號] Part A - Q5
+[題型] MC2
+[音檔台詞] autumn
+[題目] Listen to the word twice. Circle the word with the same number of syllables. (仔細聽基準字兩遍，選出音節數量相同的單字。)
+[選項] string; summer
+[正解] summer
+[解析] 播報基準字 autumn (au-tumn，2 音節)。選項 summer (sum-mer，2 音節) 符合；string (str-ing) 只有 1 音節。
+
+---
+[題號] Part B - Q6
+[題型] PART_B
+[音檔台詞] August
+[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)
+[選項] vowel, consonant
+[正解] a - vowel
+[解析] 播報字 August (Au-gust) 字首字母為 a，屬於母音 (vowel: a, e, i, o, u)。月份專有名詞書寫時首字母要大寫喔！
+
+---
+[題號] Part B - Q7
+[題型] PART_B
+[音檔台詞] spray
+[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)
+[選項] vowel, consonant
+[正解] s - consonant
+[解析] 播報字 spray 是 spr- 三字母子音群 (spr-ay)，字首第一個字母為 s，屬於子音 (consonant)。
+
+---
+[題號] Part B - Q8
+[題型] PART_B
+[音檔台詞] insect
+[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)
+[選項] vowel, consonant
+[正解] i - vowel
+[解析] 播報字 insect (in-sect) 字首字母為 i，屬於母音 (vowel: a, e, i, o, u)。
+
+---
+[題號] Part B - Q9
+[題型] PART_B
+[音檔台詞] March
+[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)
+[選項] vowel, consonant
+[正解] m - consonant
+[解析] 播報字 March 字首字母為 m，屬於子音 (consonant)。
+
+---
+[題號] Part B - Q10
+[題型] PART_B
+[音檔台詞] orange
+[題目] Listen to the word twice. Write the beginning letter, and then tick vowel or consonant. (仔細聽單字兩遍，寫出字首第一個字母並勾選母音或子音。)
+[選項] vowel, consonant
+[正解] o - vowel
+[解析] 播報字 orange (or-ange) 字首字母為 o，屬於母音 (vowel: a, e, i, o, u)。
+
+---
+[題號] Part C - Q11
+[題型] MC3
+[音檔台詞] bike
+[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)
+[選項] fish; pie; sit
+[正解] pie
+[解析] 播報字 bike (b-ike，i_e 發長母音 Long I /aɪ/)。pie (p-ie) 同為 Long I /aɪ/；fish 與 sit 皆為短 I /ɪ/。
+
+---
+[題號] Part C - Q12
+[題型] MC3
+[音檔台詞] string
+[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)
+[選項] sky; kite; pin
+[正解] pin
+[解析] 播報字 string (str-ing，短母音 Short I /ɪ/)。pin (p-in) 同為 Short I /ɪ/；sky (y) 與 kite (i_e) 皆為 Long I /aɪ/。
+
+---
+[題號] Part C - Q13
+[題型] MC3
+[音檔台詞] knight
+[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)
+[選項] cry; rip; pig
+[正解] cry
+[解析] 播報字 knight (kn-ight，k 不發音，igh 發長母音 Long I /aɪ/)。cry (cr-y) 同為 Long I /aɪ/；rip 與 pig 皆為短 I /ɪ/。
+
+---
+[題號] Part C - Q14
+[題型] MC3
+[音檔台詞] squid
+[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)
+[選項] light; tie; pill
+[正解] pill
+[解析] 播報字 squid (squ-id，短母音 Short I /ɪ/)。pill (p-ill) 同為 Short I /ɪ/；light 與 tie 皆為 Long I /aɪ/。
+
+---
+[題號] Part C - Q15
+[題型] MC3
+[音檔台詞] stripe
+[題目] Listen carefully to the vowel sound. Circle the word with the exact same vowel sound. (仔細聽母音，選出母音發音完全相同的單字。)
+[選項] ring; hive; fit
+[正解] hive
+[解析] 播報字 stripe (str-ipe，i_e 發長母音 Long I /aɪ/)。hive (h-ive) 同為 Long I /aɪ/；ring 與 fit 皆為短 I /ɪ/。
+
+---
+[題號] Part D - Q16
+[題型] MC3
+[音檔台詞] Ben's birthday is on May third.
+[題目] Listen to the date and choose the correct written form. (聽日期，選出正確的序數寫法。)
+[選項] May 1st; May 2nd; May 3rd
+[正解] May 3rd
+[解析] 英文日期使用序數：third (第三) 縮寫為 3rd (first=1st, second=2nd, third=3rd)。
+
+---
+[題號] Part D - Q17
+[題型] TF
+[音檔台詞] Is it August fifth? No, it isn't. It is August fifteenth.
+[題目] True or False: Today is August 5th. (是非題：今天是八月五日。)
+[選項] True (正確); False (錯誤)
+[正解] False (錯誤)
+[解析] 錄音說 No, it isn't. It is August fifteenth. (不是，今天是八月十五日)，因此今天是八月五日為錯誤 (False)。
+
+---
+[題號] Part D - Q18
+[題型] MC3
+[音檔台詞] June, July, and August are hot months. Emma wears shorts and a T-shirt.
+[題目] Listen carefully. Which season is Emma talking about? (仔細聽，Emma 正在說哪一個季節？)
+[選項] Summer; Winter; Spring
+[正解] Summer
+[解析] 六月、七月、八月 (June, July, August) 天氣炎熱、穿短褲短袖，是夏天 (Summer)。
