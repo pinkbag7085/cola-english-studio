@@ -44,6 +44,10 @@
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
   .card:active { transform: scale(0.98); border-color: #2563eb; }
+  .card.listening {
+    background: #fffdf9;
+    border-color: #e6dec8;
+  }
   .badge {
     display: inline-block;
     background: #dbeafe;
@@ -53,6 +57,11 @@
     padding: 4px 10px;
     border-radius: 999px;
     margin-bottom: 10px;
+  }
+  .badge.listening {
+    background: #eef2ff;
+    color: #312e81;
+    border: 1px solid #818cf8;
   }
   .card h2 { margin: 0 0 8px; font-size: 20px; }
   .card p { margin: 0 0 14px; font-size: 14px; color: #52637a; line-height: 1.5; }
@@ -67,6 +76,11 @@
     color: #fff;
     font-weight: 800;
     font-size: 15px;
+  }
+  .cta.listening {
+    background: #eef2ff;
+    color: #312e81;
+    border: 2px solid #818cf8;
   }
   .tip {
     margin-top: 22px;
@@ -83,7 +97,7 @@
 <div class="wrap">
   <div class="hero">
     <h1>🚀 Cola English Interactive Studio</h1>
-    <p>Animated Video Slides &bull; English Pronunciation &bull; Sentence Train &bull; Boss Quiz (iPad Touch Ready)</p>
+    <p>Animated Video Slides &bull; Listening &amp; Flashcard Studio &bull; Sentence Train &bull; Boss Quiz (iPad Touch Ready)</p>
   </div>
 
   <div class="grid">
@@ -92,6 +106,13 @@
       <h2>Unit 5: My Birthday Studio</h2>
       <p>12 Months, Ordinals, Short/Long I Phonics + Weak-Spot Boosters (Do/Does + have, in vs. on, 2-Sentence Q&amp;A, COPS).</p>
       <div class="cta">▶ Start Unit 5 Lesson</div>
+    </a>
+
+    <a class="card listening" href="./Cola_Listening_Studio.html">
+      <div class="badge listening">Grade 2 &bull; Unit 4 &amp; Unit 5</div>
+      <h2>🎧 Listening &amp; Flashcard Studio</h2>
+      <p>Offline US/UK TTS exam room with 3s Echo Pause, Exam + Study modes, 2-miss subtle hints, and Saved Error Bank (2-streak mastery).</p>
+      <div class="cta listening">▶ Open Listening Studio</div>
     </a>
   </div>
 
