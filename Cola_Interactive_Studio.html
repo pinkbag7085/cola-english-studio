@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cola Interactive">
+<title>Cola English — Interactive Studio</title>
+<style>
+  :root {
+    --bg: #FDFBF7;
+    --surface: #FFFDF9;
+    --surface-tint: #F6F1E5;
+    --border: #E6DEC8;
+    --border-strong: #D4C8A8;
+    --text: #2B2D42;
+    --muted: #646B7D;
+    --indigo: #4F63D2;
+    --indigo-bg: #EEF1FD;
+    --indigo-bd: #C5CEFA;
+    --emerald: #2F8F6B;
+    --emerald-bg: #EAF8F2;
+    --emerald-bd: #B4E5D1;
+    --amber: #B77416;
+    --amber-bg: #FEF6E4;
+    --amber-bd: #F6DA9D;
+    --rose: #C24B65;
+    --rose-bg: #FDF0F3;
+    --rose-bd: #F5C2CE;
+    --sky: #2A7AB0;
+    --sky-bg: #EDF6FC;
+    --sky-bd: #BCE0F5;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.85;
+    padding-bottom: 56px;
+  }
+
+  /* 3-Part Taiwan Vertical Zhuyin + Full Tone Marks */
+  .zy-unit { display: inline-flex; align-items: center; vertical-align: middle; margin-right: 1px; line-height: 1.1; }
+  .zy-han { font-size: 1em; line-height: 1.1; }
+  .zy-col { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; margin-left: 1px; line-height: 0.92; }
+  .zy-dot { font-size: 0.52em; line-height: 0.72; margin-bottom: -1px; color: #4A5266; font-weight: 700; }
+  .zy-bpmf { writing-mode: vertical-rl; text-orientation: upright; font-size: 0.48em; letter-spacing: -0.06em; line-height: 0.96; color: #4A5266; font-weight: 700; }
+  .zy-tone { font-size: 0.56em; line-height: 1; margin-left: -1px; align-self: center; color: #4A5266; font-weight: 800; }
+
+  /* Shared Top Navigation */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(253, 251, 247, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 18px; color: var(--text); text-decoration: none; }
+  .brand-pill { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--indigo-bg); border: 1.5px solid var(--indigo-bd); color: var(--indigo); }
+  .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav-link {
+    min-height: 44px; padding: 7px 13px; border-radius: 12px;
+    border: 1.5px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .nav-link.active { background: var(--indigo-bg); border-color: var(--indigo); color: var(--indigo); }
+  .count-pill { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: var(--rose-bg); border: 1px solid var(--rose-bd); color: var(--rose); font-weight: 800; }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 18px 16px; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800;
+    padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--border-strong);
+    background: var(--bg); color: var(--text);
+  }
+  .badge.indigo { background: var(--indigo-bg); border-color: var(--indigo-bd); color: var(--indigo); }
+  .badge.emerald { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald); }
+  .badge.amber { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber); }
+  .badge.rose { background: var(--rose-bg); border-color: var(--rose-bd); color: var(--rose); }
+  .badge.sky { background: var(--sky-bg); border-color: var(--sky-bd); color: var(--sky); }
+
+  .btn {
+    min-height: 44px; padding: 8px 15px; border-radius: 12px;
+    border: 1.5px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.primary { background: var(--indigo-bg); border-color: var(--indigo); color: var(--indigo); }
+  .btn.success { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+  .btn.warn { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+  .btn.danger { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
+  .btn.sky { background: var(--sky-bg); border-color: var(--sky); color: var(--sky); }
+  .btn.sm { min-height: 38px; padding: 6px 12px; font-size: 13.5px; }
+
+  /* TTS Bar */
+  .tts-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .seg-btn {
+    min-height: 36px; padding: 4px 11px; border-radius: 10px;
+    border: 1.5px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .seg-btn.active { background: var(--indigo-bg); border-color: var(--indigo); color: var(--indigo); }
+
+  /* ===== 3-LEVEL VISUAL HIERARCHY ===== */
+  /* Level 1: Unit Bar (Inactive unit visibly dimmed) */
+  .l1-unit-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 18px;
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 14px;
+  }
+  .unit-pill {
+    min-height: 44px; padding: 8px 18px; border-radius: 12px;
+    font-weight: 800; font-size: 15px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .unit-pill.active {
+    background: var(--indigo); border: 2px solid var(--indigo); color: #fff;
+    box-shadow: 0 4px 12px rgba(79, 99, 210, 0.22);
+  }
+  .unit-pill.dimmed {
+    background: #EFECE4; border: 1.5px dashed #C7C0B0; color: #8E929E; opacity: 0.45;
+  }
+  .unit-pill.dimmed:hover { opacity: 0.8; }
+
+  /* Level 2: Shaded Topic Module Strip ("WHAT") */
+  .l2-topic-box {
+    background: var(--surface-tint); border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px;
+  }
+  .tier-label { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+  .topic-card {
+    text-align: left; padding: 10px 12px; border-radius: 12px;
+    border: 1.5px solid var(--border-strong); background: var(--surface); cursor: pointer;
+  }
+  .topic-card strong { display: block; font-size: 14px; color: var(--text); }
+  .topic-card span { display: block; font-size: 12px; color: var(--muted); }
+  .topic-card.active { border: 2px solid var(--indigo); background: var(--indigo-bg); }
+  .topic-card.active strong { color: var(--indigo); }
+
+  /* Level 3: Underline Activity Workspace ("HOW") */
+  .l3-workspace {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 4px 14px rgba(43, 45, 66, 0.04);
+  }
+  .l3-tab-bar {
+    display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--border);
+    background: #FAF6EC; padding: 0 12px; gap: 4px;
+  }
+  .l3-tab {
+    min-height: 48px; padding: 10px 16px; border: none; border-bottom: 3px solid transparent;
+    background: transparent; color: var(--muted); font-weight: 800; font-size: 14.5px;
+    cursor: pointer; margin-bottom: -2px;
+  }
+  .l3-tab.active {
+    color: var(--emerald); border-bottom-color: var(--emerald);
+    background: var(--surface); border-radius: 10px 10px 0 0;
+  }
+  .l3-body { padding: 22px 20px; }
+
+  /* Mode 1: Learn Cards */
+  .learn-card {
+    border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 18px; margin-bottom: 14px; background: var(--bg);
+  }
+  .learn-card h3 { margin: 8px 0 6px; font-size: 19px; }
+  .learn-rule { font-size: 16px; max-width: 62ch; margin: 0 0 12px; }
+  .qc-box { background: var(--surface); border: 1.5px dashed var(--indigo-bd); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+
+  /* Mode 2: Flashcards */
+  .flashcard {
+    border: 2px solid var(--indigo-bd); background: var(--bg); border-radius: 20px;
+    padding: 28px 22px; min-height: 230px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center; cursor: pointer; margin-bottom: 14px;
+  }
+  .flashcard.flipped { border-color: var(--emerald); background: #FAFDFB; }
+  .phonics-tag {
+    display: inline-block; padding: 4px 12px; border-radius: 8px;
+    background: var(--amber-bg); border: 1px solid var(--amber-bd); color: var(--amber);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 14px; margin-top: 8px;
+  }
+
+  /* Mode 3: Sentence Train */
+  .train-track {
+    min-height: 58px; padding: 10px 12px; border-radius: 14px;
+    border: 2px dashed var(--border-strong); background: var(--bg);
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;
+  }
+  .word-tile {
+    min-height: 42px; padding: 6px 14px; border-radius: 10px;
+    border: 1.5px solid var(--sky-bd); background: var(--sky-bg); color: var(--sky);
+    font-weight: 800; font-size: 16px; cursor: pointer;
+  }
+  .placed-tile {
+    min-height: 40px; padding: 5px 12px; border-radius: 10px;
+    border: 1.5px solid var(--indigo); background: var(--indigo-bg); color: var(--indigo);
+    font-weight: 800; font-size: 16px; cursor: pointer;
+  }
+  .cops-bar {
+    font-size: 14px; color: var(--muted); background: var(--bg);
+    padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px;
+  }
+
+  /* Mode 4: 2-Stage Quiz */
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .q-pill {
+    min-width: 42px; min-height: 36px; border-radius: 999px;
+    border: 1.5px solid var(--border-strong); background: var(--bg);
+    color: var(--muted); font-weight: 800; font-size: 13px; cursor: pointer;
+  }
+  .q-pill.cur { border-color: var(--indigo); background: var(--indigo-bg); color: var(--indigo); }
+  .q-pill.ok { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+  .q-pill.wrong { border-color: var(--rose); background: var(--rose-bg); color: var(--rose); }
+  .q-pill.skip { border-color: var(--amber); background: var(--amber-bg); color: var(--amber); }
+
+  .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 14px 0; }
+  .opt-btn {
+    min-height: 48px; padding: 10px 14px; border-radius: 12px;
+    border: 1.5px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; text-align: left;
+  }
+  .opt-btn.selected { background: var(--indigo-bg); border-color: var(--indigo); color: var(--indigo); }
+  .opt-btn.correct { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+  .opt-btn.wrong { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
+
+  .hint-toggle { font-size: 14px; color: var(--amber); background: var(--amber-bg); border: 1.5px dashed var(--amber-bd); border-radius: 10px; padding: 5px 12px; cursor: pointer; margin-top: 8px; font-weight: 700; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 700; display: none; z-index: 120; max-width: 92vw; text-align: center;
+  }
+  .toast.show { display: block; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./index.html">
+      <span>🚀 Cola English Studio</span>
+      <span class="brand-pill">Interactive</span>
+    </a>
+    <nav class="nav-tabs" aria-label="Studio Navigation">
+      <a class="nav-link" href="./index.html">🏠 Hub (<span data-zh="首(ㄕㄡˇ)頁(ㄧㄝˋ)"></span>)</a>
+      <a class="nav-link active" href="./Cola_Interactive_Studio.html">📚 1. Interactive</a>
+      <a class="nav-link" href="./Cola_Listening_Studio.html">🎧 2. Listening</a>
+      <a class="nav-link" href="./Cola_Oral_Reading_Studio.html">🎙️ 3. Reading &amp; Oral</a>
+      <a class="nav-link" href="./Cola_Error_Bank.html">🗂️ 4. Error Bank <span class="count-pill" id="navErrCount">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- LEVEL 1: UNIT BAR (Inactive unit visibly dimmed) -->
+  <section class="l1-unit-bar">
+    <div>
+      <h1 style="margin:0; font-size:21px; font-weight:900;">📚 Interactive Studio (<span data-zh="互(ㄏㄨˋ)動(ㄉㄨㄥˋ)課(ㄎㄜˋ)堂(ㄊㄤˊ)與(ㄩˇ)字(ㄗˋ)卡(ㄎㄚˇ)"></span>)</h1>
+      <div style="font-size:13px; color:var(--muted);">LEVEL 1 — Current Unit (<span data-zh="目(ㄇㄨˋ)前(ㄑㄧㄢˊ)單(ㄉㄢ)元(ㄩㄢˊ)，未(ㄨㄟˋ)選(ㄒㄩㄢˇ)單(ㄉㄢ)元(ㄩㄢˊ)反(ㄈㄢˇ)灰(ㄏㄨㄟ)"></span>)</div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="unit-pill active" id="unit-g2_u5" onclick="loadUnit('g2_u5')">✓ Unit 5: Birthdays</button>
+      <button type="button" class="unit-pill dimmed" id="unit-g2_u4" onclick="loadUnit('g2_u4')">Unit 4: Feelings</button>
+    </div>
+  </section>
+
+  <!-- Compact Shared TTS Bar -->
+  <div class="tts-bar">
+    <button type="button" class="seg-btn active" id="acc-us" onclick="setAccent('en-US')">🇺🇸 US</button>
+    <button type="button" class="seg-btn" id="acc-uk" onclick="setAccent('en-GB')">🇬🇧 UK</button>
+    <button type="button" class="seg-btn" id="spd-07" onclick="setSpeed(0.7)">0.7x</button>
+    <button type="button" class="seg-btn active" id="spd-085" onclick="setSpeed(0.85)">0.85x</button>
+    <button type="button" class="seg-btn" id="spd-10" onclick="setSpeed(1.0)">1.0x</button>
+    <button type="button" class="seg-btn active" id="btn-echo" onclick="toggleEcho()">🔁 Echo 3s: ON</button>
+    <button type="button" class="seg-btn" onclick="stopAllAudioAndTimers()">⏹ Stop</button>
+  </div>
+
+  <!-- LEVEL 2: SHADED TOPIC MODULE STRIP ("WHAT") -->
+  <section class="l2-topic-box">
+    <div class="tier-label">
+      <span class="badge indigo">LEVEL 2 • WHAT</span>
+      <span>Choose Topic Module (<span data-zh="第(ㄉㄧˋ)一(ㄧ)步(ㄅㄨˋ)：選(ㄒㄩㄢˇ)擇(ㄗㄜˊ)要(ㄧㄠˋ)學(ㄒㄩㄝˊ)的(ㄉㄜ˙)主(ㄓㄨˇ)題(ㄊㄧˊ)"></span>)</span>
+    </div>
+    <div class="topic-grid" id="topicGrid"></div>
+  </section>
+
+  <!-- LEVEL 3: UNDERLINE ACTIVITY WORKSPACE ("HOW") -->
+  <section class="l3-workspace">
+    <div class="l3-tab-bar">
+      <button type="button" class="l3-tab active" id="act-learn" onclick="switchActivity('learn')">1. Learn (<span data-zh="重(ㄓㄨㄥˋ)點(ㄉㄧㄢˇ)講(ㄐㄧㄤˇ)解(ㄐㄧㄝˇ)"></span>)</button>
+      <button type="button" class="l3-tab" id="act-flash" onclick="switchActivity('flash')">2. Flashcards (<span data-zh="翻(ㄈㄢ)面(ㄇㄧㄢˋ)字(ㄗˋ)卡(ㄎㄚˇ)"></span>)</button>
+      <button type="button" class="l3-tab" id="act-train" onclick="switchActivity('train')">3. Sentence Train (<span data-zh="句(ㄐㄩˋ)子(ㄗ˙)火(ㄏㄨㄛˇ)車(ㄔㄜ)"></span>)</button>
+      <button type="button" class="l3-tab" id="act-quiz" onclick="switchActivity('quiz')">4. 2-Stage Quiz (<span data-zh="分(ㄈㄣ)階(ㄐㄧㄝ)測(ㄘㄜˋ)驗(ㄧㄢˋ)"></span>)</button>
+    </div>
+
+    <div class="l3-body">
+      <!-- Activity 1: Learn -->
+      <div id="panel-learn"></div>
+
+      <!-- Activity 2: Flashcards -->
+      <div id="panel-flash" class="hidden">
+        <div class="row-between" style="margin-bottom:10px;">
+          <span class="badge amber" id="fcProgress">Card 1 / 12</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn sm" onclick="prevFlashcard()">← Prev</button>
+            <button type="button" class="btn sm" onclick="nextFlashcard()">Next →</button>
+            <button type="button" class="btn sm warn" onclick="markFlashcardTricky()">📒 Save to Error Bank</button>
+          </div>
+        </div>
+        <div class="flashcard" id="flashcardBox" onclick="flipFlashcard()">
+          <div id="fcFront">
+            <div class="badge indigo" id="fcTag"></div>
+            <h3 style="font-size:21px; margin:14px 0 8px; max-width:52ch;" id="fcPrompt"></h3>
+            <div style="color:var(--muted); font-size:14px;">👆 Tap card to flip (<span data-zh="點(ㄉㄧㄢˇ)卡(ㄎㄚˇ)片(ㄆㄧㄢˋ)翻(ㄈㄢ)面(ㄇㄧㄢˋ)"></span>)</div>
+          </div>
+          <div id="fcBack" class="hidden">
+            <div class="badge emerald">Answer &amp; Orthographic Decoding</div>
+            <h3 style="font-size:25px; margin:10px 0 4px; color:var(--emerald);" id="fcAnswer"></h3>
+            <div class="phonics-tag" id="fcPhonics"></div>
+            <p style="max-width:54ch; margin:12px 0 0; font-size:15px;" id="fcCross"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity 3: Sentence Train -->
+      <div id="panel-train" class="hidden">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div>
+            <span class="badge sky" id="trainProgress">Train 1 / 6</span>
+            <span style="margin-left:8px; font-weight:700; color:var(--muted);" id="trainHint"></span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn sm" onclick="prevTrain()">← Prev</button>
+            <button type="button" class="btn sm" onclick="nextTrain()">Next →</button>
+          </div>
+        </div>
+        <div class="train-track" id="trainTarget"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;" id="trainBank"></div>
+        <div class="cops-bar">
+          <strong>COPS (<span data-zh="自(ㄗˋ)我(ㄨㄛˇ)檢(ㄐㄧㄢˇ)查(ㄔㄚˊ)"></span>):</strong>
+          ☐ <strong>C</strong> <span data-zh="大(ㄉㄚˋ)寫(ㄒㄧㄝˇ)"></span> &nbsp;
+          ☐ <strong>O</strong> <span data-zh="字(ㄗˋ)距(ㄐㄩˋ)"></span> &nbsp;
+          ☐ <strong>P</strong> <span data-zh="標(ㄅㄧㄠ)點(ㄉㄧㄢˇ)"></span> &nbsp;
+          ☐ <strong>S</strong> <span data-zh="單(ㄉㄢ)複(ㄈㄨˋ)數(ㄕㄨˋ)"></span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn primary" onclick="checkTrain()">✅ Check (<span data-zh="檢(ㄐㄧㄢˇ)查(ㄔㄚˊ)句(ㄐㄩˋ)子(ㄗ˙)"></span>)</button>
+          <button type="button" class="btn" onclick="resetTrain()">↺ Reset (<span data-zh="重(ㄔㄨㄥˊ)排(ㄆㄞˊ)"></span>)</button>
+        </div>
+      </div>
+
+      <!-- Activity 4: 2-Stage Progressive Quiz -->
+      <div id="panel-quiz" class="hidden">
+        <div class="row-between" style="margin-bottom:12px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="seg-btn active" id="qstage1" onclick="startQuizStage(1)">Quiz 1: Core Grammar (20 Qs)</button>
+            <button type="button" class="seg-btn" id="qstage2" onclick="startQuizStage(2)">Quiz 2: Full Review + Select All (25 Qs)</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="badge indigo" id="quizScoreBadge">Score: 0 / 20</span>
+            <button type="button" class="btn sm warn" onclick="retryWrongQuiz()">🔥 Retry Wrong &amp; Skipped</button>
+          </div>
+        </div>
+
+        <div class="nav-pills" id="quizNavPills"></div>
+
+        <div style="background:var(--bg); border:1.5px solid var(--border); border-radius:16px; padding:18px;">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="badge indigo" id="quizNumLabel">Q1 / 20</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="badge sky" id="quizTypeBadge">Single Choice</span>
+              <span class="badge rose" id="quizTagBadge">TAG</span>
+            </div>
+          </div>
+          <h3 style="margin:6px 0 8px; font-size:19px; max-width:62ch;" id="quizPrompt"></h3>
+          <div class="opt-grid" id="quizOpts"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn primary" id="btnCheckQuiz" onclick="submitQuizAnswer()">✅ Check Answer (<span data-zh="檢(ㄐㄧㄢˇ)查(ㄔㄚˊ)答(ㄉㄚˊ)案(ㄢˋ)"></span>)</button>
+            <button type="button" class="btn warn" onclick="skipQuizQuestion()">⏭ Skip (<span data-zh="跳(ㄊㄧㄠˋ)過(ㄍㄨㄛˋ)"></span>)</button>
+            <button type="button" class="btn" onclick="nextQuizQuestion()">Next →</button>
+          </div>
+          <div id="quizFeedback" style="margin-top:12px; font-weight:700; font-size:15px;"></div>
+          <div id="quizZhHintWrap" class="hidden">
+            <button type="button" class="hint-toggle" onclick="document.getElementById('quizZhText').classList.remove('hidden')">💡 <span data-zh="中(ㄓㄨㄥ)文(ㄨㄣˊ)提(ㄊㄧˊ)示(ㄕˋ)"></span> (Miss ≥ 2)</button>
+            <div id="quizZhText" class="hidden" style="margin-top:8px; font-size:15px; color:var(--amber); font-weight:700;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== 1. 3-Part Taiwan Vertical Zhuyin Renderer =====
+  const TONE_MARKS = new Set(['ˊ', 'ˇ', 'ˋ']);
+  const NEUTRAL_TONE = '˙';
+  function zhuyinHtml(text) {
+    return String(text || '').replace(/([\u4e00-\u9fff])\(([\u3105-\u312f˙ˊˇˋ]+)\)/g, (_, han, raw) => {
+      let neutral = '', tone = '', bpmf = raw;
+      if (bpmf.startsWith(NEUTRAL_TONE)) { neutral = NEUTRAL_TONE; bpmf = bpmf.slice(1); }
+      else if (bpmf.endsWith(NEUTRAL_TONE)) { neutral = NEUTRAL_TONE; bpmf = bpmf.slice(0, -1); }
+      else if (bpmf.length > 0 && TONE_MARKS.has(bpmf[bpmf.length - 1])) { tone = bpmf[bpmf.length - 1]; bpmf = bpmf.slice(0, -1); }
+      const dotHtml = neutral ? `<span class="zy-dot">${neutral}</span>` : '';
+      const toneHtml = tone ? `<span class="zy-tone">${tone}</span>` : '';
+      return `<span class="zy-unit"><span class="zy-han">${han}</span><span class="zy-col">${dotHtml}<span class="zy-bpmf">${bpmf}</span></span>${toneHtml}</span>`;
+    });
+  }
+  function applyAllZhuyin() {
+    document.querySelectorAll('[data-zh]').forEach(el => { el.innerHTML = zhuyinHtml(el.getAttribute('data-zh') || ''); });
+  }
+
+  // ===== 2. Unified Error Bank Bridge (cola_unified_error_bank_v1) =====
+  const UNIFIED_BANK_KEY = 'cola_unified_error_bank_v1';
+  function todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  function readUnifiedBank() {
+    try { const r = JSON.parse(localStorage.getItem(UNIFIED_BANK_KEY) || '[]'); return Array.isArray(r) ? r : []; } catch (e) { return []; }
+  }
+  function writeUnifiedBank(arr) {
+    try { localStorage.setItem(UNIFIED_BANK_KEY, JSON.stringify(arr)); } catch (e) {}
+    updateNavErrCount();
+  }
+  function updateNavErrCount() {
+    const active = readUnifiedBank().filter(x => x && (x.streak || 0) < 2).length;
+    const el = document.getElementById('navErrCount');
+    if (el) el.textContent = String(active);
+  }
+  function logInteractiveError(q, wrongAns, deckLabel) {
+    const list = readUnifiedBank();
+    const uid = 'inter::' + q.id;
+    const idx = list.findIndex(x => x.id === uid);
+    const entry = {
+      id: uid,
+      sourceApp: 'interactive',
+      sourceDeck: deckLabel,
+      unit: currentUnit ? currentUnit.unitCode : 'G2',
+      category: q.category || 'Grammar',
+      weakSpotTag: q.weakSpotTag || 'REVIEW',
+      prompt: q.prompt,
+      lastWrongAnswer: String(wrongAns || 'Skipped'),
+      correctAnswer: Array.isArray(q.answers) ? q.answers.join(', ') : String(q.answers || ''),
+      explanation: q.explanation || '',
+      missCount: idx >= 0 ? ((list[idx].missCount || 1) + 1) : 1,
+      streak: 0,
+      updatedAt: todayIso()
+    };
+    if (idx >= 0) list[idx] = entry; else list.unshift(entry);
+    writeUnifiedBank(list);
+  }
+  function logInteractiveFirstTryCorrect(q) {
+    const list = readUnifiedBank();
+    const uid = 'inter::' + q.id;
+    const idx = list.findIndex(x => x.id === uid);
+    if (idx < 0) return null;
+    list[idx].streak = Math.min(2, (list[idx].streak || 0) + 1);
+    list[idx].updatedAt = todayIso();
+    writeUnifiedBank(list);
+    return list[idx].streak;
+  }
+
+  // ===== 3. iPad-Safari-Safe TTS Engine =====
+  let currentAccent = 'en-US', currentSpeed = 0.85, echoOn = true, playbackToken = 0, activeTimers = [];
+  function clearAllTimers() { activeTimers.forEach(id => clearTimeout(id)); activeTimers = []; }
+  function stopAllAudioAndTimers() {
+    playbackToken++; clearAllTimers();
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  }
+  function sanitizeForTts(t) { return String(t || '').replace(/\b(?!T-shirt\b|t-shirt\b)([A-Za-z]+)-([A-Za-z]+)\b/g, '$1 $2'); }
+  function speakText(text) {
+    if (!window.speechSynthesis) return;
+    const wasBusy = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+    stopAllAudioAndTimers();
+    const myTok = playbackToken;
+    const go = () => {
+      if (myTok !== playbackToken) return;
+      const u = new SpeechSynthesisUtterance(sanitizeForTts(text));
+      u.lang = currentAccent; u.rate = currentSpeed;
+      window._activeUtterance = u;
+      u.onend = () => { if (myTok === playbackToken && echoOn) showToast('🎧 Echo Pause (3s) — Repeat aloud!'); };
+      window.speechSynthesis.speak(u);
+    };
+    if (wasBusy) activeTimers.push(setTimeout(go, 60)); else go();
+  }
+  function setAccent(a) { currentAccent = a; document.getElementById('acc-us').classList.toggle('active', a==='en-US'); document.getElementById('acc-uk').classList.toggle('active', a==='en-GB'); }
+  function setSpeed(s) { currentSpeed = s; ['07','085','10'].forEach(k => document.getElementById('spd-'+k).classList.remove('active')); document.getElementById('spd-'+(s===0.7?'07':s===0.85?'085':'10')).classList.add('active'); }
+  function toggleEcho() { echoOn = !echoOn; const b = document.getElementById('btn-echo'); b.classList.toggle('active', echoOn); b.textContent = '🔁 Echo 3s: ' + (echoOn ? 'ON' : 'OFF'); }
+
+  // ===== 4. Unit Loader (Data-Driven JSON) & 3-Level State =====
+  const unitCache = {};
+  let currentUnitId = 'g2_u5';
+  let currentUnit = null;
+  let activeTopicId = 'ALL';
+  let activeActivity = 'learn';
+
+  async function fetchUnitData(unitId) {
+    if (unitCache[unitId]) return unitCache[unitId];
+    if (window.__INLINE_UNITS__ && window.__INLINE_UNITS__[unitId]) {
+      unitCache[unitId] = window.__INLINE_UNITS__[unitId];
+      return unitCache[unitId];
+    }
+    const res = await fetch(`./units/${unitId}.json`, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    unitCache[unitId] = data;
+    return data;
+  }
+
+  async function loadUnit(unitId) {
+    stopAllAudioAndTimers();
+    currentUnitId = unitId;
+    ['g2_u5', 'g2_u4'].forEach(id => {
+      const btn = document.getElementById('unit-' + id);
+      if (!btn) return;
+      const isAct = id === unitId;
+      btn.className = 'unit-pill ' + (isAct ? 'active' : 'dimmed');
+      btn.textContent = (isAct ? '✓ ' : '') + (id === 'g2_u5' ? 'Unit 5: Birthdays' : 'Unit 4: Feelings');
+    });
+    try {
+      currentUnit = await fetchUnitData(unitId);
+      activeTopicId = currentUnit.modules[0].id;
+      fcIdx = 0; trainIdx = 0;
+      renderTopics();
+      renderLearn();
+      renderFlashcard();
+      initTrain();
+      startQuizStage(1);
+    } catch (e) {
+      document.getElementById('panel-learn').innerHTML = `<p style="color:var(--rose); font-weight:700;">Failed to load ./units/${unitId}.json (${e.message}).</p>`;
+    }
+  }
+
+  function renderTopics() {
+    if (!currentUnit) return;
+    const cards = [
+      ...currentUnit.modules,
+      { id: 'ALL', code: 'ALL', name: `Full ${currentUnit.unitCode} Review`, desc: 'All Modules A–D (Quiz 2 Ready)' }
+    ];
+    document.getElementById('topicGrid').innerHTML = cards.map(m => `
+      <button type="button" class="topic-card ${m.id === activeTopicId ? 'active' : ''}" onclick="selectTopic('${m.id}')">
+        <strong>${escapeHtml(m.code)}: ${escapeHtml(m.name)}</strong>
+        <span>${escapeHtml(m.desc)}</span>
+      </button>
+    `).join('');
+  }
+
+  function selectTopic(topicId) {
+    activeTopicId = topicId;
+    fcIdx = 0;
+    renderTopics();
+    renderLearn();
+    renderFlashcard();
+  }
+
+  function switchActivity(act) {
+    stopAllAudioAndTimers();
+    activeActivity = act;
+    ['learn', 'flash', 'train', 'quiz'].forEach(k => {
+      document.getElementById('panel-' + k).classList.toggle('hidden', k !== act);
+      document.getElementById('act-' + k).classList.toggle('active', k === act);
+    });
+  }
+
+  // ===== 5. Mode 1: Learn Cards =====
+  function renderLearn() {
+    if (!currentUnit) return;
+    const list = activeTopicId === 'ALL'
+      ? currentUnit.learnCards
+      : currentUnit.learnCards.filter(c => c.module === activeTopicId);
+    document.getElementById('panel-learn').innerHTML = list.map(c => `
+      <div class="learn-card">
+        <span class="badge indigo">${escapeHtml(c.module)} • Key Rule</span>
+        <h3>${escapeHtml(c.title)}</h3>
+        <p class="learn-rule">${escapeHtml(c.rule)}</p>
+        <button type="button" class="btn sm primary" onclick="speakText('${escapeJs(c.audio)}')">🔊 Hear Rule &amp; Echo</button>
+        <div class="qc-box">
+          <div style="font-weight:800; font-size:14.5px; margin-bottom:8px;">⚡ Quick Check: ${escapeHtml(c.quickCheck.prompt)}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${c.quickCheck.options.map(opt => `
+              <button type="button" class="btn sm" onclick="checkLearnQc(this, '${escapeJs(opt)}', '${escapeJs(c.quickCheck.answer)}')">${escapeHtml(opt)}</button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  function checkLearnQc(btn, picked, ans) {
+    if (picked === ans) { btn.className = 'btn sm success'; showToast('✅ Awesome! 100% Correct!'); }
+    else { btn.className = 'btn sm danger'; showToast('❌ Try again! Check the rule above.'); }
+  }
+
+  // ===== 6. Mode 2: Active-Recall Flashcards =====
+  let fcIdx = 0;
+  function getFilteredFlashcards() {
+    if (!currentUnit) return [];
+    const list = activeTopicId === 'ALL' ? currentUnit.flashcards : currentUnit.flashcards.filter(c => c.module === activeTopicId);
+    return list.length ? list : currentUnit.flashcards;
+  }
+  function renderFlashcard() {
+    const list = getFilteredFlashcards();
+    if (!list.length) return;
+    fcIdx = ((fcIdx % list.length) + list.length) % list.length;
+    const c = list[fcIdx];
+    document.getElementById('fcProgress').textContent = `Card ${fcIdx + 1} / ${list.length}`;
+    document.getElementById('fcTag').textContent = `${c.module} • ${c.tag}`;
+    document.getElementById('fcPrompt').textContent = c.front;
+    document.getElementById('fcAnswer').textContent = c.back;
+    document.getElementById('fcPhonics').textContent = c.phonics;
+    document.getElementById('fcCross').innerHTML = `<strong>🔄 Socratic Cross-Check:</strong> ${escapeHtml(c.cross)}`;
+    document.getElementById('fcFront').classList.remove('hidden');
+    document.getElementById('fcBack').classList.add('hidden');
+    document.getElementById('flashcardBox').classList.remove('flipped');
+  }
+  function flipFlashcard() {
+    const flipped = document.getElementById('flashcardBox').classList.toggle('flipped');
+    document.getElementById('fcFront').classList.toggle('hidden', flipped);
+    document.getElementById('fcBack').classList.toggle('hidden', !flipped);
+  }
+  function nextFlashcard() { fcIdx++; renderFlashcard(); }
+  function prevFlashcard() { fcIdx--; renderFlashcard(); }
+  function markFlashcardTricky() {
+    const c = getFilteredFlashcards()[fcIdx];
+    if (!c) return;
+    logInteractiveError({ id: c.id, category: 'Vocab', weakSpotTag: c.tag, prompt: c.front, answers: [c.back], explanation: c.phonics }, 'Marked Tricky Flashcard', `${currentUnit.unitCode} Flashcards`);
+    showToast('📒 Saved to Error Bank!');
+  }
+
+  // ===== 7. Mode 3: Sentence Train =====
+  let trainIdx = 0, trainPlaced = [];
+  function getCurrentTrain() { return currentUnit && currentUnit.sentenceTrain[trainIdx]; }
+  function initTrain() {
+    if (!currentUnit) return;
+    trainIdx = ((trainIdx % currentUnit.sentenceTrain.length) + currentUnit.sentenceTrain.length) % currentUnit.sentenceTrain.length;
+    trainPlaced = [];
+    renderTrain();
+  }
+  function renderTrain() {
+    const item = getCurrentTrain(); if (!item) return;
+    document.getElementById('trainProgress').textContent = `Train ${trainIdx + 1} / ${currentUnit.sentenceTrain.length}`;
+    document.getElementById('trainHint').textContent = item.hint;
+    const target = document.getElementById('trainTarget');
+    target.innerHTML = trainPlaced.length
+      ? trainPlaced.map((obj, idx) => `<button type="button" class="placed-tile" onclick="removeTrainTile(${idx})">${escapeHtml(obj.w)}</button>`).join('')
+      : `<span style="color:var(--muted); font-size:14px;">Tap word tiles below in order...</span>`;
+    const usedIds = new Set(trainPlaced.map(o => o.i));
+    document.getElementById('trainBank').innerHTML = item.tokens.map((w, i) => `
+      <button type="button" class="word-tile" ${usedIds.has(i) ? 'disabled style="opacity:0.35;"' : ''} onclick="addTrainTile(${i})">${escapeHtml(w)}</button>
+    `).join('');
+  }
+  function addTrainTile(i) { const item = getCurrentTrain(); trainPlaced.push({ i, w: item.tokens[i] }); renderTrain(); }
+  function removeTrainTile(idx) { trainPlaced.splice(idx, 1); renderTrain(); }
+  function resetTrain() { trainPlaced = []; renderTrain(); }
+  function nextTrain() { trainIdx++; initTrain(); }
+  function prevTrain() { trainIdx--; initTrain(); }
+  function checkTrain() {
+    const item = getCurrentTrain();
+    const built = trainPlaced.map(o => o.w).join(' ');
+    if (built === item.answer) {
+      showToast('🎉 Perfect Sentence! ' + item.answer);
+      speakText(item.answer);
+    } else {
+      showToast('❌ Not quite! Check word order & punctuation.');
+    }
+  }
+
+  // ===== 8. Mode 4: 2-Stage Progressive Quiz (20Q -> 25Q + Multi-Select + 2-Miss Zhuyin) =====
+  let quizStage = 1;
+  let quizList = [];
+  let quizIndex = 0;
+  let quizState = {}; // { [id]: { status: 'new'|'ok'|'wrong'|'skip', misses: 0, picked: [] } }
+
+  function startQuizStage(stage, customList) {
+    if (!currentUnit) return;
+    quizStage = stage;
+    document.getElementById('qstage1').classList.toggle('active', stage === 1);
+    document.getElementById('qstage2').classList.toggle('active', stage === 2);
+    quizList = customList || (stage === 1 ? currentUnit.quiz1 : currentUnit.quiz2);
+    quizIndex = 0;
+    quizState = {};
+    quizList.forEach(q => { quizState[q.id] = { status: 'new', misses: 0, picked: [] }; });
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    if (!quizList.length) return;
+    const q = quizList[quizIndex];
+    const st = quizState[q.id];
+    const okCount = quizList.filter(x => quizState[x.id].status === 'ok').length;
+    document.getElementById('quizScoreBadge').textContent = `Score: ${okCount} / ${quizList.length}`;
+    document.getElementById('quizNumLabel').textContent = `Q${quizIndex + 1} / ${quizList.length}`;
+    document.getElementById('quizTypeBadge').textContent = q.type === 'multi' ? 'Select ALL That Apply' : 'Single Choice';
+    document.getElementById('quizTagBadge').textContent = q.weakSpotTag;
+    document.getElementById('quizPrompt').textContent = q.prompt;
+
+    document.getElementById('quizNavPills').innerHTML = quizList.map((item, idx) => {
+      const s = quizState[item.id].status;
+      const cls = idx === quizIndex ? 'cur' : (s === 'ok' ? 'ok' : (s === 'wrong' ? 'wrong' : (s === 'skip' ? 'skip' : '')));
+      return `<button type="button" class="q-pill ${cls}" onclick="jumpQuiz(${idx})">${idx + 1}</button>`;
+    }).join('');
+
+    const pickedSet = new Set(st.picked);
+    document.getElementById('quizOpts').innerHTML = q.options.map((opt, idx) => {
+      const sel = pickedSet.has(opt);
+      const prefix = q.type === 'multi' ? (sel ? '☑ ' : '☐ ') : '';
+      return `<button type="button" class="opt-btn ${sel ? 'selected' : ''}" onclick="toggleQuizOpt(${idx})">${prefix}${escapeHtml(opt)}</button>`;
+    }).join('');
+
+    const fb = document.getElementById('quizFeedback');
+    if (st.status === 'ok') {
+      fb.style.color = 'var(--emerald)';
+      fb.textContent = '✅ Correct! ' + q.explanation;
+    } else if (st.status === 'wrong') {
+      fb.style.color = 'var(--rose)';
+      fb.textContent = `❌ Miss #${st.misses} — Hint: ${q.enHint} (Saved to Error Bank)`;
+    } else if (st.status === 'skip') {
+      fb.style.color = 'var(--amber)';
+      fb.textContent = '⏭ Skipped (Saved to Error Bank for review)';
+    } else {
+      fb.textContent = '';
+    }
+
+    const zhWrap = document.getElementById('quizZhHintWrap');
+    const zhText = document.getElementById('quizZhText');
+    if (st.misses >= 2 && q.zhHint) {
+      zhWrap.classList.remove('hidden');
+      zhText.innerHTML = zhuyinHtml(q.zhHint);
+    } else {
+      zhWrap.classList.add('hidden');
+      zhText.classList.add('hidden');
+    }
+  }
+
+  function jumpQuiz(idx) { quizIndex = idx; renderQuiz(); }
+  function toggleQuizOpt(optIdx) {
+    const q = quizList[quizIndex];
+    const st = quizState[q.id];
+    const val = q.options[optIdx];
+    if (q.type === 'single') {
+      st.picked = [val];
+    } else {
+      if (st.picked.includes(val)) st.picked = st.picked.filter(x => x !== val);
+      else st.picked.push(val);
+    }
+    renderQuiz();
+  }
+
+  function submitQuizAnswer() {
+    const q = quizList[quizIndex];
+    const st = quizState[q.id];
+    if (!st.picked.length) { showToast('Please select an answer first!'); return; }
+    const pickedSorted = [...st.picked].sort().join('||');
+    const ansSorted = [...q.answers].sort().join('||');
+    if (pickedSorted === ansSorted) {
+      const wasFirstTry = st.misses === 0;
+      st.status = 'ok';
+      if (wasFirstTry) {
+        const newStreak = logInteractiveFirstTryCorrect(q);
+        if (newStreak === 2) showToast('🏆 2/2 Graduated from Error Bank!');
+      }
+    } else {
+      st.misses += 1;
+      st.status = 'wrong';
+      logInteractiveError(q, st.picked.join(', '), `${currentUnit.unitCode} Quiz ${quizStage}`);
+    }
+    renderQuiz();
+  }
+
+  function skipQuizQuestion() {
+    const q = quizList[quizIndex];
+    quizState[q.id].status = 'skip';
+    logInteractiveError(q, 'Skipped', `${currentUnit.unitCode} Quiz ${quizStage}`);
+    nextQuizQuestion();
+  }
+
+  function nextQuizQuestion() {
+    if (quizIndex < quizList.length - 1) quizIndex++;
+    renderQuiz();
+  }
+
+  function retryWrongQuiz() {
+    const retryList = quizList.filter(q => quizState[q.id].status !== 'ok');
+    if (!retryList.length) { showToast('🏆 100% Mastered! Nothing to retry.'); return; }
+    startQuizStage(quizStage, retryList);
+    showToast(`🔥 Retrying ${retryList.length} wrong/skipped item(s)!`);
+  }
+
+  // ===== Utilities & Init =====
+  function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function escapeJs(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' '); }
+  function showToast(msg) {
+    const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  applyAllZhuyin();
+  updateNavErrCount();
+  loadUnit('g2_u5');
+</script>
+</body>
+</html>
