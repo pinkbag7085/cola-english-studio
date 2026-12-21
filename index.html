@@ -16,7 +16,7 @@
     color: #17253b;
     padding: 20px 16px 40px;
   }
-  .wrap { max-width: 900px; margin: 0 auto; }
+  .wrap { max-width: 960px; margin: 0 auto; }
   .hero {
     background: linear-gradient(135deg, #2563eb, #7c3aed);
     color: #fff;
@@ -48,6 +48,10 @@
     background: #fffdf9;
     border-color: #e6dec8;
   }
+  .card.oral {
+    background: #fafdfb;
+    border-color: #b4e5d1;
+  }
   .badge {
     display: inline-block;
     background: #dbeafe;
@@ -62,6 +66,11 @@
     background: #eef2ff;
     color: #312e81;
     border: 1px solid #818cf8;
+  }
+  .badge.oral {
+    background: #eaf8f2;
+    color: #2f8f6b;
+    border: 1px solid #6ec7a4;
   }
   .card h2 { margin: 0 0 8px; font-size: 20px; }
   .card p { margin: 0 0 14px; font-size: 14px; color: #52637a; line-height: 1.5; }
@@ -82,6 +91,11 @@
     color: #312e81;
     border: 2px solid #818cf8;
   }
+  .cta.oral {
+    background: #eaf8f2;
+    color: #2f8f6b;
+    border: 2px solid #6ec7a4;
+  }
   .tip {
     margin-top: 22px;
     background: #fffbeb;
@@ -97,22 +111,29 @@
 <div class="wrap">
   <div class="hero">
     <h1>🚀 Cola English Interactive Studio</h1>
-    <p>Animated Video Slides &bull; Listening &amp; Flashcard Studio &bull; Sentence Train &bull; Boss Quiz (iPad Touch Ready)</p>
+    <p>1. Interactive Lesson &bull; 2. Listening Studio &bull; 3. Reading &amp; Oral Studio (iPad Touch Ready)</p>
   </div>
 
   <div class="grid">
     <a class="card" href="./G2_Unit5_Interactive_Lesson.html">
-      <div class="badge">Grade 2 &bull; Unit 5</div>
-      <h2>Unit 5: My Birthday Studio</h2>
+      <div class="badge">1. Interactive &bull; Unit 5</div>
+      <h2>📚 Unit 5: My Birthday Studio</h2>
       <p>12 Months, Ordinals, Short/Long I Phonics + Weak-Spot Boosters (Do/Does + have, in vs. on, 2-Sentence Q&amp;A, COPS).</p>
       <div class="cta">▶ Start Unit 5 Lesson</div>
     </a>
 
     <a class="card listening" href="./Cola_Listening_Studio.html">
-      <div class="badge listening">Grade 2 &bull; Unit 4 &amp; Unit 5</div>
+      <div class="badge listening">2. Listening &bull; Unit 4 &amp; Unit 5</div>
       <h2>🎧 Listening &amp; Flashcard Studio</h2>
       <p>Offline US/UK TTS exam room with 3s Echo Pause, Exam + Study modes, 2-miss subtle hints, and Saved Error Bank (2-streak mastery).</p>
       <div class="cta listening">▶ Open Listening Studio</div>
+    </a>
+
+    <a class="card oral" href="./Cola_Oral_Reading_Studio.html">
+      <div class="badge oral">3. Reading &amp; Oral &bull; NEW</div>
+      <h2>🎙️ Reading &amp; Oral Studio</h2>
+      <p>Sentence-by-sentence Read-Aloud shadowing (0.7x–1.0x + 3s Echo + Mic Playback + Private Import) &amp; 8-Question Self-Introduction Builder.</p>
+      <div class="cta oral">▶ Open Reading &amp; Oral Studio</div>
     </a>
   </div>
 
