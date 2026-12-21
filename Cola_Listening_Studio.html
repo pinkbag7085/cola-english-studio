@@ -1185,9 +1185,63 @@
     .toast.error { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
     .toast.warning { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
     .toast.info { background: var(--indigo-bg); border-color: var(--indigo-border); color: var(--indigo-text); }
+  
+    /* Shared Suite Top Navigation Bar (Chunk 2) */
+    .suite-nav {
+      background: rgba(253, 251, 247, 0.96);
+      border-bottom: 1.5px solid #E6DEC8;
+      padding: 8px 16px;
+    }
+    .suite-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .suite-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .suite-nav-link {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #D4C8A8;
+      background: #FFFDF9;
+      color: #2B2D42;
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .suite-nav-link.active {
+      background: #EDF6FC;
+      border-color: #2A7AB0;
+      color: #2A7AB0;
+    }
+
   </style>
 </head>
 <body>
+  <nav class="suite-nav" aria-label="Cola Suite Navigation">
+    <div class="suite-nav-inner">
+      <a class="suite-nav-link" href="./index.html" style="border:none; background:transparent; font-size:15px;">🚀 Cola English Studio</a>
+      <div class="suite-nav-links">
+        <a class="suite-nav-link" href="./index.html">🏠 Hub</a>
+        <a class="suite-nav-link" href="./G2_Unit5_Interactive_Lesson.html">📚 1. Interactive</a>
+        <a class="suite-nav-link active" href="./Cola_Listening_Studio.html">🎧 2. Listening</a>
+        <a class="suite-nav-link" href="./Cola_Oral_Reading_Studio.html">🎙️ 3. Reading &amp; Oral</a>
+        <a class="suite-nav-link" href="./Cola_Error_Bank.html">🗂️ 4. Error Bank</a>
+      </div>
+    </div>
+  </nav>
+
 
   <header class="site-header">
     <div class="wrap">
@@ -1442,6 +1496,7 @@
         <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; border-top:1px solid var(--soft-surface-2);">
           <button type="button" class="btn btn-sm btn-indigo" onclick="exportErrorBankTxt()">📥 Export .txt</button>
           <button type="button" class="btn btn-sm" onclick="exportErrorBankJson()">💾 Backup .json</button>
+          <button type="button" class="btn btn-sm btn-indigo" onclick="shareListeningBankToDrive()">☁️ Save to Drive</button>
           <button type="button" class="btn btn-sm" onclick="document.getElementById('importBankInput').click()">📂 Restore .json</button>
           <input type="file" id="importBankInput" accept=".json" class="hidden" onchange="importErrorBankJson(event)" />
           <button type="button" class="btn btn-sm btn-amber" onclick="clearErrorBankAll()">🗑️ Clear All (清空)</button>
@@ -1662,8 +1717,68 @@
       return (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
     }
 
+    const UNIFIED_BANK_KEY = 'cola_unified_error_bank_v1';
+
+    function inferListeningTag(q) {
+      const p = String((q && q.part) || '').toUpperCase();
+      const exp = String((q && q.explanation) || '');
+      if (p.includes('PART A') || /syllable|音節/i.test(exp)) return 'SYLLABLE_COUNT';
+      if (p.includes('PART B') || /vowel|consonant|字首/i.test(exp)) return 'BEGINNING_SOUND_VC';
+      if (/Long I|Short I/i.test(exp)) return 'LONG_SHORT_I_TRAP';
+      if (/Long E|Short E/i.test(exp)) return 'LONG_SHORT_E_TRAP';
+      if (p.includes('PART C')) return 'VOWEL_SOUND_MATCH';
+      if (/ordinal|1st|2nd|3rd|th/i.test(exp)) return 'ORDINAL_SUFFIX';
+      if (/does|do /i.test(exp)) return 'DO_DOES_BASE_VERB';
+      return 'LISTENING_REVIEW';
+    }
+
+    function syncListeningBankToUnified(bank) {
+      let unified = safeGetStorage(UNIFIED_BANK_KEY, []);
+      if (!Array.isArray(unified)) unified = [];
+      const nonListening = unified.filter(x => x && x.sourceApp !== 'listening');
+      const listeningMapped = Object.values(bank || {}).map(entry => ({
+        id: 'listen::' + entry.key,
+        legacyKey: entry.key,
+        sourceApp: 'listening',
+        sourceDeck: String((entry.q && entry.q.part) || 'Listening Studio'),
+        unit: String((entry.q && entry.q.unit) || currentDeckKey.toUpperCase()),
+        category: (/PART [ABC]/i.test(String((entry.q && entry.q.part) || ''))) ? 'Phonics' : 'Grammar',
+        weakSpotTag: inferListeningTag(entry.q),
+        prompt: String((entry.q && (entry.q.prompt || entry.q.audioScript)) || ''),
+        lastWrongAnswer: String(entry.lastUserAnswer || 'Skipped'),
+        correctAnswer: String((entry.q && entry.q.answer) || ''),
+        explanation: String((entry.q && entry.q.explanation) || ''),
+        missCount: (entry.wrongCount || 0) + (entry.skipCount || 0) || 1,
+        streak: Number(entry.streak || 0),
+        updatedAt: String(entry.lastMissedDate || todayISO())
+      }));
+      safeSetStorage(UNIFIED_BANK_KEY, [...listeningMapped, ...nonListening]);
+    }
+
+    async function shareListeningBankToDrive() {
+      syncListeningBankToUnified(loadErrorBank());
+      const unified = safeGetStorage(UNIFIED_BANK_KEY, []);
+      const payload = JSON.stringify({ schema: UNIFIED_BANK_KEY, exportedAt: new Date().toISOString(), items: unified }, null, 2);
+      const filename = `Cola_Error_Bank_${todayISO().replace(/-/g, '')}.json`;
+      try {
+        const file = new File([payload], filename, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: 'Cola English Error Bank' });
+          showToast('☁️ Shared! Choose Google Drive → Error_Bank_Inbox.', 'success');
+          return;
+        }
+      } catch (e) { if (e && e.name === 'AbortError') return; }
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`💾 Downloaded ${filename}! Upload to Drive → Error_Bank_Inbox.`, 'info');
+    }
+
     function saveErrorBank(bank) {
       safeSetStorage(STORAGE_KEYS.bank, bank);
+      syncListeningBankToUnified(bank);
       refreshErrorBankBadges();
     }
 
@@ -3004,7 +3119,15 @@
       setSpeed(selectedSpeed, true);
       loadPresetDeck('u5', true);
       setLearningMode(learningMode, true);
+      syncListeningBankToUnified(loadErrorBank());
       refreshErrorBankBadges();
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('mode') === 'error_bank') {
+          if (getErrorBankEntries().length > 0) practiceSavedErrorBank();
+          else switchMainTab('bank');
+        }
+      } catch (e) {}
     });
   </script>
 </body>
