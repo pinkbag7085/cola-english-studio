@@ -340,6 +340,64 @@
     border-color: var(--emerald);
     background: var(--emerald-bg);
   }
+  .take-card.finished {
+    border-color: var(--emerald-bd);
+    background: #F4FBF8;
+  }
+  .take-player {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1.5px solid var(--emerald-bd);
+  }
+  .take-player-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .take-seek {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--emerald) var(--pct, 0%), #E2DAC7 var(--pct, 0%));
+    outline: none;
+    cursor: pointer;
+  }
+  .take-seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2.5px solid var(--emerald);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+  }
+  .compare-banner {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--indigo-bg);
+    border: 1.5px solid var(--indigo-bd);
+    color: var(--indigo);
+    font-weight: 800;
+    font-size: 14.5px;
+    text-align: center;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  .pulse-dot { animation: pulseGlow 1.1s infinite; }
   .take-meta {
     display: flex;
     flex-wrap: wrap;
@@ -581,6 +639,7 @@
         <div class="cap-warning hidden" id="capWarnRead">
           🔒 Full (5 / 5)! Please delete 1 old recording below before recording a new take. (<span data-zh="已(ㄧˇ)滿(ㄇㄢˇ)五(ㄨˇ)筆(ㄅㄧˇ)，請(ㄑㄧㄥˇ)先(ㄒㄧㄢ)刪(ㄕㄢ)除(ㄔㄨˊ)一(ㄧ)筆(ㄅㄧˇ)舊(ㄐㄧㄡˋ)錄(ㄌㄨˋ)音(ㄧㄣ)再(ㄗㄞˋ)錄(ㄌㄨˋ)！"></span>)
         </div>
+        <div class="compare-banner hidden" id="compareBannerRead"></div>
         <div class="take-list" id="takeListRead"></div>
         <audio id="audioPlayerRead" class="hidden"></audio>
       </div>
@@ -650,6 +709,7 @@
         <div class="cap-warning hidden" id="capWarnOral">
           🔒 Full (5 / 5)! Please delete 1 old recording below before recording a new take. (<span data-zh="已(ㄧˇ)滿(ㄇㄢˇ)五(ㄨˇ)筆(ㄅㄧˇ)，請(ㄑㄧㄥˇ)先(ㄒㄧㄢ)刪(ㄕㄢ)除(ㄔㄨˊ)一(ㄧ)筆(ㄅㄧˇ)舊(ㄐㄧㄡˋ)錄(ㄌㄨˋ)音(ㄧㄣ)再(ㄗㄞˋ)錄(ㄌㄨˋ)！"></span>)
         </div>
+        <div class="compare-banner hidden" id="compareBannerOral"></div>
         <div class="take-list" id="takeListOral"></div>
         <audio id="audioPlayerOral" class="hidden"></audio>
       </div>
@@ -907,9 +967,84 @@
     return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   }
 
-  // Track rendered takes per kind so playback/updates work cleanly
+  // Track rendered takes & active playback state
   const cachedTakes = { read: [], oral: [] };
   const activeAudioUrls = { read: null, oral: null };
+  const playbackUi = { kind: null, id: null, status: 'idle', rafId: null };
+
+  function getAudioEl(kind) {
+    return document.getElementById(kind === 'read' ? 'audioPlayerRead' : 'audioPlayerOral');
+  }
+  function getCompareBanner(kind) {
+    return document.getElementById(kind === 'read' ? 'compareBannerRead' : 'compareBannerOral');
+  }
+  function getSafeTotalDuration(audioEl, takeObj) {
+    if (audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0) return audioEl.duration;
+    return Math.max(1, (takeObj && takeObj.durationSec) || 1);
+  }
+
+  function updateTakeProgressVisual(kind, id, currentSec, totalSec, status) {
+    const cardEl = document.getElementById('take-card-' + id);
+    const playerEl = document.getElementById('player-' + id);
+    const seekEl = document.getElementById('seek-' + id);
+    const timeEl = document.getElementById('time-' + id);
+    const statusEl = document.getElementById('status-' + id);
+    const playBtn = document.getElementById('btn-play-' + id);
+    const stopBtn = document.getElementById('btn-stop-' + id);
+    if (!cardEl || !playerEl) return;
+
+    const safeTotal = Math.max(1, totalSec || 1);
+    const clampedCur = status === 'finished' ? safeTotal : Math.min(safeTotal, Math.max(0, currentSec || 0));
+    const pct = status === 'finished' ? 100 : Math.min(100, Math.max(0, (clampedCur / safeTotal) * 100));
+
+    cardEl.classList.toggle('playing', status === 'playing' || status === 'paused');
+    cardEl.classList.toggle('finished', status === 'finished');
+    playerEl.classList.toggle('hidden', status === 'idle');
+
+    if (seekEl) {
+      seekEl.value = String(Math.round(pct * 10));
+      seekEl.style.setProperty('--pct', pct.toFixed(1) + '%');
+    }
+    if (timeEl) {
+      timeEl.textContent = `${formatDuration(clampedCur)} / ${formatDuration(safeTotal)}`;
+    }
+    if (statusEl) {
+      if (status === 'playing') {
+        statusEl.className = 'badge emerald pulse-dot';
+        statusEl.innerHTML = `🔊 Playing... (${zhuyinHtml('播(ㄅㄛ)放(ㄈㄤˋ)中(ㄓㄨㄥ)')})`;
+      } else if (status === 'paused') {
+        statusEl.className = 'badge amber';
+        statusEl.innerHTML = `⏸ Paused (${zhuyinHtml('已(ㄧˇ)暫(ㄗㄢˋ)停(ㄊㄧㄥˊ)')})`;
+      } else if (status === 'finished') {
+        statusEl.className = 'badge emerald';
+        statusEl.innerHTML = `✅ Finished (${zhuyinHtml('播(ㄅㄛ)放(ㄈㄤˋ)完(ㄨㄢˊ)畢(ㄅㄧˋ)')})`;
+      }
+    }
+    if (playBtn) {
+      if (status === 'playing') {
+        playBtn.className = 'btn sm warn';
+        playBtn.innerHTML = `⏸ Pause (${zhuyinHtml('暫(ㄗㄢˋ)停(ㄊㄧㄥˊ)')})`;
+      } else {
+        playBtn.className = 'btn sm success';
+        playBtn.innerHTML = `▶ Play (${zhuyinHtml('播(ㄅㄛ)放(ㄈㄤˋ)')})`;
+      }
+    }
+    if (stopBtn) {
+      stopBtn.classList.toggle('hidden', status !== 'playing' && status !== 'paused');
+    }
+  }
+
+  function startProgressLoop(kind, id, takeObj) {
+    if (playbackUi.rafId) cancelAnimationFrame(playbackUi.rafId);
+    const audioEl = getAudioEl(kind);
+    function frame() {
+      if (playbackUi.id !== id || playbackUi.status !== 'playing') return;
+      const total = getSafeTotalDuration(audioEl, takeObj);
+      updateTakeProgressVisual(kind, id, audioEl ? audioEl.currentTime : 0, total, 'playing');
+      playbackUi.rafId = requestAnimationFrame(frame);
+    }
+    playbackUi.rafId = requestAnimationFrame(frame);
+  }
 
   async function refreshTakesUI(kind) {
     const scopeKey = getScopeKey(kind);
@@ -953,9 +1088,17 @@
               <span>⏱️ ${formatDuration(t.durationSec)}</span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn sm success" onclick="playTakeById('${kind}', '${t.id}')">▶ Play (${zhuyinHtml('播(ㄅㄛ)放(ㄈㄤˋ)')})</button>
+              <button type="button" class="btn sm success" id="btn-play-${t.id}" onclick="togglePlayTake('${kind}', '${t.id}')">▶ Play (${zhuyinHtml('播(ㄅㄛ)放(ㄈㄤˋ)')})</button>
+              <button type="button" class="btn sm hidden" id="btn-stop-${t.id}" onclick="stopTakeButton('${kind}', '${t.id}')">⏹ Stop (${zhuyinHtml('停(ㄊㄧㄥˊ)止(ㄓˇ)')})</button>
               <button type="button" class="btn sm danger" onclick="deleteTakeById('${kind}', '${t.id}')">🗑️ Delete (${zhuyinHtml('刪(ㄕㄢ)除(ㄔㄨˊ)')})</button>
             </div>
+          </div>
+          <div class="take-player hidden" id="player-${t.id}">
+            <div class="take-player-top">
+              <span class="badge emerald" id="status-${t.id}">🔊 Playing...</span>
+              <span id="time-${t.id}">00:00 / ${formatDuration(t.durationSec)}</span>
+            </div>
+            <input type="range" class="take-seek" id="seek-${t.id}" min="0" max="1000" value="0" aria-label="Playback Progress" oninput="seekTake('${kind}', '${t.id}', this.value)">
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <div class="star-group" title="Self-Rating (1-3 Stars)">${starsHtml}</div>
@@ -1014,31 +1157,102 @@
     showToast('🗑️ Deleted recording.');
   }
 
-  function stopRecordingPlayback() {
+  function stopRecordingPlayback(keepCompareBanner) {
+    if (playbackUi.rafId) { cancelAnimationFrame(playbackUi.rafId); playbackUi.rafId = null; }
+    const prevKind = playbackUi.kind;
+    const prevId = playbackUi.id;
+    playbackUi.kind = null;
+    playbackUi.id = null;
+    playbackUi.status = 'idle';
+
     ['read', 'oral'].forEach(k => {
-      const a = document.getElementById(k === 'read' ? 'audioPlayerRead' : 'audioPlayerOral');
-      if (a) { a.pause(); a.onended = null; }
+      const a = getAudioEl(k);
+      if (a) { a.pause(); a.onended = null; a.ontimeupdate = null; }
+      if (!keepCompareBanner) {
+        const b = getCompareBanner(k);
+        if (b) b.classList.add('hidden');
+      }
     });
-    document.querySelectorAll('.take-card.playing').forEach(el => el.classList.remove('playing'));
+    if (prevKind && prevId) {
+      const prevTake = (cachedTakes[prevKind] || []).find(x => x.id === prevId);
+      updateTakeProgressVisual(prevKind, prevId, 0, prevTake ? prevTake.durationSec : 1, 'idle');
+    }
+    document.querySelectorAll('.take-card.playing, .take-card.finished').forEach(el => {
+      el.classList.remove('playing', 'finished');
+    });
   }
 
-  function playTakeById(kind, id, onDone) {
-    const t = cachedTakes[kind].find(x => x.id === id);
-    if (!t || !t.blob) { showToast('Audio clip unavailable.'); if (onDone) onDone(); return; }
+  function stopTakeButton(kind, id) {
     stopAllAudioAndTimers();
-    const audioEl = document.getElementById(kind === 'read' ? 'audioPlayerRead' : 'audioPlayerOral');
+    showToast('⏹ Stopped playback.');
+  }
+
+  function seekTake(kind, id, sliderVal) {
+    const t = (cachedTakes[kind] || []).find(x => x.id === id);
+    const audioEl = getAudioEl(kind);
+    if (!t || !audioEl || playbackUi.id !== id) return;
+    const total = getSafeTotalDuration(audioEl, t);
+    const targetSec = (Number(sliderVal) / 1000) * total;
+    try { audioEl.currentTime = targetSec; } catch (e) {}
+    updateTakeProgressVisual(kind, id, targetSec, total, playbackUi.status === 'finished' ? 'paused' : playbackUi.status);
+  }
+
+  function togglePlayTake(kind, id) {
+    const t = (cachedTakes[kind] || []).find(x => x.id === id);
+    if (!t) return;
+    const audioEl = getAudioEl(kind);
+    if (playbackUi.id === id && playbackUi.status === 'playing') {
+      if (audioEl) audioEl.pause();
+      playbackUi.status = 'paused';
+      if (playbackUi.rafId) { cancelAnimationFrame(playbackUi.rafId); playbackUi.rafId = null; }
+      updateTakeProgressVisual(kind, id, audioEl ? audioEl.currentTime : 0, getSafeTotalDuration(audioEl, t), 'paused');
+      return;
+    }
+    if (playbackUi.id === id && playbackUi.status === 'paused') {
+      playbackUi.status = 'playing';
+      updateTakeProgressVisual(kind, id, audioEl ? audioEl.currentTime : 0, getSafeTotalDuration(audioEl, t), 'playing');
+      startProgressLoop(kind, id, t);
+      if (audioEl) audioEl.play().catch(() => {});
+      return;
+    }
+    playTakeById(kind, id);
+  }
+
+  function playTakeById(kind, id, onDone, keepCompareBanner) {
+    const t = (cachedTakes[kind] || []).find(x => x.id === id);
+    if (!t || !t.blob) { showToast('Audio clip unavailable.'); if (onDone) onDone(); return; }
+    // Stop TTS & any other playing take
+    playbackToken++;
+    clearAllTimers();
+    stopRecordingPlayback(Boolean(keepCompareBanner));
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+
+    const audioEl = getAudioEl(kind);
     if (activeAudioUrls[kind]) URL.revokeObjectURL(activeAudioUrls[kind]);
     activeAudioUrls[kind] = URL.createObjectURL(t.blob);
     audioEl.src = activeAudioUrls[kind];
-    const cardEl = document.getElementById('take-card-' + id);
-    if (cardEl) cardEl.classList.add('playing');
+
+    playbackUi.kind = kind;
+    playbackUi.id = id;
+    playbackUi.status = 'playing';
+    updateTakeProgressVisual(kind, id, 0, t.durationSec, 'playing');
+
+    audioEl.ontimeupdate = () => {
+      if (playbackUi.id === id && playbackUi.status === 'playing') {
+        updateTakeProgressVisual(kind, id, audioEl.currentTime, getSafeTotalDuration(audioEl, t), 'playing');
+      }
+    };
     audioEl.onended = () => {
-      if (cardEl) cardEl.classList.remove('playing');
+      if (playbackUi.rafId) { cancelAnimationFrame(playbackUi.rafId); playbackUi.rafId = null; }
+      playbackUi.status = 'finished';
+      updateTakeProgressVisual(kind, id, getSafeTotalDuration(audioEl, t), getSafeTotalDuration(audioEl, t), 'finished');
       if (onDone) onDone();
     };
+
+    startProgressLoop(kind, id, t);
     audioEl.play().catch(() => {
-      if (cardEl) cardEl.classList.remove('playing');
-      showToast('Tap Play again to hear recording.');
+      // Keep visual player open so user can tap Play or inspect on restricted autoplay
+      showToast('Tap Play to start audio.');
     });
   }
 
@@ -1047,14 +1261,26 @@
     if (takes.length < 2) { showToast('Record at least 2 takes to compare!'); return; }
     const earliest = takes[0];
     const latest = takes[takes.length - 1];
-    showToast(`🆚 Playing Earliest (Take #${earliest.takeNum}) first...`);
+    const banner = getCompareBanner(kind);
+    if (banner) {
+      banner.innerHTML = `🆚 Step 1 / 2: Playing Earliest — Take #${earliest.takeNum} (${zhuyinHtml('第(ㄉㄧˋ)一(ㄧ)步(ㄅㄨˋ)：播(ㄅㄛ)放(ㄈㄤˋ)最(ㄗㄨㄟˋ)早(ㄗㄠˇ)錄(ㄌㄨˋ)音(ㄧㄣ)')})`;
+      banner.classList.remove('hidden');
+    }
     playTakeById(kind, earliest.id, () => {
       const myTok = playbackToken;
-      showToast(`✨ Now playing Latest (Take #${latest.takeNum}) — hear your progress!`);
+      if (banner) {
+        banner.innerHTML = `✨ Step 2 / 2: Playing Latest — Take #${latest.takeNum} (${zhuyinHtml('第(ㄉㄧˋ)二(ㄦˋ)步(ㄅㄨˋ)：播(ㄅㄛ)放(ㄈㄤˋ)最(ㄗㄨㄟˋ)新(ㄒㄧㄣ)錄(ㄌㄨˋ)音(ㄧㄣ)，聽(ㄊㄧㄥ)聽(ㄊㄧㄥ)進(ㄐㄧㄣˋ)步(ㄅㄨˋ)！')})`;
+      }
       scheduleTimer(() => {
-        if (myTok === playbackToken) playTakeById(kind, latest.id);
+        if (myTok === playbackToken) {
+          playTakeById(kind, latest.id, () => {
+            if (banner) {
+              banner.innerHTML = `🎉 Compare Finished! (${zhuyinHtml('比(ㄅㄧˇ)對(ㄉㄨㄟˋ)完(ㄨㄢˊ)成(ㄔㄥˊ)！你(ㄋㄧˇ)有(ㄧㄡˇ)沒(ㄇㄟˊ)有(ㄧㄡˇ)進(ㄐㄧㄣˋ)步(ㄅㄨˋ)呢(ㄋㄜ˙)？')})`;
+            }
+          }, true);
+        }
       }, 900);
-    });
+    }, true);
   }
 
   // ===== 4. iPad-Safari-Safe TTS Engine =====
