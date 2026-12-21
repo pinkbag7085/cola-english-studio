@@ -1,0 +1,1214 @@
+{
+  "schema": "cola_unit_v1",
+  "unitId": "g2_u5",
+  "unitCode": "U5",
+  "shortTitle": "Unit 5: Birthdays",
+  "fullTitle": "Unit 5: Calendar & Birthdays",
+  "modules": [
+    {
+      "id": "5A",
+      "code": "5A",
+      "name": "Calendar & Ordinals",
+      "desc": "12 Months, Poem & 1st–31st"
+    },
+    {
+      "id": "5B",
+      "code": "5B",
+      "name": "Dialogues & Contractions",
+      "desc": "isn't, in/on & 2-Sentence Q&A"
+    },
+    {
+      "id": "5C",
+      "code": "5C",
+      "name": "Reading & Proper Nouns",
+      "desc": "4 Seasons & Capital Months"
+    },
+    {
+      "id": "5D",
+      "code": "5D",
+      "name": "Phonics Short/Long I",
+      "desc": "Short I vs. ie/i-e/igh/y"
+    }
+  ],
+  "learnCards": [
+    {
+      "id": "u5_l1",
+      "module": "5A",
+      "title": "Days-in-a-Month Poem & 12 Months",
+      "rule": "30 days: September, April, June, November. 31 days: Jan, Mar, May, Jul, Aug, Oct, Dec. February: 28 days (29 in a leap year).",
+      "audio": "Thirty days has September, April, June, and November. All the rest have thirty-one, except February!",
+      "quickCheck": {
+        "prompt": "How many days does February have in a leap year?",
+        "options": [
+          "29 days",
+          "28 days",
+          "30 days"
+        ],
+        "answer": "29 days"
+      }
+    },
+    {
+      "id": "u5_l2",
+      "module": "5A",
+      "title": "Ordinal Suffix Rule (P0 Weak-Spot Booster!)",
+      "rule": "Teens 11th, 12th, 13th ALWAYS end in -th (NEVER 11st/12nd/13rd!). Watch 'twelfth' (ve→f). For 21–31, follow the ones digit: 21st, 22nd, 23rd, 31st. Dates ALWAYS use ordinals!",
+      "audio": "Eleventh, twelfth, thirteenth! Twenty-first, twenty-second, twenty-third, thirty-first!",
+      "quickCheck": {
+        "prompt": "Pick the ONLY correct date:",
+        "options": [
+          "December 21st",
+          "December 21th",
+          "December 21"
+        ],
+        "answer": "December 21st"
+      }
+    },
+    {
+      "id": "u5_l3",
+      "module": "5B",
+      "title": "'in' vs. 'on' & 2-Sentence Q&A Blueprint",
+      "rule": "Use 'in' + Month ONLY (in February). Use 'on' + Month + Day Number (on February 14th). Split two questions into 2 clean sentences: 'He is eight years old. His birthday is on May 5th.'",
+      "audio": "My birthday is in October. My birthday is on October twelfth.",
+      "quickCheck": {
+        "prompt": "Choose the correct preposition: 'My birthday is ___ April.'",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "answer": "in"
+      }
+    },
+    {
+      "id": "u5_l4",
+      "module": "5B",
+      "title": "Negative Date Contractions (isn't) & Comma/Period",
+      "rule": "is not = isn't. When correcting a date, use TWO clean sentences with a comma after 'No' and a period after 'isn't': 'No, it isn't. It is May 14th.' (Also valid: It is not / It's not / It isn't).",
+      "audio": "Is it May 13th? No, it isn't. It is May 14th.",
+      "quickCheck": {
+        "prompt": "Pick the 100% correctly punctuated correction:",
+        "options": [
+          "No, it isn't. It is May 14th.",
+          "No it isn't , it is May 14th.",
+          "No, it isn't It is May 14th."
+        ],
+        "answer": "No, it isn't. It is May 14th."
+      }
+    },
+    {
+      "id": "u5_l5",
+      "module": "5C",
+      "title": "4 Seasons & Proper Nouns Rule",
+      "rule": "Summer (Jun–Aug): hot. Autumn/Fall (Sep–Nov): cool & windy. Winter (Dec–Feb): cold & rainy. Spring (Mar–May): weather changes quickly! All 12 months are PROPER NOUNS and MUST be capitalized (September, NOT september).",
+      "audio": "June, July, and August are summer months. Always capitalize every month of the year!",
+      "quickCheck": {
+        "prompt": "Which sentence has 100% correct capitalization?",
+        "options": [
+          "My party is in September.",
+          "My party is in september.",
+          "My Party is in September."
+        ],
+        "answer": "My party is in September."
+      }
+    },
+    {
+      "id": "u5_l6",
+      "module": "5D",
+      "title": "Short I vs. 4 Long I Patterns",
+      "rule": "Short I (/ɪ/): fish, pill, pin, ring, pig, sit, rip. Long I (/aɪ/): ie (pie), i-e (bike, line), igh (knight, light), y (cry, sky). Don't confuse Long I 'pie' with Long E 'cookie/chief'!",
+      "audio": "Short I: fish, pill, pin, ring, pig. Long I: pie, bike, knight, cry.",
+      "quickCheck": {
+        "prompt": "Which word has the LONG I sound?",
+        "options": [
+          "knight",
+          "pin",
+          "ring"
+        ],
+        "answer": "knight"
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "u5_f1",
+      "module": "5A",
+      "tag": "ORDINAL_SUFFIX",
+      "front": "What is the ordinal for 11, 12, and 13? (Watch the teen trap!)",
+      "back": "11th, 12th, 13th",
+      "phonics": "Teens ALWAYS take -th!",
+      "cross": "Never write 11st or 12nd! What about 21 and 31? (21st, 31st)"
+    },
+    {
+      "id": "u5_f2",
+      "module": "5A",
+      "tag": "ORDINAL_SUFFIX",
+      "front": "Spell the ordinal word for 12th (twel- + change ve to f).",
+      "back": "twelfth",
+      "phonics": "tw-e-lf-th [ve → f]",
+      "cross": "How do you spell 5th and 9th? (fifth / ninth)"
+    },
+    {
+      "id": "u5_f3",
+      "module": "5A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Don't mix up 'mouth' and 'month'! Which one means a calendar period?",
+      "back": "month",
+      "phonics": "m-o-n-th (no 'u'!)",
+      "cross": "Your face has a m-o-u-th; a year has 12 m-o-n-ths."
+    },
+    {
+      "id": "u5_f4",
+      "module": "5A",
+      "tag": "ORDINAL_SUFFIX",
+      "front": "Which 4 months have exactly 30 days?",
+      "back": "April, June, September, November",
+      "phonics": "30-day poem months",
+      "cross": "How many days does August have? (31 days!)"
+    },
+    {
+      "id": "u5_f5",
+      "module": "5B",
+      "tag": "PREPOSITION_IN_ON",
+      "front": "When do you use 'in' vs. 'on' for birthdays?",
+      "back": "in = month only; on = month + day",
+      "phonics": "in May / on May 5th",
+      "cross": "Fill in: 'Christmas Eve is ___ December 24th.' (on!)"
+    },
+    {
+      "id": "u5_f6",
+      "module": "5B",
+      "tag": "MULTI_SENTENCE_STRUCTURE",
+      "front": "Write a 2-sentence correction: 'Is it July 2nd?' (No / July 23rd)",
+      "back": "No, it isn't. It is July 23rd.",
+      "phonics": "Comma after No, period after isn't.",
+      "cross": "Why is 'No it isn't , it is July 23th' wrong? (3 fixes: comma, period, 23rd!)"
+    },
+    {
+      "id": "u5_f7",
+      "module": "5B",
+      "tag": "DO_DOES_BASE_VERB",
+      "front": "Fix the mistake: 'Ben doesn't has a bike.'",
+      "back": "Ben doesn't have a bike.",
+      "phonics": "doesn't steals -s → base 'have'",
+      "cross": "Fix: 'Do the monkeys has bananas?' (Do the monkeys have bananas?)"
+    },
+    {
+      "id": "u5_f8",
+      "module": "5B",
+      "tag": "SUBJECT_VERB_AGREE",
+      "front": "Fix the mistake: 'How old are Emma?'",
+      "back": "How old is Emma?",
+      "phonics": "1 person → is; 2+ → are",
+      "cross": "What about 'How old ___ Ben and Mia?' (are!)"
+    },
+    {
+      "id": "u5_f9",
+      "module": "5C",
+      "tag": "PROPER_NOUN_CAP",
+      "front": "Why must 'september' and 'october' always start with capital letters?",
+      "back": "Months are proper nouns!",
+      "phonics": "Sep-tem-ber / Oc-to-ber",
+      "cross": "Should we capitalize 'winter' in the middle of a sentence? (No!)"
+    },
+    {
+      "id": "u5_f10",
+      "module": "5C",
+      "tag": "READING_DETAIL",
+      "front": "Which 3 months are autumn (fall) months?",
+      "back": "September, October, November",
+      "phonics": "Cool and windy season",
+      "cross": "Which 3 months are spring? (March, April, May)"
+    },
+    {
+      "id": "u5_f11",
+      "module": "5D",
+      "tag": "LONG_SHORT_I_TRAP",
+      "front": "What are the 4 Long I spelling patterns?",
+      "back": "ie, i-e, igh, y",
+      "phonics": "pie / bike / knight / cry",
+      "cross": "Which pattern has silent 'k' and silent 'gh'? (kn-igh-t!)"
+    },
+    {
+      "id": "u5_f12",
+      "module": "5D",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Don't mix up 'pin' and 'pie'! Which one is a sweet apple dessert?",
+      "back": "pie",
+      "phonics": "p-ie [Long I] vs. p-in [Short I]",
+      "cross": "Does 'ring' have Short I or Long I? (Short I!)"
+    }
+  ],
+  "sentenceTrain": [
+    {
+      "id": "u5_t1",
+      "module": "5B",
+      "hint": "2-sentence date correction with comma & period",
+      "answer": "No, it isn't. It is May 14th.",
+      "tokens": [
+        "May",
+        "it",
+        "No,",
+        "14th.",
+        "isn't.",
+        "is",
+        "It"
+      ]
+    },
+    {
+      "id": "u5_t2",
+      "module": "5B",
+      "hint": "2-sentence age + birthday blueprint",
+      "answer": "He is eight. His birthday is on May 5th.",
+      "tokens": [
+        "His",
+        "is",
+        "He",
+        "on",
+        "eight.",
+        "birthday",
+        "May",
+        "5th.",
+        "is"
+      ]
+    },
+    {
+      "id": "u5_t3",
+      "module": "5B",
+      "hint": "Month only → use 'in'",
+      "answer": "My birthday is in September.",
+      "tokens": [
+        "September.",
+        "birthday",
+        "My",
+        "in",
+        "is"
+      ]
+    },
+    {
+      "id": "u5_t4",
+      "module": "5B",
+      "hint": "Magic Helper 'doesn't' + base verb 'have'",
+      "answer": "Ben doesn't have a red bike.",
+      "tokens": [
+        "a",
+        "have",
+        "Ben",
+        "bike.",
+        "doesn't",
+        "red"
+      ]
+    },
+    {
+      "id": "u5_t5",
+      "module": "5C",
+      "hint": "Capitalize month proper nouns!",
+      "answer": "June and July are hot summer months.",
+      "tokens": [
+        "summer",
+        "June",
+        "hot",
+        "and",
+        "months.",
+        "are",
+        "July"
+      ]
+    },
+    {
+      "id": "u5_t6",
+      "module": "5B",
+      "hint": "Question word → end with '?'",
+      "answer": "When is your sister's birthday?",
+      "tokens": [
+        "birthday?",
+        "your",
+        "When",
+        "sister's",
+        "is"
+      ]
+    }
+  ],
+  "quiz1": [
+    {
+      "id": "u5_q1_1",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Choose the correct ordinal for 11:",
+      "options": [
+        "11st",
+        "11nd",
+        "11th"
+      ],
+      "answers": [
+        "11th"
+      ],
+      "enHint": "Teens 11, 12, 13 ALWAYS end in -th!",
+      "zhHint": "十(ㄕˊ)一(ㄧ)、十(ㄕˊ)二(ㄦˋ)、十(ㄕˊ)三(ㄙㄢ)一(ㄧ)律(ㄌㄩˋ)加(ㄐㄧㄚ) th！",
+      "explanation": "11th, 12th, 13th are teens and always take -th."
+    },
+    {
+      "id": "u5_q1_2",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Choose the correct ordinal for 12:",
+      "options": [
+        "12rd",
+        "12nd",
+        "12th"
+      ],
+      "answers": [
+        "12th"
+      ],
+      "enHint": "Watch the teen trap!",
+      "zhHint": "十(ㄕˊ)二(ㄦˋ)的(ㄉㄜ˙)序(ㄒㄩˋ)數(ㄕㄨˋ)是(ㄕˋ) 12th，不(ㄅㄨˋ)是(ㄕˋ) 12nd。",
+      "explanation": "12th = twelfth (ve→f + th)."
+    },
+    {
+      "id": "u5_q1_3",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Choose the correct ordinal for 21:",
+      "options": [
+        "21th",
+        "21st",
+        "21nd"
+      ],
+      "answers": [
+        "21st"
+      ],
+      "enHint": "Look at the ones digit '1' → -st!",
+      "zhHint": "看(ㄎㄢˋ)個(ㄍㄜˋ)位(ㄨㄟˋ)數(ㄕㄨˋ) 1，所(ㄙㄨㄛˇ)以(ㄧˇ)用(ㄩㄥˋ) 21st。",
+      "explanation": "21st = twenty-first."
+    },
+    {
+      "id": "u5_q1_4",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Choose the correct ordinal for 23:",
+      "options": [
+        "23th",
+        "23rd",
+        "23st"
+      ],
+      "answers": [
+        "23rd"
+      ],
+      "enHint": "Look at the ones digit '3' → -rd!",
+      "zhHint": "看(ㄎㄢˋ)個(ㄍㄜˋ)位(ㄨㄟˋ)數(ㄕㄨˋ) 3，所(ㄙㄨㄛˇ)以(ㄧˇ)用(ㄩㄥˋ) 23rd。",
+      "explanation": "23rd = twenty-third."
+    },
+    {
+      "id": "u5_q1_5",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Halloween is on October ____.",
+      "options": [
+        "31th",
+        "31",
+        "31st"
+      ],
+      "answers": [
+        "31st"
+      ],
+      "enHint": "Dates ALWAYS use ordinals, and 31 ends in 1!",
+      "zhHint": "日(ㄖˋ)期(ㄑㄧˊ)一(ㄧ)定(ㄉㄧㄥˋ)用(ㄩㄥˋ)序(ㄒㄩˋ)數(ㄕㄨˋ)，31 用(ㄩㄥˋ) 31st。",
+      "explanation": "31st = thirty-first."
+    },
+    {
+      "id": "u5_q1_6",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Christmas is on ____.",
+      "options": [
+        "December 25rd",
+        "December 25",
+        "December 25th"
+      ],
+      "answers": [
+        "December 25th"
+      ],
+      "enHint": "Never use a cardinal number for a date!",
+      "zhHint": "日(ㄖˋ)期(ㄑㄧˊ)要(ㄧㄠˋ)用(ㄩㄥˋ)序(ㄒㄩˋ)數(ㄕㄨˋ) 25th。",
+      "explanation": "Dates always take ordinals: December 25th."
+    },
+    {
+      "id": "u5_q1_7",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "How do you spell the ordinal word for 12th?",
+      "options": [
+        "twelth",
+        "twelfth",
+        "twelveth"
+      ],
+      "answers": [
+        "twelfth"
+      ],
+      "enHint": "Change 've' in twelve to 'f' + 'th'.",
+      "zhHint": "把(ㄅㄚˇ) twelve 的(ㄉㄜ˙) ve 改(ㄍㄞˇ)成(ㄔㄥˊ) f 再(ㄗㄞˋ)加(ㄐㄧㄚ) th。",
+      "explanation": "twelve → twelfth."
+    },
+    {
+      "id": "u5_q1_8",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "January is the first ____ of the year.",
+      "options": [
+        "mouth",
+        "moth",
+        "month"
+      ],
+      "answers": [
+        "month"
+      ],
+      "enHint": "Check 'n' vs 'u'!",
+      "zhHint": "月(ㄩㄝˋ)份(ㄈㄣˋ)是(ㄕˋ) m-o-n-th，不(ㄅㄨˋ)是(ㄕˋ)嘴(ㄗㄨㄟˇ)巴(ㄅㄚ) mouth。",
+      "explanation": "m-o-n-th = month; m-o-u-th = mouth."
+    },
+    {
+      "id": "u5_q1_9",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Which month comes right after August?",
+      "options": [
+        "October",
+        "September",
+        "July"
+      ],
+      "answers": [
+        "September"
+      ],
+      "enHint": "Say the months in order: July, August, ...",
+      "zhHint": "七(ㄑㄧ)月(ㄩㄝˋ)、八(ㄅㄚ)月(ㄩㄝˋ)，下(ㄒㄧㄚˋ)一(ㄧ)個(ㄍㄜ˙)是(ㄕˋ)九(ㄐㄧㄡˇ)月(ㄩㄝˋ)！",
+      "explanation": "September is month #9, right after August."
+    },
+    {
+      "id": "u5_q1_10",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "PREPOSITION_IN_ON",
+      "category": "Grammar",
+      "prompt": "My cousin's birthday is ____ February.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "answers": [
+        "in"
+      ],
+      "enHint": "Month ONLY (no day number) → 'in'!",
+      "zhHint": "只(ㄓˇ)有(ㄧㄡˇ)月(ㄩㄝˋ)份(ㄈㄣˋ)、沒(ㄇㄟˊ)有(ㄧㄡˇ)日(ㄖˋ)期(ㄑㄧˊ)數(ㄕㄨˋ)字(ㄗˋ)時(ㄕˊ)用(ㄩㄥˋ) in。",
+      "explanation": "Use 'in' + month only."
+    },
+    {
+      "id": "u5_q1_11",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "PREPOSITION_IN_ON",
+      "category": "Grammar",
+      "prompt": "Christmas Eve is ____ December 24th.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "answers": [
+        "on"
+      ],
+      "enHint": "Month + exact day number → 'on'!",
+      "zhHint": "有(ㄧㄡˇ)月(ㄩㄝˋ)份(ㄈㄣˋ)加(ㄐㄧㄚ)日(ㄖˋ)期(ㄑㄧˊ)數(ㄕㄨˋ)字(ㄗˋ)時(ㄕˊ)用(ㄩㄥˋ) on。",
+      "explanation": "Use 'on' + exact date."
+    },
+    {
+      "id": "u5_q1_12",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "MULTI_SENTENCE_STRUCTURE",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correctly punctuated answer:",
+      "options": [
+        "No, it isn't. It is May 14th.",
+        "No it isn't , it is May 14th.",
+        "No, it isn't. 14th."
+      ],
+      "answers": [
+        "No, it isn't. It is May 14th."
+      ],
+      "enHint": "Comma after 'No', period after 'isn't', full 2nd sentence!",
+      "zhHint": "No 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)逗(ㄉㄡˋ)號(ㄏㄠˋ)，isn't 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)句(ㄐㄩˋ)點(ㄉㄧㄢˇ)再(ㄗㄞˋ)寫(ㄒㄧㄝˇ)完(ㄨㄢˊ)整(ㄓㄥˇ)第(ㄉㄧˋ)二(ㄦˋ)句(ㄐㄩˋ)。",
+      "explanation": "Clean 2-sentence correction format."
+    },
+    {
+      "id": "u5_q1_13",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "MULTI_SENTENCE_STRUCTURE",
+      "category": "Grammar",
+      "prompt": "How old is Leo, and when is his birthday? Pick the ONLY correct answer:",
+      "options": [
+        "He birthday is 8 years old on April 3rd.",
+        "He is eight years old, birthday April 3rd.",
+        "He is eight years old. His birthday is on April 3rd."
+      ],
+      "answers": [
+        "He is eight years old. His birthday is on April 3rd."
+      ],
+      "enHint": "Split age and birthday into 2 complete sentences!",
+      "zhHint": "年(ㄋㄧㄢˊ)齡(ㄌㄧㄥˊ)跟(ㄍㄣ)生(ㄕㄥ)日(ㄖˋ)要(ㄧㄠˋ)拆(ㄔㄞ)成(ㄔㄥˊ)兩(ㄌㄧㄤˇ)個(ㄍㄜ˙)完(ㄨㄢˊ)整(ㄓㄥˇ)句(ㄐㄩˋ)子(ㄗ˙)。",
+      "explanation": "2-sentence Q&A blueprint."
+    },
+    {
+      "id": "u5_q1_14",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "DO_DOES_BASE_VERB",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct sentence:",
+      "options": [
+        "Ben doesn't have a red hat.",
+        "Ben don't have a red hat.",
+        "Ben doesn't has a red hat."
+      ],
+      "answers": [
+        "Ben doesn't have a red hat."
+      ],
+      "enHint": "'doesn't' steals -s → 'have' returns to base!",
+      "zhHint": "doesn't 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)一(ㄧ)定(ㄉㄧㄥˋ)用(ㄩㄥˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) have。",
+      "explanation": "Base verb restoration after doesn't."
+    },
+    {
+      "id": "u5_q1_15",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "DO_DOES_BASE_VERB",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct sentence:",
+      "options": [
+        "Do the zoo monkeys have long tails?",
+        "Does the zoo monkeys has long tails?",
+        "Does the zoo monkeys have long tails?"
+      ],
+      "answers": [
+        "Do the zoo monkeys have long tails?"
+      ],
+      "enHint": "'monkeys' is plural → 'Do' + base 'have'!",
+      "zhHint": "monkeys 是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，要(ㄧㄠˋ)用(ㄩㄥˋ) Do 配(ㄆㄟˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) have。",
+      "explanation": "Plural subject uses Do + base verb."
+    },
+    {
+      "id": "u5_q1_16",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "How old ____ Emma?",
+      "options": [
+        "are",
+        "is",
+        "do"
+      ],
+      "answers": [
+        "is"
+      ],
+      "enHint": "Count first: Emma = 1 person → 'is'!",
+      "zhHint": "Emma 只(ㄓˇ)有(ㄧㄡˇ)一(ㄧ)個(ㄍㄜ˙)人(ㄖㄣˊ)，用(ㄩㄥˋ) is。",
+      "explanation": "Singular subject takes 'is'."
+    },
+    {
+      "id": "u5_q1_17",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "COPS_PUNCTUATION_INLINE",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct question:",
+      "options": [
+        "When is your sister's birthday.",
+        "When are your sister's birthday?",
+        "When is your sister's birthday?"
+      ],
+      "answers": [
+        "When is your sister's birthday?"
+      ],
+      "enHint": "Question word 'When' MUST end with '?'!",
+      "zhHint": "問(ㄨㄣˋ)句(ㄐㄩˋ)句(ㄐㄩˋ)尾(ㄨㄟˇ)一(ㄧ)定(ㄉㄧㄥˋ)要(ㄧㄠˋ)加(ㄐㄧㄚ)問(ㄨㄣˋ)號(ㄏㄠˋ)？",
+      "explanation": "COPS P: questions end with '?'."
+    },
+    {
+      "id": "u5_q1_18",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "MISSING_BE_VERB",
+      "category": "Grammar",
+      "prompt": "Fix: 'Yes, it is. It September 28th.'",
+      "options": [
+        "Yes, it is. It is September 28th.",
+        "Yes, it's. It is September 28th.",
+        "Yes, it is. It September 28th."
+      ],
+      "answers": [
+        "Yes, it is. It is September 28th."
+      ],
+      "enHint": "Don't drop the verb 'is' after 'It'!",
+      "zhHint": "第(ㄉㄧˋ)二(ㄦˋ)句(ㄐㄩˋ) It 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)不(ㄅㄨˋ)要(ㄧㄠˋ)漏(ㄌㄡˋ)掉(ㄉㄧㄠˋ) is 喔(ㄛ˙)！",
+      "explanation": "Every English sentence needs a verb."
+    },
+    {
+      "id": "u5_q1_19",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Which question do you ask when you think you know the date, but aren't sure?",
+      "options": [
+        "Is it January 1st?",
+        "How old are you?",
+        "What's the date?"
+      ],
+      "answers": [
+        "Is it January 1st?"
+      ],
+      "enHint": "Guessing/confirming a date uses 'Is it...?'",
+      "zhHint": "不(ㄅㄨˋ)確(ㄑㄩㄝˋ)定(ㄉㄧㄥˋ)想(ㄒㄧㄤˇ)確(ㄑㄩㄝˋ)認(ㄖㄣˋ)日(ㄖˋ)期(ㄑㄧˊ)時(ㄕˊ)問(ㄨㄣˋ) Is it...?",
+      "explanation": "Use 'Is it [date]?' to confirm a guess."
+    },
+    {
+      "id": "u5_q1_20",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Vocab",
+      "prompt": "When is Christmas Eve? (1 day before Christmas)",
+      "options": [
+        "December 26th",
+        "December 24th",
+        "December 25th"
+      ],
+      "answers": [
+        "December 24th"
+      ],
+      "enHint": "Christmas is Dec 25th; Eve is 1 day earlier!",
+      "zhHint": "平(ㄆㄧㄥˊ)安(ㄢ)夜(ㄧㄝˋ)是(ㄕˋ)十(ㄕˊ)二(ㄦˋ)月(ㄩㄝˋ)二(ㄦˋ)十(ㄕˊ)四(ㄙˋ)日(ㄖˋ)。",
+      "explanation": "Christmas Eve = December 24th."
+    }
+  ],
+  "quiz2": [
+    {
+      "id": "u5_q2_1",
+      "module": "5A",
+      "type": "multi",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Which months have EXACTLY 30 days? (Select ALL that apply)",
+      "options": [
+        "November",
+        "October",
+        "April",
+        "May",
+        "June",
+        "September"
+      ],
+      "answers": [
+        "April",
+        "June",
+        "September",
+        "November"
+      ],
+      "enHint": "Chant the poem: Thirty days has...",
+      "zhHint": "口(ㄎㄡˇ)訣(ㄐㄩㄝˊ)：四(ㄙˋ)、六(ㄌㄧㄡˋ)、九(ㄐㄧㄡˇ)、十(ㄕˊ)一(ㄧ)月(ㄩㄝˋ)都(ㄉㄡ)是(ㄕˋ)三(ㄙㄢ)十(ㄕˊ)天(ㄊㄧㄢ)！",
+      "explanation": "April, June, September, and November have 30 days."
+    },
+    {
+      "id": "u5_q2_2",
+      "module": "5C",
+      "type": "multi",
+      "weakSpotTag": "READING_DETAIL",
+      "category": "Vocab",
+      "prompt": "Which 3 months are AUTUMN (fall) months? (Select ALL that apply)",
+      "options": [
+        "October",
+        "November",
+        "August",
+        "December",
+        "September"
+      ],
+      "answers": [
+        "September",
+        "October",
+        "November"
+      ],
+      "enHint": "Months #9, #10, and #11.",
+      "zhHint": "秋(ㄑㄧㄡ)天(ㄊㄧㄢ)是(ㄕˋ)九(ㄐㄧㄡˇ)、十(ㄕˊ)、十(ㄕˊ)一(ㄧ)月(ㄩㄝˋ)喔(ㄛ˙)！",
+      "explanation": "September, October, and November are autumn months."
+    },
+    {
+      "id": "u5_q2_3",
+      "module": "5D",
+      "type": "multi",
+      "weakSpotTag": "LONG_SHORT_I_TRAP",
+      "category": "Phonics",
+      "prompt": "Which words have the LONG I (/aɪ/) sound? (Select ALL that apply)",
+      "options": [
+        "pie",
+        "knight",
+        "bike",
+        "pin",
+        "cry",
+        "fish"
+      ],
+      "answers": [
+        "pie",
+        "bike",
+        "knight",
+        "cry"
+      ],
+      "enHint": "Check the 4 Long I patterns: ie, i-e, igh, y.",
+      "zhHint": "找(ㄓㄠˇ)出(ㄔㄨ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) I 的(ㄉㄜ˙)四(ㄙˋ)種(ㄓㄨㄥˇ)組(ㄗㄨˇ)合(ㄏㄜˊ)！",
+      "explanation": "pie (ie), bike (i-e), knight (igh), cry (y) are Long I; pin/fish are Short I."
+    },
+    {
+      "id": "u5_q2_4",
+      "module": "5B",
+      "type": "multi",
+      "weakSpotTag": "MULTI_SENTENCE_STRUCTURE",
+      "category": "Grammar",
+      "prompt": "Which negative date statements are ALL grammatically valid? (Select ALL that apply)",
+      "options": [
+        "It is not May 1st.",
+        "It's not May 1st.",
+        "It isn't May 1st.",
+        "It not May 1st."
+      ],
+      "answers": [
+        "It is not May 1st.",
+        "It's not May 1st.",
+        "It isn't May 1st."
+      ],
+      "enHint": "Remember there are 3 valid negative ways!",
+      "zhHint": "有(ㄧㄡˇ)三(ㄙㄢ)種(ㄓㄨㄥˇ)正(ㄓㄥˋ)確(ㄑㄩㄝˋ)寫(ㄒㄧㄝˇ)法(ㄈㄚˇ)，不(ㄅㄨˋ)能(ㄋㄥˊ)漏(ㄌㄡˋ)掉(ㄉㄧㄠˋ) is。",
+      "explanation": "It is not / It's not / It isn't are all valid."
+    },
+    {
+      "id": "u5_q2_5",
+      "module": "5C",
+      "type": "single",
+      "weakSpotTag": "PROPER_NOUN_CAP",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correctly capitalized sentence:",
+      "options": [
+        "My party is in september and October.",
+        "My party is in September and October.",
+        "My party is in September and october."
+      ],
+      "answers": [
+        "My party is in September and October."
+      ],
+      "enHint": "Months are proper nouns — ALWAYS capitalize!",
+      "zhHint": "月(ㄩㄝˋ)份(ㄈㄣˋ)是(ㄕˋ)專(ㄓㄨㄢ)有(ㄧㄡˇ)名(ㄇㄧㄥˊ)詞(ㄘˊ)，每(ㄇㄟˇ)個(ㄍㄜ˙)月(ㄩㄝˋ)份(ㄈㄣˋ)字(ㄗˋ)首(ㄕㄡˇ)都(ㄉㄡ)要(ㄧㄠˋ)大(ㄉㄚˋ)寫(ㄒㄧㄝˇ)！",
+      "explanation": "Both September and October must be capitalized."
+    },
+    {
+      "id": "u5_q2_6",
+      "module": "5C",
+      "type": "single",
+      "weakSpotTag": "PROPER_NOUN_CAP",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correctly capitalized sentence:",
+      "options": [
+        "We wear warm coats in January.",
+        "We wear Warm Coats in January.",
+        "We wear warm coats in january."
+      ],
+      "answers": [
+        "We wear warm coats in January."
+      ],
+      "enHint": "Capitalize the sentence start and the month only.",
+      "zhHint": "只(ㄓˇ)有(ㄧㄡˇ)句(ㄐㄩˋ)首(ㄕㄡˇ)和(ㄏㄢˋ)月(ㄩㄝˋ)份(ㄈㄣˋ)需(ㄒㄩ)要(ㄧㄠˋ)大(ㄉㄚˋ)寫(ㄒㄧㄝˇ)。",
+      "explanation": "'January' is capitalized; 'warm coats' stays lowercase."
+    },
+    {
+      "id": "u5_q2_7",
+      "module": "5D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_I_TRAP",
+      "category": "Phonics",
+      "prompt": "Circle the ODD ONE OUT (different vowel sound): knight / fly / sing",
+      "options": [
+        "knight",
+        "fly",
+        "sing"
+      ],
+      "answers": [
+        "sing"
+      ],
+      "enHint": "Two words make Long I!",
+      "zhHint": "knight 跟(ㄍㄣ) fly 都(ㄉㄡ)是(ㄕˋ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) I。",
+      "explanation": "knight (igh) and fly (y) are Long I; sing is Short I."
+    },
+    {
+      "id": "u5_q2_8",
+      "module": "5D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_I_TRAP",
+      "category": "Phonics",
+      "prompt": "Circle the ODD ONE OUT (different vowel sound): ring / pill / pie",
+      "options": [
+        "ring",
+        "pie",
+        "pill"
+      ],
+      "answers": [
+        "pie"
+      ],
+      "enHint": "Two words make Short I!",
+      "zhHint": "ring 跟(ㄍㄣ) pill 是(ㄕˋ)短(ㄉㄨㄢˇ)母(ㄇㄨˇ)音(ㄧㄣ) I。",
+      "explanation": "ring and pill are Short I; pie (ie) is Long I."
+    },
+    {
+      "id": "u5_q2_9",
+      "module": "5D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_I_TRAP",
+      "category": "Phonics",
+      "prompt": "Cross-Unit Trap! Which word has LONG E (NOT Long I)?",
+      "options": [
+        "pie",
+        "cookie",
+        "cry"
+      ],
+      "answers": [
+        "cookie"
+      ],
+      "enHint": "Watch 'ie' in cookie/chief vs. pie!",
+      "zhHint": "注(ㄓㄨˋ)意(ㄧˋ)喔(ㄛ˙)！cookie 的(ㄉㄜ˙) ie 發(ㄈㄚ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) E！",
+      "explanation": "'cookie' = Long E (/iː/); 'pie' and 'cry' = Long I (/aɪ/)."
+    },
+    {
+      "id": "u5_q2_10",
+      "module": "5D",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Grandma baked a warm apple ____ for the party!",
+      "options": [
+        "pin",
+        "pig",
+        "pie"
+      ],
+      "answers": [
+        "pie"
+      ],
+      "enHint": "Long I 'ie' = dessert!",
+      "zhHint": "蘋(ㄆㄧㄥˊ)果(ㄍㄨㄛˇ)派(ㄆㄞˋ)是(ㄕˋ) p-ie，不(ㄅㄨˋ)是(ㄕˋ) p-in。",
+      "explanation": "p-ie (Long I) vs. p-in (Short I)."
+    },
+    {
+      "id": "u5_q2_11",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Choose the ONLY 100% correct date:",
+      "options": [
+        "February 22th",
+        "february 22nd",
+        "February 22nd"
+      ],
+      "answers": [
+        "February 22nd"
+      ],
+      "enHint": "Check capital letter AND ordinal suffix!",
+      "zhHint": "月(ㄩㄝˋ)份(ㄈㄣˋ)大(ㄉㄚˋ)寫(ㄒㄧㄝˇ)加(ㄐㄧㄚ)上(ㄕㄤˋ) 22nd。",
+      "explanation": "Proper noun 'February' + ordinal '22nd'."
+    },
+    {
+      "id": "u5_q2_12",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Choose the ONLY 100% correct date:",
+      "options": [
+        "March 13",
+        "March 13th",
+        "March 13rd"
+      ],
+      "answers": [
+        "March 13th"
+      ],
+      "enHint": "13 is a teen number → ALWAYS -th!",
+      "zhHint": "十(ㄕˊ)三(ㄙㄢ)是(ㄕˋ) teen，一(ㄧ)定(ㄉㄧㄥˋ)用(ㄩㄥˋ) 13th！",
+      "explanation": "Teens 11th/12th/13th always take -th."
+    },
+    {
+      "id": "u5_q2_13",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "PREPOSITION_IN_ON",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct sentence:",
+      "options": [
+        "They are excited in October.",
+        "They are excited on October.",
+        "They is excited in October."
+      ],
+      "answers": [
+        "They are excited in October."
+      ],
+      "enHint": "Month only → 'in' + plural 'They are'!",
+      "zhHint": "只(ㄓˇ)有(ㄧㄡˇ)月(ㄩㄝˋ)份(ㄈㄣˋ)用(ㄩㄥˋ) in，They 配(ㄆㄟˋ) are。",
+      "explanation": "'in October' + 'They are'."
+    },
+    {
+      "id": "u5_q2_14",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "DO_DOES_BASE_VERB",
+      "category": "Grammar",
+      "prompt": "Do they have big bags? Choose the ONLY correct short answer:",
+      "options": [
+        "Yes, they do.",
+        "Yes, they have.",
+        "Yes, they are."
+      ],
+      "answers": [
+        "Yes, they do."
+      ],
+      "enHint": "Match 'Do they' with 'they do'!",
+      "zhHint": "Do 問(ㄨㄣˋ)一(ㄧ)定(ㄉㄧㄥˋ)用(ㄩㄥˋ) do 答(ㄉㄚˊ)！",
+      "explanation": "Auxiliary symmetry: Do → do."
+    },
+    {
+      "id": "u5_q2_15",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "DO_DOES_BASE_VERB",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct sentence:",
+      "options": [
+        "Does Mia have a blue umbrella?",
+        "Does Mia has a blue umbrella?",
+        "Do Mia have a blue umbrella?"
+      ],
+      "answers": [
+        "Does Mia have a blue umbrella?"
+      ],
+      "enHint": "'Does' steals -s → base verb 'have'!",
+      "zhHint": "Does 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)用(ㄩㄥˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) have。",
+      "explanation": "Base verb restoration after Does."
+    },
+    {
+      "id": "u5_q2_16",
+      "module": "5C",
+      "type": "single",
+      "weakSpotTag": "READING_DETAIL",
+      "category": "Reading",
+      "prompt": "[Mini Story] 'In March, Owen walks to school in a T-shirt because the morning is warm. By afternoon, a cold wind blows! Owen shivers and puts on his sister's red jacket.' — Why does Owen shiver in the afternoon?",
+      "options": [
+        "Because he is in a swimming pool.",
+        "Because it is August.",
+        "Because spring weather changes quickly."
+      ],
+      "answers": [
+        "Because spring weather changes quickly."
+      ],
+      "enHint": "March is spring! Notice warm morning → cold afternoon.",
+      "zhHint": "三(ㄙㄢ)月(ㄩㄝˋ)是(ㄕˋ)春(ㄔㄨㄣ)天(ㄊㄧㄢ)，天(ㄊㄧㄢ)氣(ㄑㄧˋ)變(ㄅㄧㄢˋ)化(ㄏㄨㄚˋ)很(ㄏㄣˇ)快(ㄎㄨㄞˋ)！",
+      "explanation": "Spring weather changes quickly from warm to cold."
+    },
+    {
+      "id": "u5_q2_17",
+      "module": "5C",
+      "type": "single",
+      "weakSpotTag": "READING_DETAIL",
+      "category": "Reading",
+      "prompt": "[Mini Story] Whose red jacket does Owen put on?",
+      "options": [
+        "His sister's jacket.",
+        "His own jacket.",
+        "His dad's jacket."
+      ],
+      "answers": [
+        "His sister's jacket."
+      ],
+      "enHint": "Check the last sentence carefully!",
+      "zhHint": "看(ㄎㄢˋ)最(ㄗㄨㄟˋ)後(ㄏㄡˋ)一(ㄧ)句(ㄐㄩˋ)是(ㄕˋ)姊(ㄐㄧㄝˇ)姊(ㄐㄧㄝˇ)的(ㄉㄜ˙)紅(ㄏㄨㄥˊ)外(ㄨㄞˋ)套(ㄊㄠˋ)。",
+      "explanation": "He puts on 'his sister's red jacket'."
+    },
+    {
+      "id": "u5_q2_18",
+      "module": "5C",
+      "type": "single",
+      "weakSpotTag": "READING_DETAIL",
+      "category": "Reading",
+      "prompt": "[Mini Story] How many proper nouns (names & months) appear in the story? (March, Owen, Owen)",
+      "options": [
+        "T-shirt and jacket",
+        "March and Owen",
+        "morning and afternoon"
+      ],
+      "answers": [
+        "March and Owen"
+      ],
+      "enHint": "People's names and months are proper nouns!",
+      "zhHint": "人(ㄖㄣˊ)名(ㄇㄧㄥˊ)跟(ㄍㄣ)月(ㄩㄝˋ)份(ㄈㄣˋ)都(ㄉㄡ)是(ㄕˋ)專(ㄓㄨㄢ)有(ㄧㄡˇ)名(ㄇㄧㄥˊ)詞(ㄘˊ)。",
+      "explanation": "'March' (month) and 'Owen' (name) are proper nouns."
+    },
+    {
+      "id": "u5_q2_19",
+      "module": "5C",
+      "type": "single",
+      "weakSpotTag": "READING_DETAIL",
+      "category": "Vocab",
+      "prompt": "What clothes do people usually wear in summer (June, July, August)?",
+      "options": [
+        "Shorts and a T-shirt",
+        "A thick scarf and boots",
+        "A heavy winter coat"
+      ],
+      "answers": [
+        "Shorts and a T-shirt"
+      ],
+      "enHint": "Summer is hot!",
+      "zhHint": "夏(ㄒㄧㄚˋ)天(ㄊㄧㄢ)很(ㄏㄣˇ)熱(ㄖㄜˋ)，穿(ㄔㄨㄢ)短(ㄉㄨㄢˇ)褲(ㄎㄨˋ)跟(ㄍㄣ) T-shirt。",
+      "explanation": "Hot summer weather → shorts and a T-shirt."
+    },
+    {
+      "id": "u5_q2_20",
+      "module": "5C",
+      "type": "single",
+      "weakSpotTag": "READING_DETAIL",
+      "category": "Vocab",
+      "prompt": "What is the weather usually like in autumn (September, October, November)?",
+      "options": [
+        "Boiling hot",
+        "Cool and windy",
+        "Hot and snowy"
+      ],
+      "answers": [
+        "Cool and windy"
+      ],
+      "enHint": "Think of fall leaves blowing!",
+      "zhHint": "秋(ㄑㄧㄡ)天(ㄊㄧㄢ)涼(ㄌㄧㄤˊ)爽(ㄕㄨㄤˇ)又(ㄧㄡˋ)有(ㄧㄡˇ)風(ㄈㄥ)。",
+      "explanation": "Autumn is cool and windy."
+    },
+    {
+      "id": "u5_q2_21",
+      "module": "5D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_I_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word rhymes with 'white'?",
+      "options": [
+        "hit",
+        "light",
+        "pin"
+      ],
+      "answers": [
+        "light"
+      ],
+      "enHint": "Both end with the Long I /aɪt/ sound!",
+      "zhHint": "white 跟(ㄍㄣ) light 押(ㄧㄚ)韻(ㄩㄣˋ)喔(ㄛ˙)！",
+      "explanation": "white and light share the /aɪt/ rime."
+    },
+    {
+      "id": "u5_q2_22",
+      "module": "5D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_I_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word rhymes with 'tin'?",
+      "options": [
+        "pie",
+        "pin",
+        "line"
+      ],
+      "answers": [
+        "pin"
+      ],
+      "enHint": "Both end with Short I /ɪn/!",
+      "zhHint": "tin 跟(ㄍㄣ) pin 都(ㄉㄡ)是(ㄕˋ)短(ㄉㄨㄢˇ) I 押(ㄧㄚ)韻(ㄩㄣˋ)。",
+      "explanation": "tin and pin share the /ɪn/ rime."
+    },
+    {
+      "id": "u5_q2_23",
+      "module": "5A",
+      "type": "single",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "How many months are in one year?",
+      "options": [
+        "ten",
+        "eleven",
+        "twelve"
+      ],
+      "answers": [
+        "twelve"
+      ],
+      "enHint": "January through December = 12!",
+      "zhHint": "一(ㄧ)年(ㄋㄧㄢˊ)有(ㄧㄡˇ)十(ㄕˊ)二(ㄦˋ)個(ㄍㄜ˙)月(ㄩㄝˋ)。",
+      "explanation": "There are 12 (twelve) months in a year."
+    },
+    {
+      "id": "u5_q2_24",
+      "module": "5B",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct sentence:",
+      "options": [
+        "My birthday are on April 3rd.",
+        "My birthday is on April 3rd.",
+        "My birthday is in April 3rd."
+      ],
+      "answers": [
+        "My birthday is on April 3rd."
+      ],
+      "enHint": "Singular 'birthday' → 'is' + exact date → 'on'!",
+      "zhHint": "單(ㄉㄢ)數(ㄕㄨˋ)用(ㄩㄥˋ) is，有(ㄧㄡˇ)幾(ㄐㄧˇ)月(ㄩㄝˋ)幾(ㄐㄧˇ)日(ㄖˋ)用(ㄩㄥˋ) on。",
+      "explanation": "Singular verb + 'on' for exact date."
+    },
+    {
+      "id": "u5_q2_25",
+      "module": "5A",
+      "type": "multi",
+      "weakSpotTag": "ORDINAL_SUFFIX",
+      "category": "Vocab",
+      "prompt": "Which ordinals are 100% correctly written? (Select ALL that apply)",
+      "options": [
+        "11th",
+        "23rd",
+        "22th",
+        "12nd",
+        "31st",
+        "21st"
+      ],
+      "answers": [
+        "11th",
+        "21st",
+        "23rd",
+        "31st"
+      ],
+      "enHint": "Watch out for 12nd and 22th traps!",
+      "zhHint": "12nd 錯(ㄘㄨㄛˋ)（應(ㄧㄥ) 12th），22th 錯(ㄘㄨㄛˋ)（應(ㄧㄥ) 22nd）！",
+      "explanation": "11th, 21st, 23rd, and 31st are all correct."
+    }
+  ]
+}
