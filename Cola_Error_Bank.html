@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cola Error Bank">
+<title>Cola English — Standalone Error Bank</title>
+<style>
+  :root {
+    --bg: #FDFBF7;
+    --surface: #FFFDF9;
+    --border: #E6DEC8;
+    --border-strong: #D4C8A8;
+    --text: #2B2D42;
+    --muted: #646B7D;
+    --indigo: #4F63D2;
+    --indigo-bg: #EEF1FD;
+    --indigo-bd: #C5CEFA;
+    --emerald: #2F8F6B;
+    --emerald-bg: #EAF8F2;
+    --emerald-bd: #B4E5D1;
+    --amber: #B77416;
+    --amber-bg: #FEF6E4;
+    --amber-bd: #F6DA9D;
+    --rose: #C24B65;
+    --rose-bg: #FDF0F3;
+    --rose-bd: #F5C2CE;
+    --sky: #2A7AB0;
+    --sky-bg: #EDF6FC;
+    --sky-bd: #BCE0F5;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.85;
+    padding-bottom: 56px;
+  }
+
+  /* 3-Part Taiwan Vertical Zhuyin + Full Tone Marks */
+  .zy-unit { display: inline-flex; align-items: center; vertical-align: middle; margin-right: 1px; line-height: 1.1; }
+  .zy-han { font-size: 1em; line-height: 1.1; }
+  .zy-col { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; margin-left: 1px; line-height: 0.92; }
+  .zy-dot { font-size: 0.52em; line-height: 0.72; margin-bottom: -1px; color: #4A5266; font-weight: 700; }
+  .zy-bpmf { writing-mode: vertical-rl; text-orientation: upright; font-size: 0.48em; letter-spacing: -0.06em; line-height: 0.96; color: #4A5266; font-weight: 700; }
+  .zy-tone { font-size: 0.56em; line-height: 1; margin-left: -1px; align-self: center; color: #4A5266; font-weight: 800; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(253, 251, 247, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 18px; color: var(--text); text-decoration: none; }
+  .brand-pill { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--rose-bg); border: 1.5px solid var(--rose-bd); color: var(--rose); }
+  .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav-link {
+    min-height: 44px; padding: 7px 13px; border-radius: 12px;
+    border: 1.5px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .nav-link.active { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
+  .count-pill {
+    font-size: 12px; padding: 1px 7px; border-radius: 999px;
+    background: var(--rose-bg); border: 1px solid var(--rose-bd); color: var(--rose); font-weight: 800;
+  }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 18px 16px; }
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(43, 45, 66, 0.04);
+  }
+  .card-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .subtext { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; max-width: 62ch; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800;
+    padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--border-strong);
+    background: var(--bg); color: var(--text);
+  }
+  .badge.indigo { background: var(--indigo-bg); border-color: var(--indigo-bd); color: var(--indigo); }
+  .badge.emerald { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald); }
+  .badge.amber { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber); }
+  .badge.rose { background: var(--rose-bg); border-color: var(--rose-bd); color: var(--rose); }
+  .badge.sky { background: var(--sky-bg); border-color: var(--sky-bd); color: var(--sky); }
+
+  .btn {
+    min-height: 44px; padding: 8px 15px; border-radius: 12px;
+    border: 1.5px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.primary { background: var(--indigo-bg); border-color: var(--indigo); color: var(--indigo); }
+  .btn.success { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+  .btn.warn { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+  .btn.danger { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
+  .btn.sky { background: var(--sky-bg); border-color: var(--sky); color: var(--sky); }
+  .btn.sm { min-height: 40px; padding: 6px 12px; font-size: 13.5px; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+  .flow-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px; margin: 14px 0 18px;
+  }
+  .flow-step {
+    background: var(--bg); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 14px; font-size: 14px;
+  }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-btn {
+    min-height: 38px; padding: 5px 13px; border-radius: 999px;
+    border: 1.5px solid var(--border-strong); background: var(--surface);
+    color: var(--muted); font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .filter-btn.active { background: var(--indigo-bg); border-color: var(--indigo); color: var(--indigo); }
+
+  .err-card {
+    border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 12px; background: var(--surface);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .err-card.graduated { background: var(--emerald-bg); border-color: var(--emerald-bd); opacity: 0.78; }
+  .err-detail { font-size: 15px; max-width: 62ch; }
+  .err-rule { font-size: 13.5px; color: var(--muted); background: var(--bg); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); max-width: 62ch; }
+  .empty-box {
+    text-align: center; padding: 32px 18px; border-radius: 14px;
+    border: 1.5px dashed var(--border-strong); background: var(--bg); color: var(--muted);
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 700; display: none; z-index: 120; max-width: 92vw; text-align: center;
+  }
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./index.html">
+      <span>🚀 Cola English Studio</span>
+      <span class="brand-pill">Error Bank</span>
+    </a>
+    <nav class="nav-tabs" aria-label="Studio Navigation">
+      <a class="nav-link" href="./index.html">🏠 Hub (<span data-zh="首(ㄕㄡˇ)頁(ㄧㄝˋ)"></span>)</a>
+      <a class="nav-link" href="./G2_Unit5_Interactive_Lesson.html">📚 1. Interactive</a>
+      <a class="nav-link" href="./Cola_Listening_Studio.html">🎧 2. Listening</a>
+      <a class="nav-link" href="./Cola_Oral_Reading_Studio.html">🎙️ 3. Reading &amp; Oral</a>
+      <a class="nav-link active" href="./Cola_Error_Bank.html">🗂️ 4. Error Bank <span class="count-pill" id="navErrCount">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <div class="row-between">
+      <div>
+        <h1 class="card-title">🗂️ Standalone Error Bank (<span data-zh="專(ㄓㄨㄢ)屬(ㄕㄨˇ)錯(ㄘㄨㄛˋ)題(ㄊㄧˊ)本(ㄅㄣˇ)"></span>)</h1>
+        <p class="subtext" style="margin-bottom:0;">
+          All mistakes from Interactive &amp; Listening Studios appear here automatically. Get <strong>2 right in a row (2/2)</strong> to graduate an item!
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn primary" onclick="shareErrorBankToDrive()">☁️ Save to Google Drive (<span data-zh="存(ㄘㄨㄣˊ)到(ㄉㄠˋ)雲(ㄩㄣˊ)端(ㄉㄨㄢ)"></span>)</button>
+        <a class="btn sky" id="btnPracticeListening" href="./Cola_Listening_Studio.html?mode=error_bank">🎧 Practice Listening Errors (<span data-zh="重(ㄔㄨㄥˊ)練(ㄌㄧㄢˋ)聽(ㄊㄧㄥ)力(ㄌㄧˋ)"></span>)</a>
+      </div>
+    </div>
+
+    <!-- Plain-Language 3-Step Flow -->
+    <div class="flow-strip">
+      <div class="flow-step">
+        <span class="badge indigo">Step 1 • iPad <span data-zh="日(ㄖˋ)常(ㄔㄤˊ)"></span></span>
+        <div style="margin-top:6px;">答錯的題目會自動存進這頁；<strong>連對 2 次 (2/2)</strong> 自動打勾畢業！</div>
+      </div>
+      <div class="flow-step">
+        <span class="badge amber">Step 2 • <span data-zh="一(ㄧ)鍵(ㄐㄧㄢˋ)分(ㄈㄣ)享(ㄒㄧㄤˇ)"></span></span>
+        <div style="margin-top:6px;">每週或考前點<strong>「存到雲端」</strong>→ 選 Google Drive 的 <code>Error_Bank_Inbox</code> 存檔即可。</div>
+      </div>
+      <div class="flow-step">
+        <span class="badge emerald">Step 3 • <span data-zh="自(ㄗˋ)動(ㄉㄨㄥˋ)合(ㄏㄜˊ)併(ㄅㄧㄥˋ)"></span></span>
+        <div style="margin-top:6px;">下次出紙本學習單時，系統自動把 iPad 錯題＋紙本考卷合併進唯一總表並加強出題。</div>
+      </div>
+    </div>
+
+    <!-- Secondary Actions & Filters -->
+    <div class="row-between" style="margin-bottom:12px;">
+      <div class="filter-bar" style="margin-bottom:0;">
+        <button type="button" class="filter-btn active" data-filter="active" onclick="setFilter('active')">Active (<span id="cntActive">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter="all" onclick="setFilter('all')">All (<span id="cntAll">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter="listening" onclick="setFilter('listening')">🎧 Listening (<span id="cntListening">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter="interactive" onclick="setFilter('interactive')">📚 Interactive (<span id="cntInteractive">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter="graduated" onclick="setFilter('graduated')">🎓 Graduated (<span id="cntGraduated">0</span>)</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn sm" onclick="copyTextSummary()">📋 Copy .txt</button>
+        <label class="btn sm" style="cursor:pointer;">
+          📥 Restore .json
+          <input type="file" id="restoreJsonInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJson(event)">
+        </label>
+        <button type="button" class="btn sm danger" onclick="clearGraduatedOnly()">🧹 Clear Graduated</button>
+      </div>
+    </div>
+
+    <div id="errorListWrap"></div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== 1. 3-Part Taiwan Vertical Zhuyin Renderer =====
+  const TONE_MARKS = new Set(['ˊ', 'ˇ', 'ˋ']);
+  const NEUTRAL_TONE = '˙';
+  function zhuyinHtml(text) {
+    return text.replace(/([\u4e00-\u9fff])\(([\u3105-\u312f˙ˊˇˋ]+)\)/g, (_, han, raw) => {
+      let neutral = '', tone = '', bpmf = raw;
+      if (bpmf.startsWith(NEUTRAL_TONE)) { neutral = NEUTRAL_TONE; bpmf = bpmf.slice(1); }
+      else if (bpmf.endsWith(NEUTRAL_TONE)) { neutral = NEUTRAL_TONE; bpmf = bpmf.slice(0, -1); }
+      else if (bpmf.length > 0 && TONE_MARKS.has(bpmf[bpmf.length - 1])) { tone = bpmf[bpmf.length - 1]; bpmf = bpmf.slice(0, -1); }
+      const dotHtml = neutral ? `<span class="zy-dot">${neutral}</span>` : '';
+      const toneHtml = tone ? `<span class="zy-tone">${tone}</span>` : '';
+      return `<span class="zy-unit"><span class="zy-han">${han}</span><span class="zy-col">${dotHtml}<span class="zy-bpmf">${bpmf}</span></span>${toneHtml}</span>`;
+    });
+  }
+  function applyAllZhuyin() {
+    document.querySelectorAll('[data-zh]').forEach(el => { el.innerHTML = zhuyinHtml(el.getAttribute('data-zh') || ''); });
+  }
+
+  // ===== 2. Unified Error Bank Storage + Legacy Listening Auto-Migration =====
+  const UNIFIED_KEY = 'cola_unified_error_bank_v1';
+  const LEGACY_LISTENING_KEY = 'cola_listening_error_bank_v1';
+  let currentFilter = 'active';
+  let unifiedItems = [];
+
+  function todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  function todayCompact() { return todayIso().replace(/-/g, ''); }
+
+  function safeReadJson(key, fallback) {
+    try { const r = window.localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
+  }
+  function safeWriteJson(key, val) {
+    try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function inferTagFromListening(q) {
+    const p = String((q && q.part) || '').toUpperCase();
+    const exp = String((q && q.explanation) || '');
+    if (p.includes('PART A') || /syllable|音節/i.test(exp)) return 'SYLLABLE_COUNT';
+    if (p.includes('PART B') || /vowel|consonant|字首/i.test(exp)) return 'BEGINNING_SOUND_VC';
+    if (/Long I|Short I/i.test(exp)) return 'LONG_SHORT_I_TRAP';
+      if (/Long E|Short E/i.test(exp)) return 'LONG_SHORT_E_TRAP';
+      if (p.includes('PART C')) return 'VOWEL_SOUND_MATCH';
+    if (/ordinal|1st|2nd|3rd|th/i.test(exp)) return 'ORDINAL_SUFFIX';
+    if (/does|do /i.test(exp)) return 'DO_DOES_BASE_VERB';
+    return 'LISTENING_REVIEW';
+  }
+
+  function inferCategoryFromListening(q) {
+    const p = String((q && q.part) || '').toUpperCase();
+    if (p.includes('PART A') || p.includes('PART B') || p.includes('PART C')) return 'Phonics';
+    return 'Grammar';
+  }
+
+  function loadAndMigrateUnifiedBank() {
+    let list = safeReadJson(UNIFIED_KEY, []);
+    if (!Array.isArray(list)) list = [];
+
+    // Auto-migrate any items from legacy cola_listening_error_bank_v1
+    const legacyMap = safeReadJson(LEGACY_LISTENING_KEY, {});
+    if (legacyMap && typeof legacyMap === 'object' && !Array.isArray(legacyMap)) {
+      let changed = false;
+      Object.values(legacyMap).forEach(entry => {
+        if (!entry || !entry.key || !entry.q) return;
+        const uid = 'listen::' + entry.key;
+        const existingIdx = list.findIndex(x => x.id === uid);
+        const mapped = {
+          id: uid,
+          legacyKey: entry.key,
+          sourceApp: 'listening',
+          sourceDeck: String(entry.q.part || 'Listening Studio'),
+          unit: String(entry.q.unit || 'G2'),
+          category: inferCategoryFromListening(entry.q),
+          weakSpotTag: inferTagFromListening(entry.q),
+          prompt: String(entry.q.prompt || entry.q.audioScript || ''),
+          lastWrongAnswer: String(entry.lastUserAnswer || 'Skipped'),
+          correctAnswer: String(entry.q.answer || ''),
+          explanation: String(entry.q.explanation || ''),
+          missCount: (entry.wrongCount || 0) + (entry.skipCount || 0) || 1,
+          streak: Number(entry.streak || 0),
+          updatedAt: String(entry.lastMissedDate || todayIso())
+        };
+        if (existingIdx >= 0) {
+          // Keep higher streak or newer miss
+          if ((mapped.updatedAt || '') > (list[existingIdx].updatedAt || '') || mapped.missCount > (list[existingIdx].missCount || 0)) {
+            list[existingIdx] = { ...list[existingIdx], ...mapped };
+            changed = true;
+          }
+        } else {
+          list.unshift(mapped);
+          changed = true;
+        }
+      });
+      if (changed) safeWriteJson(UNIFIED_KEY, list);
+    }
+    unifiedItems = list;
+    return list;
+  }
+
+  function syncBackToLegacyListening(item, deleted) {
+    if (!item || item.sourceApp !== 'listening' || !item.legacyKey) return;
+    const legacyMap = safeReadJson(LEGACY_LISTENING_KEY, {});
+    if (!legacyMap || typeof legacyMap !== 'object') return;
+    if (deleted || (item.streak || 0) >= 2) {
+      delete legacyMap[item.legacyKey];
+    } else if (legacyMap[item.legacyKey]) {
+      legacyMap[item.legacyKey].streak = item.streak || 0;
+    }
+    safeWriteJson(LEGACY_LISTENING_KEY, legacyMap);
+  }
+
+  function saveUnifiedBank() {
+    safeWriteJson(UNIFIED_KEY, unifiedItems);
+    renderBank();
+  }
+
+  function setFilter(f) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+    renderBank();
+  }
+
+  function markItemCorrect(id) {
+    const item = unifiedItems.find(x => x.id === id);
+    if (!item) return;
+    item.streak = Math.min(2, (item.streak || 0) + 1);
+    item.updatedAt = todayIso();
+    syncBackToLegacyListening(item, false);
+    saveUnifiedBank();
+    showToast(item.streak >= 2 ? '🎓 2/2 Consecutive Correct — Graduated!' : '⭐ Streak 1/2 — One more to graduate!');
+  }
+
+  function resetItemStreak(id) {
+    const item = unifiedItems.find(x => x.id === id);
+    if (!item) return;
+    item.streak = 0;
+    item.updatedAt = todayIso();
+    syncBackToLegacyListening(item, false);
+    saveUnifiedBank();
+    showToast('↺ Streak reset to 0/2.');
+  }
+
+  function removeItem(id) {
+    const item = unifiedItems.find(x => x.id === id);
+    unifiedItems = unifiedItems.filter(x => x.id !== id);
+    if (item) syncBackToLegacyListening(item, true);
+    saveUnifiedBank();
+    showToast('🗑️ Removed item.');
+  }
+
+  function clearGraduatedOnly() {
+    const before = unifiedItems.length;
+    unifiedItems = unifiedItems.filter(x => (x.streak || 0) < 2);
+    saveUnifiedBank();
+    showToast(`🧹 Cleared ${before - unifiedItems.length} graduated item(s).`);
+  }
+
+  function renderBank() {
+    const active = unifiedItems.filter(x => (x.streak || 0) < 2);
+    const graduated = unifiedItems.filter(x => (x.streak || 0) >= 2);
+    const listening = unifiedItems.filter(x => x.sourceApp === 'listening' && (x.streak || 0) < 2);
+    const interactive = unifiedItems.filter(x => x.sourceApp === 'interactive' && (x.streak || 0) < 2);
+
+    document.getElementById('navErrCount').textContent = active.length;
+    document.getElementById('cntActive').textContent = active.length;
+    document.getElementById('cntAll').textContent = unifiedItems.length;
+    document.getElementById('cntListening').textContent = listening.length;
+    document.getElementById('cntInteractive').textContent = interactive.length;
+    document.getElementById('cntGraduated').textContent = graduated.length;
+
+    let visible = unifiedItems;
+    if (currentFilter === 'active') visible = active;
+    else if (currentFilter === 'listening') visible = listening;
+    else if (currentFilter === 'interactive') visible = interactive;
+    else if (currentFilter === 'graduated') visible = graduated;
+
+    const wrap = document.getElementById('errorListWrap');
+    if (!visible.length) {
+      wrap.innerHTML = `<div class="empty-box"><div style="font-size:32px;">✨</div><strong>No items in this view!</strong><div>(${zhuyinHtml('目(ㄇㄨˋ)前(ㄑㄧㄢˊ)這(ㄓㄜˋ)個(ㄍㄜ˙)分(ㄈㄣ)類(ㄌㄟˋ)沒(ㄇㄟˊ)有(ㄧㄡˇ)錯(ㄘㄨㄛˋ)題(ㄊㄧˊ)喔(ㄛ˙)！')})</div></div>`;
+      return;
+    }
+
+    wrap.innerHTML = visible.map(e => {
+      const isGrad = (e.streak || 0) >= 2;
+      const appBadge = e.sourceApp === 'listening' ? '<span class="badge sky">🎧 Listening</span>' : '<span class="badge indigo">📚 Interactive</span>';
+      return `
+        <div class="err-card ${isGrad ? 'graduated' : ''}">
+          <div class="row-between">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              ${appBadge}
+              <span class="badge">${escapeHtml(e.unit || 'G2')} • ${escapeHtml(e.category || 'Review')}</span>
+              <span class="badge rose">${escapeHtml(e.weakSpotTag || 'REVIEW')}</span>
+              <span class="badge ${isGrad ? 'emerald' : 'amber'}">${isGrad ? '🎓 Graduated (2/2)' : `⭐ Streak ${e.streak || 0}/2`}</span>
+              <span style="font-size:12.5px; color:var(--muted);">📅 ${escapeHtml(e.updatedAt || '')}</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${isGrad
+                ? `<button type="button" class="btn sm warn" onclick="resetItemStreak('${escapeAttr(e.id)}')">↺ Re-Practice</button>`
+                : `<button type="button" class="btn sm success" onclick="markItemCorrect('${escapeAttr(e.id)}')">✅ Correct (+1)</button>`
+              }
+              <button type="button" class="btn sm danger" onclick="removeItem('${escapeAttr(e.id)}')">🗑️</button>
+            </div>
+          </div>
+          <div class="err-detail">
+            <div><strong>Prompt:</strong> ${escapeHtml(e.prompt || '')}</div>
+            <div><strong style="color:var(--rose);">Mistake:</strong> ${escapeHtml(e.lastWrongAnswer || '')} &nbsp;→&nbsp; <strong style="color:var(--emerald);">Correct:</strong> ${escapeHtml(e.correctAnswer || '')}</div>
+          </div>
+          ${e.explanation ? `<div class="err-rule">💡 ${escapeHtml(e.explanation)}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ===== 3. 1-Tap iPad Share to Google Drive + Restore + Copy =====
+  function buildExportPayload() {
+    return {
+      schema: 'cola_unified_error_bank_v1',
+      exportedAt: new Date().toISOString(),
+      totalItems: unifiedItems.length,
+      activeCount: unifiedItems.filter(x => (x.streak || 0) < 2).length,
+      items: unifiedItems.map(e => ({
+        Error_ID: e.id,
+        Date: e.updatedAt || todayIso(),
+        Source_Quiz: `${e.sourceApp === 'listening' ? 'Listening Studio' : 'Interactive Studio'} — ${e.sourceDeck || ''}`.trim(),
+        Unit: e.unit || 'G2',
+        Category: e.category || 'Review',
+        Weak_Spot_Tag: e.weakSpotTag || 'REVIEW',
+        Student_Mistake: `${e.prompt || ''} -> ${e.lastWrongAnswer || ''}`.trim(),
+        Correct_Answer: e.correctAnswer || '',
+        Rule_Summary: e.explanation || '',
+        Recurrence_Count: e.missCount || 1,
+        Status: (e.streak || 0) >= 2 ? 'Graduated' : ((e.streak || 0) === 1 ? 'Improving' : 'Open'),
+        streak: e.streak || 0,
+        sourceApp: e.sourceApp || 'interactive'
+      }))
+    };
+  }
+
+  async function shareErrorBankToDrive() {
+    const payloadStr = JSON.stringify(buildExportPayload(), null, 2);
+    const filename = `Cola_Error_Bank_${todayCompact()}.json`;
+    try {
+      const file = new File([payloadStr], filename, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Cola English Error Bank' });
+        showToast('☁️ Shared! Choose Google Drive → Error_Bank_Inbox.');
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+    // Desktop / non-ShareSheet fallback: download file directly
+    const blob = new Blob([payloadStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`💾 Downloaded ${filename}! Upload to Drive → Error_Bank_Inbox.`);
+  }
+
+  function copyTextSummary() {
+    const active = unifiedItems.filter(x => (x.streak || 0) < 2);
+    const lines = active.map((e, i) => `${i+1}. [${e.unit}/${e.weakSpotTag}] ${e.prompt} | Mistake: ${e.lastWrongAnswer} | Correct: ${e.correctAnswer}`);
+    const text = lines.length ? lines.join('\n') : 'No active errors!';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('📋 Copied summary to clipboard!')).catch(() => showToast('Copy failed.'));
+    } else {
+      showToast('Clipboard unavailable in this browser.');
+    }
+  }
+
+  function handleRestoreJson(ev) {
+    const file = ev.target.files && ev.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
+        let added = 0;
+        arr.forEach(raw => {
+          const id = raw.id || raw.Error_ID || ('imp_' + Date.now() + '_' + added);
+          if (!unifiedItems.some(x => x.id === id)) {
+            unifiedItems.push({
+              id,
+              sourceApp: raw.sourceApp || 'interactive',
+              sourceDeck: raw.sourceDeck || raw.Source_Quiz || 'Imported',
+              unit: raw.unit || raw.Unit || 'G2',
+              category: raw.category || raw.Category || 'Review',
+              weakSpotTag: raw.weakSpotTag || raw.Weak_Spot_Tag || 'REVIEW',
+              prompt: raw.prompt || raw.Student_Mistake || '',
+              lastWrongAnswer: raw.lastWrongAnswer || '',
+              correctAnswer: raw.correctAnswer || raw.Correct_Answer || '',
+              explanation: raw.explanation || raw.Rule_Summary || '',
+              missCount: Number(raw.missCount || raw.Recurrence_Count || 1),
+              streak: Number(raw.streak || (raw.Status === 'Graduated' ? 2 : 0)),
+              updatedAt: raw.updatedAt || raw.Date || todayIso()
+            });
+            added++;
+          }
+        });
+        saveUnifiedBank();
+        showToast(`✅ Restored ${added} error item(s)!`);
+      } catch (e) { showToast('⚠️ Invalid JSON file.'); }
+      ev.target.value = '';
+    };
+    reader.readAsText(file);
+  }
+
+  function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;').replace(/'/g, '&#039;'); }
+  function showToast(msg) {
+    const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  applyAllZhuyin();
+  loadAndMigrateUnifiedBank();
+  renderBank();
+</script>
+</body>
+</html>
