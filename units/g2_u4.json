@@ -1,0 +1,1200 @@
+{
+  "schema": "cola_unit_v1",
+  "unitId": "g2_u4",
+  "unitCode": "U4",
+  "shortTitle": "Unit 4: Feelings",
+  "fullTitle": "Unit 4: Feelings & Commands",
+  "modules": [
+    {
+      "id": "4A",
+      "code": "4A",
+      "name": "Feelings & Dialogue",
+      "desc": "16 Feeling Words & Q&A"
+    },
+    {
+      "id": "4B",
+      "code": "4B",
+      "name": "Commands & Contractions",
+      "desc": "8 Pairs, Contractions & , but"
+    },
+    {
+      "id": "4C",
+      "code": "4C",
+      "name": "Reading & Pronouns",
+      "desc": "Story & Subject Pronouns"
+    },
+    {
+      "id": "4D",
+      "code": "4D",
+      "name": "Phonics Short/Long E",
+      "desc": "Short E vs. ee/ea/e/ey/ie"
+    }
+  ],
+  "learnCards": [
+    {
+      "id": "u4_l1",
+      "module": "4A",
+      "title": "16 Feeling & Physical State Words",
+      "rule": "Feelings include both emotions (happy, sad, angry, scared, nervous, bored, upset, crazy) AND physical states (tired, hungry, thirsty, sick, itchy, hot, cold, warm).",
+      "audio": "Happy, sad, tired, bored. Angry, crazy, hungry, thirsty. Nervous, sick, scared, itchy. Hot, cold, warm, upset.",
+      "quickCheck": {
+        "prompt": "Which word is a physical feeling state?",
+        "options": [
+          "thirsty",
+          "jacket",
+          "monday"
+        ],
+        "answer": "thirsty"
+      }
+    },
+    {
+      "id": "u4_l2",
+      "module": "4A",
+      "title": "Asking & Checking Feelings",
+      "rule": "Ask 'What's wrong?' or 'Are you sure? You look tired.' Positive short answers NEVER use contractions: 'Yes, I am.' (NOT 'Yes, I'm.').",
+      "audio": "Are you scared? No, I'm not. Are you happy? Yes, I am!",
+      "quickCheck": {
+        "prompt": "Pick the 100% correct positive short answer:",
+        "options": [
+          "Yes, he is.",
+          "Yes, he's.",
+          "Yes, he does."
+        ],
+        "answer": "Yes, he is."
+      }
+    },
+    {
+      "id": "u4_l3",
+      "module": "4B",
+      "title": "8 Condition → Response Commands",
+      "rule": "Commands start with a BASE verb (never add -s or -ing): hungry→Eat something. thirsty→Drink something. tired→Go to bed. hot→Take off your sweater. cold→Put on your jacket. bored→Read a book. angry→Calm down. sad→Cheer up.",
+      "audio": "I'm hungry. Eat something. I'm hot. Take off your sweater. I'm cold. Put on your jacket.",
+      "quickCheck": {
+        "prompt": "Emma says 'I'm cold.' What command should you give?",
+        "options": [
+          "Put on your jacket.",
+          "Take off your jacket.",
+          "Puts on your jacket."
+        ],
+        "answer": "Put on your jacket."
+      }
+    },
+    {
+      "id": "u4_l4",
+      "module": "4B",
+      "title": "Contractions & Combining with ', but'",
+      "rule": "I'm, you're, we're, they're, he's, she's, it's. When joining two contrasting sentences with 'but', ALWAYS put a comma before 'but': 'She is happy, but he is sad.'",
+      "audio": "She is happy, but he is sad. They are hungry, but we are thirsty.",
+      "quickCheck": {
+        "prompt": "Which sentence has correct punctuation?",
+        "options": [
+          "Leo is hot, but Mia is cold.",
+          "Leo is hot but, Mia is cold.",
+          "Leo is hot but Mia is cold"
+        ],
+        "answer": "Leo is hot, but Mia is cold."
+      }
+    },
+    {
+      "id": "u4_l5",
+      "module": "4C",
+      "title": "Subject Pronouns (Replacing Nouns)",
+      "rule": "Use 'He' for 1 boy/man, 'She' for 1 girl/woman, 'It' for 1 animal/thing, and 'They' for 2+ people OR 2+ things! Example: 'The books are blue.' → 'They are blue.' (NEVER 'Its are blue.').",
+      "audio": "The cat is sleepy. It is sleepy. The books are heavy. They are heavy.",
+      "quickCheck": {
+        "prompt": "Replace 'The red shoes' with a pronoun: '___ are clean.'",
+        "options": [
+          "They",
+          "It",
+          "Its"
+        ],
+        "answer": "They"
+      }
+    },
+    {
+      "id": "u4_l6",
+      "module": "4D",
+      "title": "Short E vs. 5 Long E Patterns",
+      "rule": "Short E (/ɛ/): one 'e' between consonants (peg, pen, bed, test, bell, net, sled). Long E (/iː/): ee (bee), ea (leaf, eat, east), e (me), ey (key), ie (cookie, chief). Watch 'chief' (Long E) vs. 'pie' (Long I)!",
+      "audio": "Short E: bed, pen, bell, net. Long E: bee, leaf, eat, east, key, me, cookie, chief.",
+      "quickCheck": {
+        "prompt": "Which word has a DIFFERENT vowel sound (Odd One Out)?",
+        "options": [
+          "beg",
+          "chief",
+          "me"
+        ],
+        "answer": "beg"
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "u4_f1",
+      "module": "4A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Spell the feeling word meaning 'wild/very excited' (starts with cr-).",
+      "back": "crazy",
+      "phonics": "cr-a-zy [Long A, y=/i/]",
+      "cross": "Don't swap letters to 'cazry'! What about 'hungry'? (hun-gry)"
+    },
+    {
+      "id": "u4_f2",
+      "module": "4A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Spell the feeling word when you need water (starts with th-).",
+      "back": "thirsty",
+      "phonics": "th-ir-st-y [ir=/ɜːr/]",
+      "cross": "What command matches 'I'm thirsty'? (Drink something.)"
+    },
+    {
+      "id": "u4_f3",
+      "module": "4A",
+      "tag": "SUBJECT_VERB_AGREE",
+      "front": "Can we say 'Yes, I'm.' as a positive short answer?",
+      "back": "NO! Say 'Yes, I am.'",
+      "phonics": "Positive short answers NEVER contract",
+      "cross": "What about 'Is she sick?' → 'Yes, she is.' (NOT 'Yes, she's.')"
+    },
+    {
+      "id": "u4_f4",
+      "module": "4B",
+      "tag": "CONDITION_RESPONSE",
+      "front": "If someone says 'I'm hot,' what command should you give?",
+      "back": "Take off your sweater.",
+      "phonics": "T-a-ke [Long A] off",
+      "cross": "What if they say 'I'm cold'? (Put on your jacket.)"
+    },
+    {
+      "id": "u4_f5",
+      "module": "4B",
+      "tag": "CONDITION_RESPONSE",
+      "front": "If someone says 'I'm angry,' what command should you give?",
+      "back": "Calm down.",
+      "phonics": "c-a-lm [silent l]",
+      "cross": "What if they say 'I'm sad'? (Cheer up.)"
+    },
+    {
+      "id": "u4_f6",
+      "module": "4B",
+      "tag": "CONDITION_RESPONSE",
+      "front": "If someone says 'I'm bored,' what command should you give?",
+      "back": "Read a book.",
+      "phonics": "R-ea-d [Long E]",
+      "cross": "Can we write 'Reads a book.' as a command? (No! Base verb only.)"
+    },
+    {
+      "id": "u4_f7",
+      "module": "4B",
+      "tag": "COPS_PUNCTUATION_INLINE",
+      "front": "Join: 'Ben is happy.' + 'Mia is upset.' using 'but'.",
+      "back": "Ben is happy, but Mia is upset.",
+      "phonics": "Comma (,) BEFORE but!",
+      "cross": "Where does the comma go? Right before 'but'."
+    },
+    {
+      "id": "u4_f8",
+      "module": "4C",
+      "tag": "PLURAL_PRONOUN",
+      "front": "Replace 'The blue books' with one subject pronoun.",
+      "back": "They",
+      "phonics": "2+ things OR people = They",
+      "cross": "Why is 'Its are blue' wrong? ('Its' is possessive; use 'They' for plural!)"
+    },
+    {
+      "id": "u4_f9",
+      "module": "4C",
+      "tag": "PLURAL_PRONOUN",
+      "front": "Replace 'The puppy' with one subject pronoun.",
+      "back": "It",
+      "phonics": "1 animal or thing = It",
+      "cross": "What if there are TWO puppies? (They!)"
+    },
+    {
+      "id": "u4_f10",
+      "module": "4D",
+      "tag": "LONG_SHORT_E_TRAP",
+      "front": "Does 'eat' and 'east' have Short E or Long E?",
+      "back": "Long E (/iː/)",
+      "phonics": "ea at word start = Long E",
+      "cross": "What about 'elf' and 'elbow'? (Short E!)"
+    },
+    {
+      "id": "u4_f11",
+      "module": "4D",
+      "tag": "LONG_SHORT_E_TRAP",
+      "front": "Does 'chief' have Short E, Long E, or Long I?",
+      "back": "Long E (/iː/)",
+      "phonics": "ch-ie-f [ie = Long E]",
+      "cross": "Watch out! 'pie' is Long I, but 'chief' and 'cookie' are Long E!"
+    },
+    {
+      "id": "u4_f12",
+      "module": "4D",
+      "tag": "LONG_SHORT_E_TRAP",
+      "front": "List all 5 Long E spelling patterns.",
+      "back": "ee, ea, e, ey, ie",
+      "phonics": "bee / leaf / me / key / cookie",
+      "cross": "Which pattern is in 'sled' and 'peg'? (Short E!)"
+    }
+  ],
+  "sentenceTrain": [
+    {
+      "id": "u4_t1",
+      "module": "4A",
+      "hint": "Positive short answer (no contraction!)",
+      "answer": "Yes, I am. I'm happy.",
+      "tokens": [
+        "I'm",
+        "Yes,",
+        "am.",
+        "happy.",
+        "I"
+      ]
+    },
+    {
+      "id": "u4_t2",
+      "module": "4B",
+      "hint": "Combine contrasting feelings with ', but'",
+      "answer": "She is happy, but he is sad.",
+      "tokens": [
+        "he",
+        "happy,",
+        "is",
+        "She",
+        "but",
+        "sad.",
+        "is"
+      ]
+    },
+    {
+      "id": "u4_t3",
+      "module": "4B",
+      "hint": "Command for someone who feels cold",
+      "answer": "Put on your warm jacket.",
+      "tokens": [
+        "warm",
+        "Put",
+        "jacket.",
+        "on",
+        "your"
+      ]
+    },
+    {
+      "id": "u4_t4",
+      "module": "4B",
+      "hint": "Negative contraction + feeling",
+      "answer": "No, they're not. They're hungry.",
+      "tokens": [
+        "They're",
+        "No,",
+        "not.",
+        "they're",
+        "hungry."
+      ]
+    },
+    {
+      "id": "u4_t5",
+      "module": "4C",
+      "hint": "Plural non-human pronoun",
+      "answer": "They are clean white shoes.",
+      "tokens": [
+        "white",
+        "They",
+        "shoes.",
+        "are",
+        "clean"
+      ]
+    },
+    {
+      "id": "u4_t6",
+      "module": "4C",
+      "hint": "Joining two actions with ', but'",
+      "answer": "Leo watches TV, but he feels bored.",
+      "tokens": [
+        "feels",
+        "Leo",
+        "TV,",
+        "bored.",
+        "watches",
+        "but",
+        "he"
+      ]
+    }
+  ],
+  "quiz1": [
+    {
+      "id": "u4_q1_1",
+      "module": "4A",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Are you hungry? Choose the ONLY 100% correct answer:",
+      "options": [
+        "Yes, I'm.",
+        "Yes, I do.",
+        "Yes, I am."
+      ],
+      "answers": [
+        "Yes, I am."
+      ],
+      "enHint": "Never contract a positive short answer.",
+      "zhHint": "肯(ㄎㄣˇ)定(ㄉㄧㄥˋ)簡(ㄐㄧㄢˇ)答(ㄉㄚˊ)不(ㄅㄨˋ)可(ㄎㄜˇ)以(ㄧˇ)縮(ㄙㄨㄛ)寫(ㄒㄧㄝˇ)喔(ㄛ˙)！",
+      "explanation": "Positive short answers use full 'I am', never 'I'm'."
+    },
+    {
+      "id": "u4_q1_2",
+      "module": "4A",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Is Lucas thirsty? Choose the ONLY 100% correct answer:",
+      "options": [
+        "Yes, he is.",
+        "Yes, he's.",
+        "Yes, he does."
+      ],
+      "answers": [
+        "Yes, he is."
+      ],
+      "enHint": "Check positive short answer rule.",
+      "zhHint": "肯(ㄎㄣˇ)定(ㄉㄧㄥˋ)簡(ㄐㄧㄢˇ)答(ㄉㄚˊ)要(ㄧㄠˋ)寫(ㄒㄧㄝˇ)完(ㄨㄢˊ)整(ㄓㄥˇ)的(ㄉㄜ˙) he is。",
+      "explanation": "Never contract 'Yes, he is.' into 'Yes, he's.'."
+    },
+    {
+      "id": "u4_q1_3",
+      "module": "4A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Look at the clue: The puppy runs in circles! It is ____.",
+      "options": [
+        "cazry",
+        "crazy",
+        "carzy"
+      ],
+      "answers": [
+        "crazy"
+      ],
+      "enHint": "Sound it out: cr-a-zy.",
+      "zhHint": "先(ㄒㄧㄢ)拼(ㄆㄧㄣ)字(ㄗˋ)首(ㄕㄡˇ) cr 再(ㄗㄞˋ)加(ㄐㄧㄚ) a-zy。",
+      "explanation": "Spell by onset-rime: cr-a-zy."
+    },
+    {
+      "id": "u4_q1_4",
+      "module": "4A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Mia has a fever and stays in bed. She is ____.",
+      "options": [
+        "sike",
+        "scik",
+        "sick"
+      ],
+      "answers": [
+        "sick"
+      ],
+      "enHint": "Short I + -ck ending.",
+      "zhHint": "短(ㄉㄨㄢˇ)母(ㄇㄨˇ)音(ㄧㄣ) i 加(ㄐㄧㄚ) ck。",
+      "explanation": "s-i-ck uses short I and -ck."
+    },
+    {
+      "id": "u4_q1_5",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Vocab",
+      "prompt": "Ben says, \"I'm hungry.\" What command should you give?",
+      "options": [
+        "Drink something.",
+        "Go to bed.",
+        "Eat something."
+      ],
+      "answers": [
+        "Eat something."
+      ],
+      "enHint": "Hungry means needing food.",
+      "zhHint": "肚(ㄉㄨˋ)子(ㄗ˙)餓(ㄜˋ)要(ㄧㄠˋ)吃(ㄔ)東(ㄉㄨㄥ)西(ㄒㄧ)。",
+      "explanation": "Condition 'hungry' pairs with 'Eat something.'."
+    },
+    {
+      "id": "u4_q1_6",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Vocab",
+      "prompt": "Daisy says, \"I'm thirsty.\" What command should you give?",
+      "options": [
+        "Calm down.",
+        "Eat something.",
+        "Drink something."
+      ],
+      "answers": [
+        "Drink something."
+      ],
+      "enHint": "Thirsty means needing water.",
+      "zhHint": "口(ㄎㄡˇ)渴(ㄎㄜˇ)要(ㄧㄠˋ)喝(ㄏㄜ)東(ㄉㄨㄥ)西(ㄒㄧ)。",
+      "explanation": "Condition 'thirsty' pairs with 'Drink something.'."
+    },
+    {
+      "id": "u4_q1_7",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Vocab",
+      "prompt": "Fred says, \"I'm hot.\" What command should you give?",
+      "options": [
+        "Put on your jacket.",
+        "Take off your sweater.",
+        "Cheer up."
+      ],
+      "answers": [
+        "Take off your sweater."
+      ],
+      "enHint": "Hot means removing warm clothes.",
+      "zhHint": "很(ㄏㄣˇ)熱(ㄖㄜˋ)要(ㄧㄠˋ)脫(ㄊㄨㄛ)掉(ㄉㄧㄠˋ)毛(ㄇㄠˊ)衣(ㄧ)。",
+      "explanation": "'Take off' means remove; 'Put on' means wear."
+    },
+    {
+      "id": "u4_q1_8",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Vocab",
+      "prompt": "Clara says, \"I'm cold.\" What command should you give?",
+      "options": [
+        "Take off your jacket.",
+        "Put on your jacket.",
+        "Read a book."
+      ],
+      "answers": [
+        "Put on your jacket."
+      ],
+      "enHint": "Cold means wearing warm clothes.",
+      "zhHint": "很(ㄏㄣˇ)冷(ㄌㄥˇ)要(ㄧㄠˋ)穿(ㄔㄨㄢ)上(ㄕㄤˋ)外(ㄨㄞˋ)套(ㄊㄠˋ)。",
+      "explanation": "Condition 'cold' pairs with 'Put on your jacket.'."
+    },
+    {
+      "id": "u4_q1_9",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Vocab",
+      "prompt": "Owen says, \"I'm angry!\" What command should you give?",
+      "options": [
+        "Go to bed.",
+        "Cheer up.",
+        "Calm down."
+      ],
+      "answers": [
+        "Calm down."
+      ],
+      "enHint": "Angry needs calming down.",
+      "zhHint": "生(ㄕㄥ)氣(ㄑㄧˋ)時(ㄕˊ)要(ㄧㄠˋ)冷(ㄌㄥˇ)靜(ㄐㄧㄥˋ)下(ㄒㄧㄚˋ)來(ㄌㄞˊ)。",
+      "explanation": "Condition 'angry' pairs with 'Calm down.'."
+    },
+    {
+      "id": "u4_q1_10",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Vocab",
+      "prompt": "Emma is crying because she feels sad. What do you say?",
+      "options": [
+        "Drink something.",
+        "Calm down.",
+        "Cheer up."
+      ],
+      "answers": [
+        "Cheer up."
+      ],
+      "enHint": "Sad pairs with cheering up.",
+      "zhHint": "難(ㄋㄢˊ)過(ㄍㄨㄛˋ)時(ㄕˊ)要(ㄧㄠˋ)振(ㄓㄣˋ)作(ㄗㄨㄛˋ)起(ㄑㄧˇ)來(ㄌㄞˊ)。",
+      "explanation": "Condition 'sad' pairs with 'Cheer up.'."
+    },
+    {
+      "id": "u4_q1_11",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Grammar",
+      "prompt": "Which command sentence is 100% grammatically correct?",
+      "options": [
+        "Read a book.",
+        "Reads a book.",
+        "Reading a book."
+      ],
+      "answers": [
+        "Read a book."
+      ],
+      "enHint": "Commands always begin with a base verb.",
+      "zhHint": "祈(ㄑㄧˊ)使(ㄕˇ)句(ㄐㄩˋ)一(ㄧ)定(ㄉㄧㄥˋ)用(ㄩㄥˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ)動(ㄉㄨㄥˋ)詞(ㄘˊ)開(ㄎㄞ)頭(ㄊㄡˊ)。",
+      "explanation": "Imperatives never add -s or -ing."
+    },
+    {
+      "id": "u4_q1_12",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Choose the correct contraction for 'They are not tired.'",
+      "options": [
+        "Their not tired.",
+        "They's not tired.",
+        "They're not tired."
+      ],
+      "answers": [
+        "They're not tired."
+      ],
+      "enHint": "They + are = They're.",
+      "zhHint": "They are 的(ㄉㄜ˙)縮(ㄙㄨㄛ)寫(ㄒㄧㄝˇ)是(ㄕˋ) They're。",
+      "explanation": "'They're' = 'They are'; 'their' is possessive."
+    },
+    {
+      "id": "u4_q1_13",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Are they nervous? Choose the correct negative reply:",
+      "options": [
+        "No, they doesn't.",
+        "No, their not.",
+        "No, they're not."
+      ],
+      "answers": [
+        "No, they're not."
+      ],
+      "enHint": "Match 'Are they' with 'they're not'.",
+      "zhHint": "Are they 問(ㄨㄣˋ)要(ㄧㄠˋ)用(ㄩㄥˋ) they're not 回(ㄏㄨㄟˊ)答(ㄉㄚˊ)。",
+      "explanation": "Keep Be-verb symmetry and use 'they're'."
+    },
+    {
+      "id": "u4_q1_14",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "COPS_PUNCTUATION_INLINE",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correctly punctuated sentence:",
+      "options": [
+        "I am tired, but you are excited",
+        "I am tired but you are excited.",
+        "I am tired, but you are excited."
+      ],
+      "answers": [
+        "I am tired, but you are excited."
+      ],
+      "enHint": "Check comma before 'but' AND final period.",
+      "zhHint": "but 前(ㄑㄧㄢˊ)面(ㄇㄧㄢˋ)要(ㄧㄠˋ)逗(ㄉㄡˋ)號(ㄏㄠˋ)，句(ㄐㄩˋ)尾(ㄨㄟˇ)要(ㄧㄠˋ)句(ㄐㄩˋ)點(ㄉㄧㄢˇ)。",
+      "explanation": "Always put a comma before 'but' and end with a period."
+    },
+    {
+      "id": "u4_q1_15",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Is the puppy scared? Choose the correct contraction:",
+      "options": [
+        "No, its not.",
+        "No, it's not.",
+        "No, he aren't."
+      ],
+      "answers": [
+        "No, it's not."
+      ],
+      "enHint": "'It is' contracts to 'it's' with an apostrophe.",
+      "zhHint": "It is 縮(ㄙㄨㄛ)寫(ㄒㄧㄝˇ)要(ㄧㄠˋ)加(ㄐㄧㄚ)撇(ㄆㄧㄝˇ)號(ㄏㄠˋ) it's。",
+      "explanation": "'it's' = 'it is'; 'its' has no apostrophe and means belonging to it."
+    },
+    {
+      "id": "u4_q1_16",
+      "module": "4A",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "How ____ Jack feel today?",
+      "options": [
+        "do",
+        "does",
+        "is"
+      ],
+      "answers": [
+        "does"
+      ],
+      "enHint": "Jack is 1 person (he) + action verb 'feel'.",
+      "zhHint": "Jack 是(ㄕˋ)單(ㄉㄢ)數(ㄕㄨˋ)，搭(ㄉㄚ)配(ㄆㄟˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ)動(ㄉㄨㄥˋ)詞(ㄘˊ) feel 要(ㄧㄠˋ)用(ㄩㄥˋ) does。",
+      "explanation": "Use 'does' with he/she/it + base verb 'feel'."
+    },
+    {
+      "id": "u4_q1_17",
+      "module": "4A",
+      "type": "single",
+      "weakSpotTag": "DO_DOES_BASE_VERB",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct sentence:",
+      "options": [
+        "Does Mia feels bored?",
+        "Does Mia feel bored?",
+        "Do Mia feel bored?"
+      ],
+      "answers": [
+        "Does Mia feel bored?"
+      ],
+      "enHint": "After 'Does', return the verb to base form!",
+      "zhHint": "Does 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)動(ㄉㄨㄥˋ)詞(ㄘˊ)要(ㄧㄠˋ)還(ㄏㄨㄢˊ)原(ㄩㄢˊ)成(ㄔㄥˊ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) feel。",
+      "explanation": "'Does' steals the -s, so 'feel' stays base."
+    },
+    {
+      "id": "u4_q1_18",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Vocab",
+      "prompt": "Lucas yawns ten times! He says, \"I'm tired.\" You say:",
+      "options": [
+        "Eat something.",
+        "Take off your coat.",
+        "Go to bed."
+      ],
+      "answers": [
+        "Go to bed."
+      ],
+      "enHint": "Tired means needing sleep.",
+      "zhHint": "很(ㄏㄣˇ)累(ㄌㄟˋ)要(ㄧㄠˋ)去(ㄑㄩˋ)睡(ㄕㄨㄟˋ)覺(ㄐㄧㄠˋ)。",
+      "explanation": "Condition 'tired' pairs with 'Go to bed.'."
+    },
+    {
+      "id": "u4_q1_19",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "We ____ in the library. (contraction)",
+      "options": [
+        "Were",
+        "We're",
+        "We's"
+      ],
+      "answers": [
+        "We're"
+      ],
+      "enHint": "We + are = We're.",
+      "zhHint": "We are 縮(ㄙㄨㄛ)寫(ㄒㄧㄝˇ)是(ㄕˋ) We're。",
+      "explanation": "Use apostrophe for missing 'a' in We're."
+    },
+    {
+      "id": "u4_q1_20",
+      "module": "4A",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Are you sure? You ____ nervous!",
+      "options": [
+        "looks",
+        "looking",
+        "look"
+      ],
+      "answers": [
+        "look"
+      ],
+      "enHint": "Subject is 'You' → base verb 'look'.",
+      "zhHint": "主(ㄓㄨˇ)詞(ㄘˊ)是(ㄕˋ) You，動(ㄉㄨㄥˋ)詞(ㄘˊ)不(ㄅㄨˋ)加(ㄐㄧㄚ) s。",
+      "explanation": "'You' takes base verb 'look'."
+    }
+  ],
+  "quiz2": [
+    {
+      "id": "u4_q2_1",
+      "module": "4A",
+      "type": "multi",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which of the following are feeling or physical-state words? (Select ALL that apply)",
+      "options": [
+        "sick",
+        "sweater",
+        "bench",
+        "angry",
+        "crazy"
+      ],
+      "answers": [
+        "sick",
+        "angry",
+        "crazy"
+      ],
+      "enHint": "Remember physical states like 'sick' count too!",
+      "zhHint": "生(ㄕㄥ)病(ㄅㄧㄥˋ)、生(ㄕㄥ)氣(ㄑㄧˋ)、瘋(ㄈㄥ)狂(ㄎㄨㄤˊ)都(ㄉㄡ)是(ㄕˋ)感(ㄍㄢˇ)覺(ㄐㄩㄝˊ)單(ㄉㄢ)字(ㄗˋ)喔(ㄛ˙)！",
+      "explanation": "'sick', 'angry', and 'crazy' are all feeling/state words."
+    },
+    {
+      "id": "u4_q2_2",
+      "module": "4D",
+      "type": "multi",
+      "weakSpotTag": "LONG_SHORT_E_TRAP",
+      "category": "Phonics",
+      "prompt": "Which words have the LONG E (/iː/) sound like 'bee'? (Select ALL that apply)",
+      "options": [
+        "chief",
+        "bell",
+        "peg",
+        "cookie",
+        "east"
+      ],
+      "answers": [
+        "cookie",
+        "east",
+        "chief"
+      ],
+      "enHint": "Check patterns: ee, ea, e, ey, ie.",
+      "zhHint": "找(ㄓㄠˇ)出(ㄔㄨ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) E：ea、ie 都(ㄉㄡ)算(ㄙㄨㄢˋ)喔(ㄛ˙)！",
+      "explanation": "cookie (ie), east (ea), and chief (ie) all make Long E; peg/bell are Short E."
+    },
+    {
+      "id": "u4_q2_3",
+      "module": "4D",
+      "type": "multi",
+      "weakSpotTag": "LONG_SHORT_E_TRAP",
+      "category": "Phonics",
+      "prompt": "Which words have the SHORT E (/ɛ/) sound like 'bed'? (Select ALL that apply)",
+      "options": [
+        "sled",
+        "key",
+        "net",
+        "pen",
+        "leaf"
+      ],
+      "answers": [
+        "sled",
+        "net",
+        "pen"
+      ],
+      "enHint": "Short E has 1 'e' between consonants.",
+      "zhHint": "短(ㄉㄨㄢˇ)母(ㄇㄨˇ)音(ㄧㄣ) E 只(ㄓˇ)有(ㄧㄡˇ)一(ㄧ)個(ㄍㄜ˙) e 夾(ㄐㄧㄚ)在(ㄗㄞˋ)子(ㄗˇ)音(ㄧㄣ)中(ㄓㄨㄥ)間(ㄐㄧㄢ)。",
+      "explanation": "sled, net, and pen are Short E; leaf (ea) and key (ey) are Long E."
+    },
+    {
+      "id": "u4_q2_4",
+      "module": "4D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_E_TRAP",
+      "category": "Phonics",
+      "prompt": "Circle the ODD ONE OUT (different vowel sound): chief / me / beg",
+      "options": [
+        "beg",
+        "chief",
+        "me"
+      ],
+      "answers": [
+        "beg"
+      ],
+      "enHint": "Two of them are Long E!",
+      "zhHint": "chief 和(ㄏㄢˋ) me 都(ㄉㄡ)是(ㄕˋ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) E。",
+      "explanation": "'chief' (ie) and 'me' (e) are Long E; 'beg' is Short E."
+    },
+    {
+      "id": "u4_q2_5",
+      "module": "4D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_E_TRAP",
+      "category": "Phonics",
+      "prompt": "Circle the ODD ONE OUT (different vowel sound): eat / leaf / test",
+      "options": [
+        "leaf",
+        "eat",
+        "test"
+      ],
+      "answers": [
+        "test"
+      ],
+      "enHint": "'ea' at the start of 'eat' is still Long E!",
+      "zhHint": "eat 跟(ㄍㄣ) leaf 都(ㄉㄡ)是(ㄕˋ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) E。",
+      "explanation": "'eat' and 'leaf' make Long E; 'test' is Short E."
+    },
+    {
+      "id": "u4_q2_6",
+      "module": "4D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_E_TRAP",
+      "category": "Phonics",
+      "prompt": "What vowel sound is in the word 'case'?",
+      "options": [
+        "Long A",
+        "Long E",
+        "Short E"
+      ],
+      "answers": [
+        "Long A"
+      ],
+      "enHint": "Look at the a_e pattern!",
+      "zhHint": "a_e 是(ㄕˋ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) A，不(ㄅㄨˋ)是(ㄕˋ) E 喔(ㄛ˙)！",
+      "explanation": "'case' has a_e = Long A (/eɪ/), not Long E."
+    },
+    {
+      "id": "u4_q2_7",
+      "module": "4C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_PRONOUN",
+      "category": "Grammar",
+      "prompt": "Replace the underlined words: 'The comic books are funny.' → '____ are funny.'",
+      "options": [
+        "They",
+        "It",
+        "Its"
+      ],
+      "answers": [
+        "They"
+      ],
+      "enHint": "2+ things ALWAYS use 'They'.",
+      "zhHint": "複(ㄈㄨˋ)數(ㄕㄨˋ)物(ㄨˋ)品(ㄆㄧㄣˇ)一(ㄧ)律(ㄌㄩˋ)用(ㄩㄥˋ) They。",
+      "explanation": "Use 'They' for plural non-human nouns, never 'Its'."
+    },
+    {
+      "id": "u4_q2_8",
+      "module": "4C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_PRONOUN",
+      "category": "Grammar",
+      "prompt": "Replace the underlined words: 'Miss Chen is excited.' → '____ is excited.'",
+      "options": [
+        "He",
+        "She",
+        "They"
+      ],
+      "answers": [
+        "She"
+      ],
+      "enHint": "Miss Chen is 1 woman.",
+      "zhHint": "一(ㄧ)位(ㄨㄟˋ)女(ㄋㄩˇ)老(ㄌㄠˇ)師(ㄕ)用(ㄩㄥˋ) She。",
+      "explanation": "Use 'She' for one female person."
+    },
+    {
+      "id": "u4_q2_9",
+      "module": "4C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_PRONOUN",
+      "category": "Grammar",
+      "prompt": "Replace the underlined words: 'Ben and I are thirsty.' → '____ are thirsty.'",
+      "options": [
+        "They",
+        "We",
+        "You"
+      ],
+      "answers": [
+        "We"
+      ],
+      "enHint": "Someone + I = We!",
+      "zhHint": "別(ㄅㄧㄝˊ)人(ㄖㄣˊ)加(ㄐㄧㄚ)上(ㄕㄤˋ) I 就(ㄐㄧㄡˋ)是(ㄕˋ) We。",
+      "explanation": "'Ben and I' includes the speaker → 'We'."
+    },
+    {
+      "id": "u4_q2_10",
+      "module": "4C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_PRONOUN",
+      "category": "Grammar",
+      "prompt": "Replace the underlined words: 'The brown dog is itchy.' → '____ is itchy.'",
+      "options": [
+        "It",
+        "She",
+        "They"
+      ],
+      "answers": [
+        "It"
+      ],
+      "enHint": "1 animal uses 'It'.",
+      "zhHint": "一(ㄧ)隻(ㄓ)動(ㄉㄨㄥˋ)物(ㄨˋ)用(ㄩㄥˋ) It。",
+      "explanation": "Use 'It' for a single animal."
+    },
+    {
+      "id": "u4_q2_11",
+      "module": "4C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_NOUN",
+      "category": "Grammar",
+      "prompt": "Look at the clue: There are three magic ____ in the garden.",
+      "options": [
+        "seed",
+        "seeds",
+        "seedes"
+      ],
+      "answers": [
+        "seeds"
+      ],
+      "enHint": "'three' means plural (-s)!",
+      "zhHint": "三(ㄙㄢ)顆(ㄎㄜ)種(ㄓㄨㄥˇ)子(ㄗ˙)要(ㄧㄠˋ)加(ㄐㄧㄚ) s。",
+      "explanation": "Plural count > 1 requires '-s' on 'seeds'."
+    },
+    {
+      "id": "u4_q2_12",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Vocab",
+      "prompt": "Jack has a mosquito bite on his arm. He feels ____.",
+      "options": [
+        "thirsty",
+        "hungry",
+        "itchy"
+      ],
+      "answers": [
+        "itchy"
+      ],
+      "enHint": "A mosquito bite makes you want to scratch!",
+      "zhHint": "被(ㄅㄟˋ)蚊(ㄨㄣˊ)子(ㄗ˙)咬(ㄧㄠˇ)會(ㄏㄨㄟˋ)癢(ㄧㄤˇ)癢(ㄧㄤˇ)的(ㄉㄜ˙)。",
+      "explanation": "'itchy' describes wanting to scratch."
+    },
+    {
+      "id": "u4_q2_13",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct sentence:",
+      "options": [
+        "Are you bored? Yes, I am.",
+        "Are you bored? Yes, I'm.",
+        "Are you bored? Yes, I do."
+      ],
+      "answers": [
+        "Are you bored? Yes, I am."
+      ],
+      "enHint": "Check Be-verb symmetry & no positive contraction.",
+      "zhHint": "Are you 問(ㄨㄣˋ)答(ㄉㄚˊ) Yes, I am，不(ㄅㄨˋ)能(ㄋㄥˊ)縮(ㄙㄨㄛ)寫(ㄒㄧㄝˇ)。",
+      "explanation": "No contractions in positive short answers."
+    },
+    {
+      "id": "u4_q2_14",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "COPS_PUNCTUATION_INLINE",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct sentence:",
+      "options": [
+        "owen is scared, but Daisy is brave.",
+        "Owen is scared, but Daisy is brave.",
+        "Owen is scared but Daisy is brave."
+      ],
+      "answers": [
+        "Owen is scared, but Daisy is brave."
+      ],
+      "enHint": "Check capital letter AND comma before 'but'.",
+      "zhHint": "句(ㄐㄩˋ)首(ㄕㄡˇ)大(ㄉㄚˋ)寫(ㄒㄧㄝˇ)加(ㄐㄧㄚ)上(ㄕㄤˋ) but 前(ㄑㄧㄢˊ)面(ㄇㄧㄢˋ)的(ㄉㄜ˙)逗(ㄉㄡˋ)號(ㄏㄠˋ)。",
+      "explanation": "COPS: Capital 'Owen' + comma before 'but' + period."
+    },
+    {
+      "id": "u4_q2_15",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "DO_DOES_BASE_VERB",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct sentence:",
+      "options": [
+        "Does the cat wants to sleep?",
+        "Does the cat want to sleep?",
+        "Do the cat want to sleep?"
+      ],
+      "answers": [
+        "Does the cat want to sleep?"
+      ],
+      "enHint": "'Does' + base verb 'want'.",
+      "zhHint": "Does 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)動(ㄉㄨㄥˋ)詞(ㄘˊ)要(ㄧㄠˋ)用(ㄩㄥˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) want。",
+      "explanation": "Base verb restoration after 'Does'."
+    },
+    {
+      "id": "u4_q2_16",
+      "module": "4C",
+      "type": "single",
+      "weakSpotTag": "READING_DETAIL",
+      "category": "Reading",
+      "prompt": "[Mini Story] 'Rain falls all morning. Mia tries to build a puzzle, but she still feels bored. Then her cousin Leo visits with a board game. Now Mia feels excited!' — Why does Mia stay inside at first?",
+      "options": [
+        "Because it is rainy.",
+        "Because she is sick.",
+        "Because she lost her shoes."
+      ],
+      "answers": [
+        "Because it is rainy."
+      ],
+      "enHint": "Read sentence 1 carefully!",
+      "zhHint": "看(ㄎㄢˋ)第(ㄉㄧˋ)一(ㄧ)句(ㄐㄩˋ)：早(ㄗㄠˇ)上(ㄕㄤˋ)一(ㄧ)直(ㄓˊ)下(ㄒㄧㄚˋ)雨(ㄩˇ)。",
+      "explanation": "Sentence 1 states 'Rain falls all morning.'"
+    },
+    {
+      "id": "u4_q2_17",
+      "module": "4C",
+      "type": "single",
+      "weakSpotTag": "READING_DETAIL",
+      "category": "Reading",
+      "prompt": "[Mini Story] After Mia tries to build a puzzle, how does she feel?",
+      "options": [
+        "She feels angry.",
+        "She still feels bored.",
+        "She feels sleepy."
+      ],
+      "answers": [
+        "She still feels bored."
+      ],
+      "enHint": "Check the word 'still' in sentence 2!",
+      "zhHint": "注(ㄓㄨˋ)意(ㄧˋ)第(ㄉㄧˋ)二(ㄦˋ)句(ㄐㄩˋ)的(ㄉㄜ˙) still feels bored。",
+      "explanation": "She tries a puzzle, 'but she still feels bored.'"
+    },
+    {
+      "id": "u4_q2_18",
+      "module": "4C",
+      "type": "single",
+      "weakSpotTag": "READING_DETAIL",
+      "category": "Reading",
+      "prompt": "[Mini Story] Who brings a board game to Mia's house?",
+      "options": [
+        "Leo",
+        "Mia's mom",
+        "We do not know."
+      ],
+      "answers": [
+        "Leo"
+      ],
+      "enHint": "Track the character names carefully!",
+      "zhHint": "看(ㄎㄢˋ)清(ㄑㄧㄥ)楚(ㄔㄨˇ)是(ㄕˋ)表(ㄅㄧㄠˇ)哥(ㄍㄜ) Leo 來(ㄌㄞˊ)找(ㄓㄠˇ)她(ㄊㄚ)。",
+      "explanation": "Her cousin Leo visits with a board game."
+    },
+    {
+      "id": "u4_q2_19",
+      "module": "4C",
+      "type": "single",
+      "weakSpotTag": "READING_DETAIL",
+      "category": "Reading",
+      "prompt": "[Mini Story] What color is the board game?",
+      "options": [
+        "Blue and red.",
+        "Yellow.",
+        "We do not know."
+      ],
+      "answers": [
+        "We do not know."
+      ],
+      "enHint": "Does the story mention any color?",
+      "zhHint": "故(ㄍㄨˋ)事(ㄕˋ)裡(ㄌㄧˇ)沒(ㄇㄟˊ)有(ㄧㄡˇ)提(ㄊㄧˊ)到(ㄉㄠˋ)顏(ㄧㄢˊ)色(ㄙㄜˋ)喔(ㄛ˙)！",
+      "explanation": "Never guess details not stated in the passage."
+    },
+    {
+      "id": "u4_q2_20",
+      "module": "4D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_E_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word has the SAME vowel sound as 'key'?",
+      "options": [
+        "bell",
+        "eat",
+        "net"
+      ],
+      "answers": [
+        "eat"
+      ],
+      "enHint": "'key' is Long E; find another Long E word.",
+      "zhHint": "key 是(ㄕˋ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) E，eat 也(ㄧㄝˇ)是(ㄕˋ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) E。",
+      "explanation": "Both 'key' (ey) and 'eat' (ea) have Long E."
+    },
+    {
+      "id": "u4_q2_21",
+      "module": "4D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_E_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word has the SAME vowel sound as 'sled'?",
+      "options": [
+        "cookie",
+        "peg",
+        "leaf"
+      ],
+      "answers": [
+        "peg"
+      ],
+      "enHint": "'sled' is Short E; find another Short E word.",
+      "zhHint": "sled 是(ㄕˋ)短(ㄉㄨㄢˇ)母(ㄇㄨˇ)音(ㄧㄣ) E，找(ㄓㄠˇ)同(ㄊㄨㄥˊ)樣(ㄧㄤˋ)短(ㄉㄨㄢˇ) E 的(ㄉㄜ˙)字(ㄗˋ)。",
+      "explanation": "Both 'sled' and 'peg' make Short E (/ɛ/)."
+    },
+    {
+      "id": "u4_q2_22",
+      "module": "4B",
+      "type": "single",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Vocab",
+      "prompt": "Which pair is WRONG?",
+      "options": [
+        "I'm hot → Take off your sweater.",
+        "I'm cold → Take off your sweater.",
+        "I'm bored → Read a book."
+      ],
+      "answers": [
+        "I'm cold → Take off your sweater."
+      ],
+      "enHint": "If you are cold, should you take off your sweater?",
+      "zhHint": "冷(ㄌㄥˇ)的(ㄉㄜ˙)時(ㄕˊ)候(ㄏㄡˋ)應(ㄧㄥ)該(ㄍㄞ)穿(ㄔㄨㄢ)衣(ㄧ)服(ㄈㄨˊ)，不(ㄅㄨˋ)是(ㄕˋ)脫(ㄊㄨㄛ)衣(ㄧ)服(ㄈㄨˊ)！",
+      "explanation": "Cold pairs with 'Put on', not 'Take off'."
+    },
+    {
+      "id": "u4_q2_23",
+      "module": "4A",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "How ____ your sisters feel?",
+      "options": [
+        "is",
+        "does",
+        "do"
+      ],
+      "answers": [
+        "do"
+      ],
+      "enHint": "'your sisters' is plural (2+)!",
+      "zhHint": "sisters 是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，助(ㄓㄨˋ)動(ㄉㄨㄥˋ)詞(ㄘˊ)用(ㄩㄥˋ) do。",
+      "explanation": "Plural subjects use 'do'."
+    },
+    {
+      "id": "u4_q2_24",
+      "module": "4C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_PRONOUN",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY 100% correct sentence:",
+      "options": [
+        "Their hungry, but we are full.",
+        "They is hungry, but we are full.",
+        "They are hungry, but we are full."
+      ],
+      "answers": [
+        "They are hungry, but we are full."
+      ],
+      "enHint": "Check 'They are' vs 'Their'.",
+      "zhHint": "They 要(ㄧㄠˋ)配(ㄆㄟˋ) are，不(ㄅㄨˋ)能(ㄋㄥˊ)寫(ㄒㄧㄝˇ)成(ㄔㄥˊ) Their。",
+      "explanation": "'They are' is subject + verb; 'Their' is possessive."
+    },
+    {
+      "id": "u4_q2_25",
+      "module": "4B",
+      "type": "multi",
+      "weakSpotTag": "CONDITION_RESPONSE",
+      "category": "Grammar",
+      "prompt": "Which contractions are spelled 100% correctly? (Select ALL that apply)",
+      "options": [
+        "they're",
+        "we's",
+        "I'm",
+        "it're",
+        "he's"
+      ],
+      "answers": [
+        "I'm",
+        "they're",
+        "he's"
+      ],
+      "enHint": "Check each subject + am/is/are pairing!",
+      "zhHint": "配(ㄆㄟˋ)對(ㄉㄨㄟˋ)檢(ㄐㄧㄢˇ)查(ㄔㄚˊ)：I'm、they're、he's 都(ㄉㄡ)對(ㄉㄨㄟˋ)！",
+      "explanation": "I am=I'm, they are=they're, he is=he's."
+    }
+  ]
+}
