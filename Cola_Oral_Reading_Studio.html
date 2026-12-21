@@ -51,10 +51,7 @@
     margin-right: 1px;
     line-height: 1.1;
   }
-  .zy-han {
-    font-size: 1em;
-    line-height: 1.1;
-  }
+  .zy-han { font-size: 1em; line-height: 1.1; }
   .zy-col {
     display: inline-flex;
     flex-direction: column;
@@ -125,11 +122,7 @@
     border: 1.5px solid var(--emerald-bd);
     color: var(--emerald);
   }
-  .nav-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
   .nav-link {
     min-height: 44px;
     padding: 7px 13px;
@@ -143,9 +136,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: border-color 0.15s ease;
   }
-  .nav-link:hover { border-color: var(--indigo); }
   .nav-link.active {
     background: var(--emerald-bg);
     border-color: var(--emerald);
@@ -170,12 +161,7 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-  .subtext {
-    margin: 0 0 14px;
-    color: var(--muted);
-    font-size: 14.5px;
-    max-width: 62ch;
-  }
+  .subtext { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; max-width: 62ch; }
   .badge {
     display: inline-flex;
     align-items: center;
@@ -219,21 +205,9 @@
   .btn.sky { background: var(--sky-bg); border-color: var(--sky); color: var(--sky); }
   .btn.sm { min-height: 40px; padding: 6px 12px; font-size: 13.5px; }
 
-  .row-between {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
+  .row-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-  /* ===== Mode Sub-Tabs ===== */
-  .subtabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
+  .subtabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
   .subtab {
     min-height: 48px;
     padding: 10px 18px;
@@ -248,13 +222,9 @@
     align-items: center;
     gap: 6px;
   }
-  .subtab.active {
-    background: var(--emerald-bg);
-    border-color: var(--emerald);
-    color: var(--emerald);
-  }
+  .subtab.active { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
 
-  /* ===== Single-Row TTS Control Bars (Cola v4 Standard) ===== */
+  /* ===== TTS Controls ===== */
   .tts-panel {
     background: var(--surface);
     border: 1.5px solid var(--border);
@@ -265,18 +235,8 @@
     flex-direction: column;
     gap: 10px;
   }
-  .tts-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .tts-label {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--muted);
-    min-width: 118px;
-  }
+  .tts-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .tts-label { font-size: 13px; font-weight: 800; color: var(--muted); min-width: 118px; }
   .seg-btn {
     min-height: 38px;
     padding: 5px 12px;
@@ -291,11 +251,7 @@
     align-items: center;
     gap: 5px;
   }
-  .seg-btn.active {
-    background: var(--indigo-bg);
-    border-color: var(--indigo);
-    color: var(--indigo);
-  }
+  .seg-btn.active { background: var(--indigo-bg); border-color: var(--indigo); color: var(--indigo); }
   .voice-select {
     min-height: 38px;
     padding: 5px 10px;
@@ -321,7 +277,7 @@
   }
   .echo-banner.active { display: block; }
 
-  /* ===== Tab 1: Read-Aloud Sentences ===== */
+  /* ===== Tab 1: Read-Aloud ===== */
   .sentence-item {
     display: flex;
     align-items: center;
@@ -333,19 +289,10 @@
     background: var(--surface);
     margin-bottom: 10px;
     cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease;
   }
   .sentence-item:hover { border-color: var(--sky); }
-  .sentence-item.speaking {
-    border-color: var(--indigo);
-    background: var(--indigo-bg);
-  }
-  .sentence-text {
-    font-size: 18px;
-    font-weight: 700;
-    max-width: 62ch;
-    line-height: 1.75;
-  }
+  .sentence-item.speaking { border-color: var(--indigo); background: var(--indigo-bg); }
+  .sentence-text { font-size: 18px; font-weight: 700; max-width: 62ch; line-height: 1.75; }
   .num-badge {
     display: inline-flex;
     align-items: center;
@@ -360,20 +307,93 @@
     font-weight: 800;
     margin-right: 10px;
   }
+
+  /* ===== Multi-Recording History & Progress Compare Panel ===== */
   .rec-panel {
     margin-top: 16px;
     padding-top: 16px;
     border-top: 1.5px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
-  .mic-note {
-    font-size: 13px;
+  .cap-warning {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--rose-bg);
+    border: 1.5px solid var(--rose-bd);
+    color: var(--rose);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .take-list { display: flex; flex-direction: column; gap: 10px; }
+  .take-card {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .take-card.playing {
+    border-color: var(--emerald);
+    background: var(--emerald-bg);
+  }
+  .take-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .star-group {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .star-btn {
+    min-width: 34px;
+    min-height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.4;
+  }
+  .star-btn.lit {
+    opacity: 1;
+    background: var(--amber-bg);
+    border-color: var(--amber-bd);
+  }
+  .note-input {
+    flex: 1;
+    min-width: 180px;
+    min-height: 36px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .empty-takes {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1.5px dashed var(--border-strong);
+    background: var(--bg);
     color: var(--muted);
+    font-size: 14px;
+    text-align: center;
   }
 
-  /* ===== Tab 2: Oral Test Builder ===== */
+  /* ===== Tab 2: Oral Builder ===== */
   .checklist-bar {
     display: flex;
     flex-wrap: wrap;
@@ -393,16 +413,8 @@
     margin-bottom: 12px;
     background: var(--surface);
   }
-  .oral-q-title {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--text);
-  }
-  .oral-q-guide {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 2px 0 8px;
-  }
+  .oral-q-title { font-size: 15px; font-weight: 800; }
+  .oral-q-guide { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
   .oral-input {
     width: 100%;
     padding: 10px 12px;
@@ -423,17 +435,8 @@
     line-height: 1.9;
     max-width: 62ch;
   }
-  .speech-line {
-    padding: 4px 8px;
-    border-radius: 8px;
-    margin-bottom: 4px;
-    cursor: pointer;
-  }
-  .speech-line.speaking {
-    background: var(--indigo-bg);
-    color: var(--indigo);
-    font-weight: 700;
-  }
+  .speech-line { padding: 4px 8px; border-radius: 8px; margin-bottom: 4px; cursor: pointer; }
+  .speech-line.speaking { background: var(--indigo-bg); color: var(--indigo); font-weight: 700; }
 
   /* ===== Modals & Toast ===== */
   .modal-backdrop {
@@ -456,7 +459,6 @@
     max-height: 90vh;
     overflow-y: auto;
     padding: 22px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
   }
   textarea.import-box {
     width: 100%;
@@ -508,7 +510,6 @@
 
 <main class="wrap">
 
-  <!-- Main Sub-Tabs -->
   <div class="subtabs">
     <button type="button" class="subtab active" id="tab-readaloud" onclick="switchTab('readaloud')">
       📖 Tab 1: Read-Aloud Studio (<span data-zh="課(ㄎㄜˋ)文(ㄨㄣˊ)朗(ㄌㄤˇ)讀(ㄉㄨˊ)跟(ㄍㄣ)讀(ㄉㄨˊ)"></span>)
@@ -518,7 +519,7 @@
     </button>
   </div>
 
-  <!-- Shared TTS Control Panel (Single-Row Per Control Group) -->
+  <!-- Shared TTS Control Panel -->
   <section class="tts-panel" aria-label="Audio Settings">
     <div class="tts-row">
       <span class="tts-label">ACCENT (<span data-zh="腔(ㄑㄧㄤ)調(ㄉㄧㄠˋ)"></span>)</span>
@@ -548,7 +549,7 @@
         <div>
           <h1 class="card-title">📖 Read-Aloud Studio (<span data-zh="點(ㄉㄧㄢˇ)句(ㄐㄩˋ)子(ㄗ˙)聽(ㄊㄧㄥ)發(ㄈㄚ)音(ㄧㄣ)並(ㄅㄧㄥˋ)跟(ㄍㄣ)讀(ㄉㄨˊ)"></span>)</h1>
           <p class="subtext" style="margin-bottom:0;">
-            Tap any sentence to hear model pronunciation. Load your own private passage pack (.json or pasted text) into this iPad's local storage anytime.
+            Tap any sentence to hear model pronunciation. Save up to <strong>5 recordings per passage</strong> on this iPad to compare your progress!
           </p>
         </div>
         <span class="badge sky" id="passageSourceBadge">Built-in Practice</span>
@@ -565,18 +566,23 @@
 
       <div id="sentenceList"></div>
 
+      <!-- Multi-Recording Progress Panel (Read-Aloud, Max 5 per Passage) -->
       <div class="rec-panel">
         <div class="row-between">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn danger" id="btnRecRead" onclick="toggleRecord('read')">🎙️ Record My Voice (<span data-zh="錄(ㄌㄨˋ)音(ㄧㄣ)"></span>)</button>
-            <button type="button" class="btn success" id="btnPlayRead" onclick="playRecording('read')" disabled>▶ Play My Voice (<span data-zh="回(ㄏㄨㄟˊ)放(ㄈㄤˋ)"></span>)</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn danger" id="btnRecRead" onclick="toggleRecord('read')">🎙️ Record New Take (<span data-zh="錄(ㄌㄨˋ)新(ㄒㄧㄣ)版(ㄅㄢˇ)本(ㄅㄣˇ)"></span>)</button>
+            <button type="button" class="btn primary" id="btnCompareRead" onclick="compareEarliestVsLatest('read')" disabled>🆚 Compare Earliest vs. Latest (<span data-zh="比(ㄅㄧˇ)一(ㄧ)比(ㄅㄧˇ)"></span>)</button>
           </div>
-          <span class="badge" id="recStatusRead">Ready • 00:00</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="badge sky" id="takeCountRead">Takes: 0 / 5</span>
+            <span class="badge" id="recStatusRead">Ready • 00:00</span>
+          </div>
         </div>
-        <audio id="audioPlayerRead" class="hidden" controls style="width:100%; height:40px;"></audio>
-        <div class="mic-note" id="micNoteRead">
-          💡 Tip (<span data-zh="小(ㄒㄧㄠˇ)提(ㄊㄧˊ)醒(ㄒㄧㄥˇ)"></span>): Record yourself reading aloud, then compare with the model voice! Recordings stay strictly on your iPad.
+        <div class="cap-warning hidden" id="capWarnRead">
+          🔒 Full (5 / 5)! Please delete 1 old recording below before recording a new take. (<span data-zh="已(ㄧˇ)滿(ㄇㄢˇ)五(ㄨˇ)筆(ㄅㄧˇ)，請(ㄑㄧㄥˇ)先(ㄒㄧㄢ)刪(ㄕㄢ)除(ㄔㄨˊ)一(ㄧ)筆(ㄅㄧˇ)舊(ㄐㄧㄡˋ)錄(ㄌㄨˋ)音(ㄧㄣ)再(ㄗㄞˋ)錄(ㄌㄨˋ)！"></span>)
         </div>
+        <div class="take-list" id="takeListRead"></div>
+        <audio id="audioPlayerRead" class="hidden"></audio>
       </div>
     </div>
   </section>
@@ -595,7 +601,7 @@
         <div>
           <h2 class="card-title">🎤 Self-Introduction 8-Question Builder (<span data-zh="自(ㄗˋ)我(ㄨㄛˇ)介(ㄐㄧㄝˋ)紹(ㄕㄠˋ)八(ㄅㄚ)題(ㄊㄧˊ)組(ㄗㄨˇ)稿(ㄍㄠˇ)"></span>)</h2>
           <p class="subtext" style="margin-bottom:0;">
-            Build at least <strong>8 complete sentences</strong> with a polite opening &amp; closing. Toggle <strong>Basic</strong> vs. <strong>⭐ 1+2 Descriptive</strong> or edit your own sentences (auto-saved on this iPad).
+            Build at least <strong>8 complete sentences</strong> with a polite opening &amp; closing. Toggle <strong>Basic</strong> vs. <strong>⭐ 1+2 Descriptive</strong> or edit freely (auto-saved on this iPad).
           </p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -604,7 +610,6 @@
         </div>
       </div>
 
-      <!-- Opening & Closing -->
       <div class="oral-q" style="background:var(--indigo-bg); border-color:var(--indigo-bd);">
         <div class="oral-q-title">👋 Polite Opening (<span data-zh="禮(ㄌㄧˇ)貌(ㄇㄠˋ)開(ㄎㄞ)場(ㄔㄤˇ)"></span>)</div>
         <input id="oralOpening" class="oral-input" style="margin-top:6px;" oninput="onOralMetaInput()" aria-label="Polite Opening">
@@ -618,7 +623,6 @@
       </div>
     </div>
 
-    <!-- Assembled Speech Rehearsal -->
     <div class="card">
       <div class="row-between" style="margin-bottom:12px;">
         <h3 class="card-title" style="margin:0;">📜 Full Speech Rehearsal (<span data-zh="完(ㄨㄢˊ)整(ㄓㄥˇ)講(ㄐㄧㄤˇ)稿(ㄍㄠˇ)演(ㄧㄢˇ)練(ㄌㄧㄢˋ)"></span>)</h3>
@@ -630,16 +634,24 @@
 
       <div class="speech-box" id="assembledSpeech"></div>
 
+      <!-- Multi-Recording Progress Panel (Oral Speech, Max 5 Takes) -->
       <div class="rec-panel">
         <div class="row-between">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button type="button" class="btn primary" onclick="playFullSpeech()">🔊 Listen to My Speech (<span data-zh="聽(ㄊㄧㄥ)範(ㄈㄢˋ)讀(ㄉㄨˊ)"></span>)</button>
-            <button type="button" class="btn danger" id="btnRecOral" onclick="toggleRecord('oral')">🎙️ Timed Rehearsal Record (<span data-zh="計(ㄐㄧˋ)時(ㄕˊ)錄(ㄌㄨˋ)音(ㄧㄣ)"></span>)</button>
-            <button type="button" class="btn success" id="btnPlayOral" onclick="playRecording('oral')" disabled>▶ Play My Speech (<span data-zh="回(ㄏㄨㄟˊ)放(ㄈㄤˋ)"></span>)</button>
+            <button type="button" class="btn danger" id="btnRecOral" onclick="toggleRecord('oral')">🎙️ Record Speech (<span data-zh="計(ㄐㄧˋ)時(ㄕˊ)錄(ㄌㄨˋ)音(ㄧㄣ)"></span>)</button>
+            <button type="button" class="btn sky" id="btnCompareOral" onclick="compareEarliestVsLatest('oral')" disabled>🆚 Compare Earliest vs. Latest (<span data-zh="比(ㄅㄧˇ)一(ㄧ)比(ㄅㄧˇ)"></span>)</button>
           </div>
-          <span class="badge" id="recStatusOral">Timer • 00:00</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="badge sky" id="takeCountOral">Takes: 0 / 5</span>
+            <span class="badge" id="recStatusOral">Timer • 00:00</span>
+          </div>
         </div>
-        <audio id="audioPlayerOral" class="hidden" controls style="width:100%; height:40px;"></audio>
+        <div class="cap-warning hidden" id="capWarnOral">
+          🔒 Full (5 / 5)! Please delete 1 old recording below before recording a new take. (<span data-zh="已(ㄧˇ)滿(ㄇㄢˇ)五(ㄨˇ)筆(ㄅㄧˇ)，請(ㄑㄧㄥˇ)先(ㄒㄧㄢ)刪(ㄕㄢ)除(ㄔㄨˊ)一(ㄧ)筆(ㄅㄧˇ)舊(ㄐㄧㄡˋ)錄(ㄌㄨˋ)音(ㄧㄣ)再(ㄗㄞˋ)錄(ㄌㄨˋ)！"></span>)
+        </div>
+        <div class="take-list" id="takeListOral"></div>
+        <audio id="audioPlayerOral" class="hidden"></audio>
       </div>
     </div>
   </section>
@@ -654,16 +666,14 @@
       <button type="button" class="btn sm" onclick="closeImportModal()">✕</button>
     </div>
     <p class="subtext" style="margin-bottom:10px;">
-      Stored <strong>ONLY in this iPad's localStorage</strong> — never uploaded to any server or public page. Choose Option A (upload <code>.json</code> pack) or Option B (paste text).
+      Stored <strong>ONLY in this iPad's localStorage</strong> — never uploaded to any server or public page.
     </p>
-
     <div style="background:var(--emerald-bg); border:1.5px solid var(--emerald-bd); border-radius:12px; padding:12px; margin-bottom:14px;">
       <strong>Option A — Upload JSON Pack (.json)</strong>
       <div style="margin-top:8px;">
         <input type="file" id="jsonFileInput" accept=".json,application/json" onchange="handleJsonFileUpload(event)">
       </div>
     </div>
-
     <div style="background:var(--bg); border:1.5px solid var(--border); border-radius:12px; padding:12px;">
       <strong>Option B — Paste Passage Text (1 sentence per line)</strong>
       <input id="importTitle" class="oral-input" style="margin-top:8px;" placeholder="Passage Title (e.g., Unit 5 Reading)">
@@ -683,7 +693,7 @@
       <h3 style="margin:0;">📄 Import Custom Oral Prompts (.json)</h3>
       <button type="button" class="btn sm" onclick="closeGuidelineModal()">✕</button>
     </div>
-    <p class="subtext" style="margin-bottom:10px;">Paste a JSON array of <code>{"q","guide","basic","desc"}</code> objects to load next semester's oral test guideline into localStorage.</p>
+    <p class="subtext" style="margin-bottom:10px;">Paste a JSON array of <code>{"q","guide","basic","desc"}</code> objects to load next semester's oral test guideline.</p>
     <textarea id="guidelineInput" class="import-box" placeholder='[{"q":"1. Topic","guide":"Question?","basic":"...","desc":"..."}]'></textarea>
     <div style="display:flex; justify-content:flex-end; gap:8px;">
       <button type="button" class="btn" onclick="closeGuidelineModal()">Cancel</button>
@@ -726,9 +736,10 @@
     });
   }
 
-  // ===== 2. Built-In Neutral Practice Passages & Private localStorage Pack =====
+  // ===== 2. Built-in Passages & Oral Prompts =====
   const STORAGE_PASSAGES_KEY = 'cola_private_passages_v1';
   const STORAGE_ORAL_KEY = 'cola_oral_draft_v1';
+  const MAX_TAKES_PER_SCOPE = 5;
 
   const BUILTIN_PASSAGES = [
     {
@@ -760,11 +771,11 @@
     },
     {
       id: 'demo_new_shoes',
-      title: 'Practice 3: Emma\'s New Shoes',
+      title: "Practice 3: Emma's New Shoes",
       source: 'Built-in Practice',
       isPrivate: false,
       sentences: [
-        'Emma\'s old shoes are dirty and too small.',
+        "Emma's old shoes are dirty and too small.",
         'She cannot wear those old shoes to the park anymore.',
         'Today she puts on her new white shoes.',
         'They are clean, light, and just right for running!'
@@ -776,62 +787,14 @@
     opening: 'Good morning, everyone!',
     closing: 'Thank you for listening!',
     prompts: [
-      {
-        q: '1. Name & Grade',
-        guide: 'What is your name? What grade are you in?',
-        basic: 'My name is Ben. I am in second grade.',
-        desc: 'My name is Ben, and I am a happy second-grade student.',
-        mode: 'desc'
-      },
-      {
-        q: '2. Describe Yourself',
-        guide: 'What do your eyes, nose, mouth, and hair look like?',
-        basic: 'I have short black hair and big eyes.',
-        desc: 'I have short straight black hair, two big brown eyes, a small nose, and a happy mouth.',
-        mode: 'desc'
-      },
-      {
-        q: '3. What You Are Wearing',
-        guide: 'What are you wearing? What color is it? Is it old or new? Is it dirty or clean?',
-        basic: 'I am wearing a blue shirt and black pants.',
-        desc: 'Today I am wearing a new blue T-shirt and clean black pants, but my old shoes are a little dirty.',
-        mode: 'desc'
-      },
-      {
-        q: '4. Birthday & Age',
-        guide: 'When is your birthday? How old are you?',
-        basic: 'I am eight years old. My birthday is on May 5th.',
-        desc: 'I am eight years old, and my birthday is on May 5th.',
-        mode: 'desc'
-      },
-      {
-        q: '5. Favorite Month & Why',
-        guide: 'What month do you like? Why do you like it?',
-        basic: 'I like December because of Christmas.',
-        desc: 'My favorite month is December because I love Christmas and cool winter holidays.',
-        mode: 'desc'
-      },
-      {
-        q: '6. Feelings & What You Do',
-        guide: 'Describe how you feel. What do you do when you feel sad, happy, angry, etc.?',
-        basic: 'When I feel bored, I read a book.',
-        desc: 'When I feel tired, I go to bed early, and when I feel bored, I read a fun book.',
-        mode: 'desc'
-      },
-      {
-        q: '7. A Day at School',
-        guide: 'How do you feel? What can you do? What do you want to do?',
-        basic: 'At school I am happy. I can play ball.',
-        desc: 'At school I feel excited because I can run on the playground and I want to play with my friends.',
-        mode: 'desc'
-      },
-      {
-        q: '8. Weather, Season & Activities',
-        guide: 'How\'s the weather? What season is it? What can you do?',
-        basic: 'It is winter. It is cold. I can wear a jacket.',
-        desc: 'Right now it is winter and the weather is cold and windy, so I can put on my warm jacket and drink hot soup.',
-        mode: 'desc'
-      }
+      { q: '1. Name & Grade', guide: 'What is your name? What grade are you in?', basic: 'My name is Ben. I am in second grade.', desc: 'My name is Ben, and I am a happy second-grade student.', mode: 'desc' },
+      { q: '2. Describe Yourself', guide: 'What do your eyes, nose, mouth, and hair look like?', basic: 'I have short black hair and big eyes.', desc: 'I have short straight black hair, two big brown eyes, a small nose, and a happy mouth.', mode: 'desc' },
+      { q: '3. What You Are Wearing', guide: 'What are you wearing? What color is it? Is it old or new? Is it dirty or clean?', basic: 'I am wearing a blue shirt and black pants.', desc: 'Today I am wearing a new blue T-shirt and clean black pants, but my old shoes are a little dirty.', mode: 'desc' },
+      { q: '4. Birthday & Age', guide: 'When is your birthday? How old are you?', basic: 'I am eight years old. My birthday is on May 5th.', desc: 'I am eight years old, and my birthday is on May 5th.', mode: 'desc' },
+      { q: '5. Favorite Month & Why', guide: 'What month do you like? Why do you like it?', basic: 'I like December because of Christmas.', desc: 'My favorite month is December because I love Christmas and cool winter holidays.', mode: 'desc' },
+      { q: '6. Feelings & What You Do', guide: 'Describe how you feel. What do you do when you feel sad, happy, angry, etc.?', basic: 'When I feel bored, I read a book.', desc: 'When I feel tired, I go to bed early, and when I feel bored, I read a fun book.', mode: 'desc' },
+      { q: '7. A Day at School', guide: 'How do you feel? What can you do? What do you want to do?', basic: 'At school I am happy. I can play ball.', desc: 'At school I feel excited because I can run on the playground and I want to play with my friends.', mode: 'desc' },
+      { q: '8. Weather, Season & Activities', guide: "How's the weather? What season is it? What can you do?", basic: 'It is winter. It is cold. I can wear a jacket.', desc: 'Right now it is winter and the weather is cold and windy, so I can put on my warm jacket and drink hot soup.', mode: 'desc' }
     ]
   };
 
@@ -840,58 +803,278 @@
   let speechMode = 'full';
 
   function safeLoadJson(key, fallback) {
-    try {
-      const raw = window.localStorage.getItem(key);
-      if (!raw) return fallback;
-      return JSON.parse(raw);
-    } catch (e) {
-      return fallback;
-    }
+    try { const raw = window.localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
   }
   function safeSaveJson(key, value) {
-    try {
-      window.localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {}
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function getAllPassages() { return [...privatePassages, ...BUILTIN_PASSAGES]; }
+
+  // ===== 3. Persistent IndexedDB Multi-Recording Store (Max 5 per Scope) =====
+  const REC_DB_NAME = 'cola_recordings_db_v1';
+  const REC_STORE_NAME = 'takes';
+  let recDbPromise = null;
+  let memoryFallbackTakes = []; // Fallback if IndexedDB is unavailable in restricted sandbox
+
+  function openRecDb() {
+    if (recDbPromise) return recDbPromise;
+    recDbPromise = new Promise((resolve) => {
+      if (!window.indexedDB || window.location.protocol === 'file:') { resolve(null); return; }
+      let settled = false;
+      const done = (val) => { if (!settled) { settled = true; resolve(val); } };
+      setTimeout(() => done(null), 500);
+      try {
+        const req = window.indexedDB.open(REC_DB_NAME, 1);
+        req.onupgradeneeded = (ev) => {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains(REC_STORE_NAME)) {
+            const store = db.createObjectStore(REC_STORE_NAME, { keyPath: 'id' });
+            store.createIndex('scopeKey', 'scopeKey', { unique: false });
+          }
+        };
+        req.onsuccess = () => done(req.result);
+        req.onerror = () => done(null);
+        req.onblocked = () => done(null);
+      } catch (e) {
+        done(null);
+      }
+    });
+    return recDbPromise;
   }
 
-  function getAllPassages() {
-    return [...privatePassages, ...BUILTIN_PASSAGES];
+  async function dbGetTakesByScope(scopeKey) {
+    const db = await openRecDb();
+    if (!db) return memoryFallbackTakes.filter(t => t.scopeKey === scopeKey).sort((a, b) => a.createdAt - b.createdAt);
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(REC_STORE_NAME, 'readonly');
+        const idx = tx.objectStore(REC_STORE_NAME).index('scopeKey');
+        const req = idx.getAll(scopeKey);
+        req.onsuccess = () => resolve((req.result || []).sort((a, b) => a.createdAt - b.createdAt));
+        req.onerror = () => resolve([]);
+      } catch (e) { resolve([]); }
+    });
   }
 
-  // ===== 3. iPad-Safari-Safe TTS Engine =====
-  let currentAccent = 'en-US';
-  let currentSpeed = 0.85;
-  let echoOn = true;
-  let selectedVoiceURI = '';
-  let playbackToken = 0;
-  let activeTimers = [];
-
-  function clearAllTimers() {
-    activeTimers.forEach(id => clearTimeout(id));
-    activeTimers = [];
+  async function dbPutTake(takeObj) {
+    const db = await openRecDb();
+    if (!db) {
+      memoryFallbackTakes = memoryFallbackTakes.filter(t => t.id !== takeObj.id);
+      memoryFallbackTakes.push(takeObj);
+      return true;
+    }
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(REC_STORE_NAME, 'readwrite');
+        tx.objectStore(REC_STORE_NAME).put(takeObj);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (e) { resolve(false); }
+    });
   }
 
-  function scheduleTimer(fn, ms) {
-    const id = setTimeout(fn, ms);
-    activeTimers.push(id);
-    return id;
+  async function dbDeleteTake(id) {
+    const db = await openRecDb();
+    if (!db) {
+      memoryFallbackTakes = memoryFallbackTakes.filter(t => t.id !== id);
+      return true;
+    }
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(REC_STORE_NAME, 'readwrite');
+        tx.objectStore(REC_STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (e) { resolve(false); }
+    });
   }
 
+  function getScopeKey(kind) {
+    if (kind === 'oral') return 'oral::speech';
+    return 'read::' + getCurrentPassage().id;
+  }
+
+  function formatTakeTime(ts) {
+    const d = new Date(ts);
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mi = String(d.getMinutes()).padStart(2, '0');
+    return `${mm}/${dd} ${hh}:${mi}`;
+  }
+  function formatDuration(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  // Track rendered takes per kind so playback/updates work cleanly
+  const cachedTakes = { read: [], oral: [] };
+  const activeAudioUrls = { read: null, oral: null };
+
+  async function refreshTakesUI(kind) {
+    const scopeKey = getScopeKey(kind);
+    const takes = await dbGetTakesByScope(scopeKey);
+    cachedTakes[kind] = takes;
+
+    const isRead = kind === 'read';
+    const countEl = document.getElementById(isRead ? 'takeCountRead' : 'takeCountOral');
+    const recBtn = document.getElementById(isRead ? 'btnRecRead' : 'btnRecOral');
+    const cmpBtn = document.getElementById(isRead ? 'btnCompareRead' : 'btnCompareOral');
+    const warnEl = document.getElementById(isRead ? 'capWarnRead' : 'capWarnOral');
+    const listEl = document.getElementById(isRead ? 'takeListRead' : 'takeListOral');
+    const isFull = takes.length >= MAX_TAKES_PER_SCOPE;
+    const isRecordingNow = recControllers[kind].active;
+
+    countEl.textContent = `Takes: ${takes.length} / ${MAX_TAKES_PER_SCOPE}`;
+    countEl.className = 'badge ' + (isFull ? 'rose' : 'sky');
+    warnEl.classList.toggle('hidden', !isFull);
+    recBtn.disabled = isFull && !isRecordingNow;
+    cmpBtn.disabled = takes.length < 2 || isRecordingNow;
+
+    if (!takes.length) {
+      listEl.innerHTML = `<div class="empty-takes">🎙️ No recordings saved yet. Record up to ${MAX_TAKES_PER_SCOPE} takes here to hear your progress! (${zhuyinHtml('還(ㄏㄞˊ)沒(ㄇㄟˊ)有(ㄧㄡˇ)錄(ㄌㄨˋ)音(ㄧㄣ)，快(ㄎㄨㄞˋ)來(ㄌㄞˊ)錄(ㄌㄨˋ)第(ㄉㄧˋ)一(ㄧ)筆(ㄅㄧˇ)吧(ㄅㄚ˙)！')})</div>`;
+      return;
+    }
+
+    listEl.innerHTML = takes.map((t, idx) => {
+      const labelTag = idx === 0 && takes.length >= 2
+        ? `<span class="badge amber">Earliest (${zhuyinHtml('最(ㄗㄨㄟˋ)早(ㄗㄠˇ)')})</span>`
+        : (idx === takes.length - 1 && takes.length >= 2 ? `<span class="badge emerald">Latest (${zhuyinHtml('最(ㄗㄨㄟˋ)新(ㄒㄧㄣ)')})</span>` : '');
+      const starsHtml = [1, 2, 3].map(n =>
+        `<button type="button" class="star-btn ${(t.stars || 0) >= n ? 'lit' : ''}" onclick="setTakeStars('${kind}', '${t.id}', ${n})" aria-label="Rate ${n} stars">⭐</button>`
+      ).join('');
+      return `
+        <div class="take-card" id="take-card-${t.id}">
+          <div class="row-between">
+            <div class="take-meta">
+              <span class="badge indigo">Take #${t.takeNum || (idx + 1)}</span>
+              ${labelTag}
+              <span>📅 ${formatTakeTime(t.createdAt)}</span>
+              <span>⏱️ ${formatDuration(t.durationSec)}</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn sm success" onclick="playTakeById('${kind}', '${t.id}')">▶ Play (${zhuyinHtml('播(ㄅㄛ)放(ㄈㄤˋ)')})</button>
+              <button type="button" class="btn sm danger" onclick="deleteTakeById('${kind}', '${t.id}')">🗑️ Delete (${zhuyinHtml('刪(ㄕㄢ)除(ㄔㄨˊ)')})</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="star-group" title="Self-Rating (1-3 Stars)">${starsHtml}</div>
+            <input class="note-input" placeholder="Add a short note (e.g., Clear voice! Watch 'th')..." value="${escapeAttr(t.note || '')}" onchange="setTakeNote('${kind}', '${t.id}', this.value)" aria-label="Recording Note">
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function saveNewTakeRecord(kind, blob, durationSec, mimeType) {
+    const scopeKey = getScopeKey(kind);
+    const existing = await dbGetTakesByScope(scopeKey);
+    if (existing.length >= MAX_TAKES_PER_SCOPE) {
+      showToast('🔒 Full (5 / 5)! Delete 1 old take first.');
+      await refreshTakesUI(kind);
+      return null;
+    }
+    const maxNum = existing.reduce((m, t) => Math.max(m, t.takeNum || 0), 0);
+    const takeObj = {
+      id: `${kind}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      scopeKey,
+      takeNum: maxNum + 1,
+      createdAt: Date.now(),
+      durationSec: Math.max(1, durationSec || 1),
+      mimeType: mimeType || 'audio/mp4',
+      blob,
+      stars: 0,
+      note: ''
+    };
+    await dbPutTake(takeObj);
+    await refreshTakesUI(kind);
+    return takeObj;
+  }
+
+  async function setTakeStars(kind, id, stars) {
+    const t = cachedTakes[kind].find(x => x.id === id);
+    if (!t) return;
+    t.stars = (t.stars === stars) ? 0 : stars;
+    await dbPutTake(t);
+    await refreshTakesUI(kind);
+  }
+
+  async function setTakeNote(kind, id, note) {
+    const t = cachedTakes[kind].find(x => x.id === id);
+    if (!t) return;
+    t.note = String(note || '').trim();
+    await dbPutTake(t);
+    showToast('💾 Note saved!');
+  }
+
+  async function deleteTakeById(kind, id) {
+    stopRecordingPlayback();
+    await dbDeleteTake(id);
+    await refreshTakesUI(kind);
+    showToast('🗑️ Deleted recording.');
+  }
+
+  function stopRecordingPlayback() {
+    ['read', 'oral'].forEach(k => {
+      const a = document.getElementById(k === 'read' ? 'audioPlayerRead' : 'audioPlayerOral');
+      if (a) { a.pause(); a.onended = null; }
+    });
+    document.querySelectorAll('.take-card.playing').forEach(el => el.classList.remove('playing'));
+  }
+
+  function playTakeById(kind, id, onDone) {
+    const t = cachedTakes[kind].find(x => x.id === id);
+    if (!t || !t.blob) { showToast('Audio clip unavailable.'); if (onDone) onDone(); return; }
+    stopAllAudioAndTimers();
+    const audioEl = document.getElementById(kind === 'read' ? 'audioPlayerRead' : 'audioPlayerOral');
+    if (activeAudioUrls[kind]) URL.revokeObjectURL(activeAudioUrls[kind]);
+    activeAudioUrls[kind] = URL.createObjectURL(t.blob);
+    audioEl.src = activeAudioUrls[kind];
+    const cardEl = document.getElementById('take-card-' + id);
+    if (cardEl) cardEl.classList.add('playing');
+    audioEl.onended = () => {
+      if (cardEl) cardEl.classList.remove('playing');
+      if (onDone) onDone();
+    };
+    audioEl.play().catch(() => {
+      if (cardEl) cardEl.classList.remove('playing');
+      showToast('Tap Play again to hear recording.');
+    });
+  }
+
+  function compareEarliestVsLatest(kind) {
+    const takes = cachedTakes[kind];
+    if (takes.length < 2) { showToast('Record at least 2 takes to compare!'); return; }
+    const earliest = takes[0];
+    const latest = takes[takes.length - 1];
+    showToast(`🆚 Playing Earliest (Take #${earliest.takeNum}) first...`);
+    playTakeById(kind, earliest.id, () => {
+      const myTok = playbackToken;
+      showToast(`✨ Now playing Latest (Take #${latest.takeNum}) — hear your progress!`);
+      scheduleTimer(() => {
+        if (myTok === playbackToken) playTakeById(kind, latest.id);
+      }, 900);
+    });
+  }
+
+  // ===== 4. iPad-Safari-Safe TTS Engine =====
+  let currentAccent = 'en-US', currentSpeed = 0.85, echoOn = true, selectedVoiceURI = '';
+  let playbackToken = 0, activeTimers = [];
+
+  function clearAllTimers() { activeTimers.forEach(id => clearTimeout(id)); activeTimers = []; }
+  function scheduleTimer(fn, ms) { const id = setTimeout(fn, ms); activeTimers.push(id); return id; }
   function stopAllAudioAndTimers() {
     playbackToken++;
     clearAllTimers();
-    if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-    }
+    stopRecordingPlayback();
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
     const eb = document.getElementById('echoBanner');
     if (eb) eb.classList.remove('active');
     document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
   }
-
   function sanitizeForTts(text) {
     return String(text || '').replace(/\b(?!T-shirt\b|t-shirt\b|jack-o-lantern\b)([A-Za-z]+)-([A-Za-z]+)\b/g, '$1 $2');
   }
-
   function populateVoices() {
     const sel = document.getElementById('voiceSelect');
     if (!sel || !window.speechSynthesis) return;
@@ -901,36 +1084,24 @@
     ).join('');
     if (selectedVoiceURI) sel.value = selectedVoiceURI;
   }
-
   function getPreferredVoice() {
     if (!window.speechSynthesis) return null;
     const voices = window.speechSynthesis.getVoices() || [];
-    if (selectedVoiceURI) {
-      const exact = voices.find(v => v.voiceURI === selectedVoiceURI);
-      if (exact) return exact;
-    }
+    if (selectedVoiceURI) { const ex = voices.find(v => v.voiceURI === selectedVoiceURI); if (ex) return ex; }
     const prefix = currentAccent.toLowerCase();
     return voices.find(v => (v.lang || '').toLowerCase() === prefix) ||
-           voices.find(v => (v.lang || '').toLowerCase().startsWith(prefix.slice(0, 2))) ||
-           null;
+           voices.find(v => (v.lang || '').toLowerCase().startsWith(prefix.slice(0, 2))) || null;
   }
-
   function speakText(text, onDone) {
-    if (!window.speechSynthesis) {
-      showToast('Audio not supported in this browser.');
-      if (onDone) onDone();
-      return;
-    }
+    if (!window.speechSynthesis) { showToast('Audio not supported.'); if (onDone) onDone(); return; }
     const wasBusy = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
     stopAllAudioAndTimers();
     const myTok = playbackToken;
     const startNow = () => {
       if (myTok !== playbackToken) return;
       const u = new SpeechSynthesisUtterance(sanitizeForTts(text));
-      u.lang = currentAccent;
-      u.rate = currentSpeed;
-      const v = getPreferredVoice();
-      if (v) u.voice = v;
+      u.lang = currentAccent; u.rate = currentSpeed;
+      const v = getPreferredVoice(); if (v) u.voice = v;
       window._activeUtterance = u;
       u.onend = () => { if (myTok === playbackToken && onDone) onDone(); };
       u.onerror = () => { if (myTok === playbackToken && onDone) onDone(); };
@@ -938,86 +1109,61 @@
     };
     if (wasBusy) scheduleTimer(startNow, 60); else startNow();
   }
-
   function runEchoPause(myTok, onComplete) {
     const eb = document.getElementById('echoBanner');
     let sec = 3;
-    if (eb) {
-      eb.textContent = `🎧 Echo Pause (${sec}s) — Repeat aloud now!`;
-      eb.classList.add('active');
-    }
+    if (eb) { eb.textContent = `🎧 Echo Pause (${sec}s) — Repeat aloud now!`; eb.classList.add('active'); }
     function tick() {
       if (myTok !== playbackToken) return;
       sec--;
-      if (sec <= 0) {
-        if (eb) eb.classList.remove('active');
-        if (onComplete) onComplete();
-      } else {
-        if (eb) eb.textContent = `🎧 Echo Pause (${sec}s) — Repeat aloud now!`;
-        scheduleTimer(tick, 1000);
-      }
+      if (sec <= 0) { if (eb) eb.classList.remove('active'); if (onComplete) onComplete(); }
+      else { if (eb) eb.textContent = `🎧 Echo Pause (${sec}s) — Repeat aloud now!`; scheduleTimer(tick, 1000); }
     }
     scheduleTimer(tick, 1000);
   }
-
   function setAccent(a) {
-    currentAccent = a;
-    selectedVoiceURI = '';
-    const sel = document.getElementById('voiceSelect');
-    if (sel) sel.value = '';
+    currentAccent = a; selectedVoiceURI = '';
+    const sel = document.getElementById('voiceSelect'); if (sel) sel.value = '';
     document.getElementById('acc-us').classList.toggle('active', a === 'en-US');
     document.getElementById('acc-uk').classList.toggle('active', a === 'en-GB');
     stopAllAudioAndTimers();
   }
-
   function setSpeed(s) {
     currentSpeed = s;
     ['07', '085', '10'].forEach(k => document.getElementById('spd-' + k).classList.remove('active'));
     document.getElementById('spd-' + (s === 0.7 ? '07' : s === 0.85 ? '085' : '10')).classList.add('active');
     stopAllAudioAndTimers();
   }
-
   function toggleEcho() {
     echoOn = !echoOn;
     const b = document.getElementById('btn-echo');
     b.classList.toggle('active', echoOn);
     b.innerHTML = `🔁 Echo Pause 3s (${zhuyinHtml('停(ㄊㄧㄥˊ)頓(ㄉㄨㄣˋ)三(ㄙㄢ)秒(ㄇㄧㄠˇ)')}): ${echoOn ? 'ON' : 'OFF'}`;
   }
+  function onVoiceChange() { const sel = document.getElementById('voiceSelect'); selectedVoiceURI = sel ? sel.value : ''; }
 
-  function onVoiceChange() {
-    const sel = document.getElementById('voiceSelect');
-    selectedVoiceURI = sel ? sel.value : '';
-  }
-
-  // ===== 4. Tab Switching =====
+  // ===== 5. Tab Switching & Read-Aloud =====
   function switchTab(t) {
     stopAllAudioAndTimers();
     document.getElementById('panel-readaloud').classList.toggle('hidden', t !== 'readaloud');
     document.getElementById('panel-oralbuilder').classList.toggle('hidden', t !== 'oralbuilder');
     document.getElementById('tab-readaloud').classList.toggle('active', t === 'readaloud');
     document.getElementById('tab-oralbuilder').classList.toggle('active', t === 'oralbuilder');
+    refreshTakesUI(t === 'oralbuilder' ? 'oral' : 'read');
   }
 
-  // ===== 5. Tab 1: Read-Aloud Studio =====
   function populatePassageSelector(selectId) {
     const sel = document.getElementById('passageSelect');
     const all = getAllPassages();
-    sel.innerHTML = all.map(p =>
-      `<option value="${p.id}">${p.isPrivate ? '🔒 ' : ''}${p.title}</option>`
-    ).join('');
-    if (selectId && all.some(p => p.id === selectId)) {
-      sel.value = selectId;
-    } else if (all.length) {
-      sel.value = all[0].id;
-    }
+    sel.innerHTML = all.map(p => `<option value="${p.id}">${p.isPrivate ? '🔒 ' : ''}${p.title}</option>`).join('');
+    if (selectId && all.some(p => p.id === selectId)) sel.value = selectId;
+    else if (all.length) sel.value = all[0].id;
     renderPassage();
   }
-
   function getCurrentPassage() {
     const id = document.getElementById('passageSelect').value;
     return getAllPassages().find(p => p.id === id) || BUILTIN_PASSAGES[0];
   }
-
   function renderPassage() {
     stopAllAudioAndTimers();
     const p = getCurrentPassage();
@@ -1025,35 +1171,24 @@
     badge.textContent = p.isPrivate ? '🔒 Local iPad Only' : 'Built-in Practice';
     badge.className = 'badge ' + (p.isPrivate ? 'amber' : 'sky');
     document.getElementById('btnDeletePrivate').classList.toggle('hidden', !p.isPrivate);
-
     document.getElementById('sentenceList').innerHTML = p.sentences.map((s, i) => `
       <div class="sentence-item" id="sent-${i}" onclick="playSingleSentence(${i})">
         <div class="sentence-text"><span class="num-badge">${i + 1}</span>${escapeHtml(s)}</div>
         <button type="button" class="btn sm primary" aria-label="Play sentence ${i + 1}">🔊</button>
-      </div>
-    `).join('');
+      </div>`).join('');
+    refreshTakesUI('read');
   }
-
   function playSingleSentence(idx) {
-    const p = getCurrentPassage();
-    const text = p.sentences[idx];
+    const text = getCurrentPassage().sentences[idx];
     if (!text) return;
     speakText(text, () => {
       const myTok = playbackToken;
-      if (echoOn) {
-        runEchoPause(myTok, () => {
-          const el = document.getElementById('sent-' + idx);
-          if (el) el.classList.remove('speaking');
-        });
-      } else {
-        const el = document.getElementById('sent-' + idx);
-        if (el) el.classList.remove('speaking');
-      }
+      if (echoOn) runEchoPause(myTok, () => { const el = document.getElementById('sent-' + idx); if (el) el.classList.remove('speaking'); });
+      else { const el = document.getElementById('sent-' + idx); if (el) el.classList.remove('speaking'); }
     });
     const el = document.getElementById('sent-' + idx);
     if (el) el.classList.add('speaking');
   }
-
   function playFullPassage() {
     const p = getCurrentPassage();
     stopAllAudioAndTimers();
@@ -1063,20 +1198,14 @@
       document.querySelectorAll('.sentence-item.speaking').forEach(el => el.classList.remove('speaking'));
       const el = document.getElementById('sent-' + idx);
       if (el) { el.classList.add('speaking'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-
       const u = new SpeechSynthesisUtterance(sanitizeForTts(p.sentences[idx]));
-      u.lang = currentAccent;
-      u.rate = currentSpeed;
-      const v = getPreferredVoice();
-      if (v) u.voice = v;
+      u.lang = currentAccent; u.rate = currentSpeed;
+      const v = getPreferredVoice(); if (v) u.voice = v;
       window._activeUtterance = u;
       u.onend = () => {
         if (myTok !== playbackToken) return;
-        if (echoOn) {
-          runEchoPause(myTok, () => step(idx + 1));
-        } else {
-          scheduleTimer(() => step(idx + 1), 350);
-        }
+        if (echoOn) runEchoPause(myTok, () => step(idx + 1));
+        else scheduleTimer(() => step(idx + 1), 350);
       };
       u.onerror = () => { if (myTok === playbackToken) step(idx + 1); };
       if (window.speechSynthesis) window.speechSynthesis.speak(u);
@@ -1084,24 +1213,15 @@
     step(0);
   }
 
-  // Private Passage Import / Delete
   function openImportModal() { document.getElementById('importModal').classList.add('open'); }
   function closeImportModal() { document.getElementById('importModal').classList.remove('open'); }
-
   function importPassagesArray(arr) {
-    let added = 0;
-    let firstId = '';
+    let added = 0, firstId = '';
     arr.forEach(item => {
       if (!item || !item.title || !Array.isArray(item.sentences) || !item.sentences.length) return;
       const id = item.id ? ('priv_' + item.id) : ('priv_' + Date.now() + '_' + added);
       privatePassages = privatePassages.filter(p => p.id !== id);
-      privatePassages.push({
-        id,
-        title: String(item.title),
-        source: 'Local iPad Only',
-        isPrivate: true,
-        sentences: item.sentences.map(s => String(s).trim()).filter(Boolean)
-      });
+      privatePassages.push({ id, title: String(item.title), source: 'Local iPad Only', isPrivate: true, sentences: item.sentences.map(s => String(s).trim()).filter(Boolean) });
       if (!firstId) firstId = id;
       added++;
     });
@@ -1110,28 +1230,20 @@
       populatePassageSelector(firstId);
       closeImportModal();
       showToast(`✅ Loaded ${added} private passage(s) into iPad localStorage!`);
-    } else {
-      showToast('⚠️ No valid passages found in file.');
-    }
+    } else showToast('⚠️ No valid passages found.');
   }
-
   function handleJsonFileUpload(ev) {
-    const file = ev.target.files && ev.target.files[0];
-    if (!file) return;
+    const file = ev.target.files && ev.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result || ''));
-        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.passages) ? parsed.passages : []);
-        importPassagesArray(list);
-      } catch (e) {
-        showToast('⚠️ Invalid JSON file.');
-      }
+        importPassagesArray(Array.isArray(parsed) ? parsed : (Array.isArray(parsed.passages) ? parsed.passages : []));
+      } catch (e) { showToast('⚠️ Invalid JSON file.'); }
       ev.target.value = '';
     };
     reader.readAsText(file);
   }
-
   function savePastedPassage() {
     const title = (document.getElementById('importTitle').value || '').trim() || 'My Private Reading';
     const lines = (document.getElementById('importText').value || '').split('\n').map(x => x.trim()).filter(Boolean);
@@ -1140,42 +1252,41 @@
     document.getElementById('importTitle').value = '';
     document.getElementById('importText').value = '';
   }
-
   function deleteCurrentPrivatePassage() {
-    const p = getCurrentPassage();
-    if (!p.isPrivate) return;
+    const p = getCurrentPassage(); if (!p.isPrivate) return;
     privatePassages = privatePassages.filter(x => x.id !== p.id);
     safeSaveJson(STORAGE_PASSAGES_KEY, privatePassages);
     populatePassageSelector();
-    showToast('🗑️ Removed local passage from this iPad.');
+    showToast('🗑️ Removed local passage.');
   }
 
-  // ===== 6. Real Browser MediaRecorder (with Safe Fallback) =====
+  // ===== 6. Real Browser MediaRecorder (Saves to IndexedDB, Hard Cap 5) =====
   const recControllers = {
-    read: { active: false, recorder: null, chunks: [], url: null, sec: 0, timer: null },
-    oral: { active: false, recorder: null, chunks: [], url: null, sec: 0, timer: null }
+    read: { active: false, recorder: null, chunks: [], sec: 0, timer: null },
+    oral: { active: false, recorder: null, chunks: [], sec: 0, timer: null }
   };
-
   function pickRecorderMime() {
     if (typeof MediaRecorder === 'undefined') return '';
-    const candidates = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
-    return candidates.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+    return ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
   }
-
   async function toggleRecord(kind) {
     const st = recControllers[kind];
-    const btn = document.getElementById(kind === 'read' ? 'btnRecRead' : 'btnRecOral');
-    const playBtn = document.getElementById(kind === 'read' ? 'btnPlayRead' : 'btnPlayOral');
-    const badge = document.getElementById(kind === 'read' ? 'recStatusRead' : 'recStatusOral');
-    const audioEl = document.getElementById(kind === 'read' ? 'audioPlayerRead' : 'audioPlayerOral');
+    const isRead = kind === 'read';
+    const btn = document.getElementById(isRead ? 'btnRecRead' : 'btnRecOral');
+    const badge = document.getElementById(isRead ? 'recStatusRead' : 'recStatusOral');
 
     if (st.active) {
       st.active = false;
       clearInterval(st.timer);
-      if (st.recorder && st.recorder.state !== 'inactive') {
-        try { st.recorder.stop(); } catch (e) {}
-      }
-      btn.innerHTML = `🎙️ Record Again (${zhuyinHtml('重(ㄔㄨㄥˊ)錄(ㄌㄨˋ)')})`;
+      if (st.recorder && st.recorder.state !== 'inactive') { try { st.recorder.stop(); } catch (e) {} }
+      btn.innerHTML = isRead
+        ? `🎙️ Record New Take (${zhuyinHtml('錄(ㄌㄨˋ)新(ㄒㄧㄣ)版(ㄅㄢˇ)本(ㄅㄣˇ)')})`
+        : `🎙️ Record Speech (${zhuyinHtml('計(ㄐㄧˋ)時(ㄕˊ)錄(ㄌㄨˋ)音(ㄧㄣ)')})`;
+      return;
+    }
+
+    if (cachedTakes[kind].length >= MAX_TAKES_PER_SCOPE) {
+      showToast('🔒 Full (5 / 5)! Please delete 1 old take first.');
       return;
     }
 
@@ -1189,22 +1300,16 @@
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mime = pickRecorderMime();
       const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-      st.recorder = rec;
-      st.chunks = [];
-      st.sec = 0;
-      st.active = true;
+      st.recorder = rec; st.chunks = []; st.sec = 0; st.active = true;
 
       rec.ondataavailable = e => { if (e.data && e.data.size > 0) st.chunks.push(e.data); };
-      rec.onstop = () => {
+      rec.onstop = async () => {
         stream.getTracks().forEach(t => t.stop());
-        if (st.url) URL.revokeObjectURL(st.url);
-        const blob = new Blob(st.chunks, { type: rec.mimeType || 'audio/mp4' });
-        st.url = URL.createObjectURL(blob);
-        audioEl.src = st.url;
-        audioEl.classList.remove('hidden');
-        playBtn.disabled = false;
-        badge.textContent = '✅ Recorded • 00:' + String(st.sec).padStart(2, '0');
-        showToast('✅ Recording ready! Tap Play to self-listen.');
+        const recMime = rec.mimeType || 'audio/mp4';
+        const blob = new Blob(st.chunks, { type: recMime });
+        await saveNewTakeRecord(kind, blob, st.sec, recMime);
+        badge.textContent = `✅ Saved • ${formatDuration(st.sec)}`;
+        showToast('✅ Saved to this iPad! Compare your takes below.');
       };
 
       rec.start();
@@ -1212,22 +1317,14 @@
       badge.textContent = '🔴 Recording • 00:00';
       st.timer = setInterval(() => {
         st.sec++;
-        badge.textContent = '🔴 Recording • 00:' + String(st.sec).padStart(2, '0');
+        badge.textContent = '🔴 Recording • ' + formatDuration(st.sec);
       }, 1000);
     } catch (err) {
-      showToast('⚠️ Mic permission denied. Please allow Microphone in Safari settings.');
+      showToast('⚠️ Mic permission denied. Allow Microphone in Safari settings.');
     }
   }
 
-  function playRecording(kind) {
-    const audioEl = document.getElementById(kind === 'read' ? 'audioPlayerRead' : 'audioPlayerOral');
-    if (!audioEl || !audioEl.src) return;
-    stopAllAudioAndTimers();
-    audioEl.currentTime = 0;
-    audioEl.play().catch(() => {});
-  }
-
-  // ===== 7. Tab 2: Oral 8-Question Self-Introduction Builder =====
+  // ===== 7. Tab 2: Oral 8-Question Builder =====
   function renderOralBuilder() {
     document.getElementById('oralOpening').value = oralState.opening || '';
     document.getElementById('oralClosing').value = oralState.closing || '';
@@ -1244,104 +1341,68 @@
           </div>
           <div class="oral-q-guide">${escapeHtml(p.guide || '')}</div>
           <input class="oral-input" value="${escapeAttr(val)}" oninput="onOralPromptInput(${i}, this.value)" aria-label="${escapeAttr(p.q)}">
-        </div>
-      `;
+        </div>`;
     }).join('');
     renderAssembledSpeech();
   }
-
-  function setOralMode(i, m) {
-    oralState.prompts[i].mode = m;
-    safeSaveJson(STORAGE_ORAL_KEY, oralState);
-    renderOralBuilder();
-  }
-
+  function setOralMode(i, m) { oralState.prompts[i].mode = m; safeSaveJson(STORAGE_ORAL_KEY, oralState); renderOralBuilder(); }
   function onOralPromptInput(i, val) {
-    if (oralState.prompts[i].mode === 'basic') oralState.prompts[i].basic = val;
-    else oralState.prompts[i].desc = val;
-    safeSaveJson(STORAGE_ORAL_KEY, oralState);
-    renderAssembledSpeech();
+    if (oralState.prompts[i].mode === 'basic') oralState.prompts[i].basic = val; else oralState.prompts[i].desc = val;
+    safeSaveJson(STORAGE_ORAL_KEY, oralState); renderAssembledSpeech();
   }
-
   function onOralMetaInput() {
     oralState.opening = document.getElementById('oralOpening').value;
     oralState.closing = document.getElementById('oralClosing').value;
-    safeSaveJson(STORAGE_ORAL_KEY, oralState);
-    renderAssembledSpeech();
+    safeSaveJson(STORAGE_ORAL_KEY, oralState); renderAssembledSpeech();
   }
-
   function resetOralDraft() {
     oralState = JSON.parse(JSON.stringify(DEFAULT_ORAL_STATE));
-    safeSaveJson(STORAGE_ORAL_KEY, oralState);
-    renderOralBuilder();
-    showToast('↺ Reset to default 8-question speech draft.');
+    safeSaveJson(STORAGE_ORAL_KEY, oralState); renderOralBuilder();
+    showToast('↺ Reset to default 8-question draft.');
   }
-
   function setSpeechMode(m) {
     speechMode = m;
     document.getElementById('modeFullBtn').classList.toggle('active', m === 'full');
     document.getElementById('modeCueBtn').classList.toggle('active', m === 'cue');
     renderAssembledSpeech();
   }
-
   function getSpeechLines() {
     const lines = [];
     if ((oralState.opening || '').trim()) lines.push({ label: 'Open', text: oralState.opening.trim() });
-    oralState.prompts.forEach((p, idx) => {
-      const t = (p.mode === 'basic' ? p.basic : p.desc || '').trim();
-      if (t) lines.push({ label: 'Q' + (idx + 1), text: t });
-    });
+    oralState.prompts.forEach((p, idx) => { const t = (p.mode === 'basic' ? p.basic : p.desc || '').trim(); if (t) lines.push({ label: 'Q' + (idx + 1), text: t }); });
     if ((oralState.closing || '').trim()) lines.push({ label: 'Close', text: oralState.closing.trim() });
     return lines;
   }
-
   function renderAssembledSpeech() {
     const lines = getSpeechLines();
-    const box = document.getElementById('assembledSpeech');
-    box.innerHTML = lines.map((item, idx) => {
-      const display = speechMode === 'full'
-        ? escapeHtml(item.text)
-        : `<span class="badge indigo">${item.label}</span> ${escapeHtml(item.text.split(/\s+/).slice(0, 4).join(' '))} <em>...</em>`;
+    document.getElementById('assembledSpeech').innerHTML = lines.map((item, idx) => {
+      const display = speechMode === 'full' ? escapeHtml(item.text) : `<span class="badge indigo">${item.label}</span> ${escapeHtml(item.text.split(/\s+/).slice(0, 4).join(' '))} <em>...</em>`;
       return `<div class="speech-line" id="speech-line-${idx}" onclick="speakSpeechLine(${idx})">${display}</div>`;
     }).join('');
-
     const bodyText = oralState.prompts.map(p => (p.mode === 'basic' ? p.basic : p.desc || '').trim()).join(' ');
     const bodySentences = bodyText.split(/[.!?]+/).filter(x => x.trim().length > 2).length;
     const descCount = oralState.prompts.filter(p => p.mode === 'desc').length;
     const hasOpen = Boolean((oralState.opening || '').trim());
     const hasClose = Boolean((oralState.closing || '').trim());
-
     document.getElementById('chkCount').textContent = (bodySentences >= 8 ? '✅' : '⚠️') + ` Sentences: ${bodySentences} / 8+`;
     document.getElementById('chkOpen').innerHTML = `${hasOpen ? '✅' : '⚠️'} Polite Opening (${zhuyinHtml('禮(ㄌㄧˇ)貌(ㄇㄠˋ)開(ㄎㄞ)場(ㄔㄤˇ)')})`;
     document.getElementById('chkClose').innerHTML = `${hasClose ? '✅' : '⚠️'} Polite Closing (${zhuyinHtml('禮(ㄌㄧˇ)貌(ㄇㄠˋ)結(ㄐㄧㄝˊ)尾(ㄨㄟˇ)')})`;
     document.getElementById('chkVariety').textContent = `⭐ Descriptive Mode: ${descCount} / ${oralState.prompts.length}`;
   }
-
   function speakSpeechLine(idx) {
-    const lines = getSpeechLines();
-    if (!lines[idx]) return;
-    speakText(lines[idx].text, () => {
-      const el = document.getElementById('speech-line-' + idx);
-      if (el) el.classList.remove('speaking');
-    });
-    const el = document.getElementById('speech-line-' + idx);
-    if (el) el.classList.add('speaking');
+    const lines = getSpeechLines(); if (!lines[idx]) return;
+    speakText(lines[idx].text, () => { const el = document.getElementById('speech-line-' + idx); if (el) el.classList.remove('speaking'); });
+    const el = document.getElementById('speech-line-' + idx); if (el) el.classList.add('speaking');
   }
-
   function playFullSpeech() {
-    const lines = getSpeechLines();
-    stopAllAudioAndTimers();
-    const myTok = playbackToken;
+    const lines = getSpeechLines(); stopAllAudioAndTimers(); const myTok = playbackToken;
     function step(idx) {
       if (myTok !== playbackToken || idx >= lines.length) return;
       document.querySelectorAll('.speech-line.speaking').forEach(el => el.classList.remove('speaking'));
-      const el = document.getElementById('speech-line-' + idx);
-      if (el) el.classList.add('speaking');
+      const el = document.getElementById('speech-line-' + idx); if (el) el.classList.add('speaking');
       const u = new SpeechSynthesisUtterance(sanitizeForTts(lines[idx].text));
-      u.lang = currentAccent;
-      u.rate = currentSpeed;
-      const v = getPreferredVoice();
-      if (v) u.voice = v;
+      u.lang = currentAccent; u.rate = currentSpeed;
+      const v = getPreferredVoice(); if (v) u.voice = v;
       window._activeUtterance = u;
       u.onend = () => { if (myTok === playbackToken) scheduleTimer(() => step(idx + 1), 350); };
       u.onerror = () => { if (myTok === playbackToken) step(idx + 1); };
@@ -1349,57 +1410,35 @@
     }
     step(0);
   }
-
   function openGuidelineModal() { document.getElementById('guidelineModal').classList.add('open'); }
   function closeGuidelineModal() { document.getElementById('guidelineModal').classList.remove('open'); }
   function saveCustomGuideline() {
     try {
       const parsed = JSON.parse(document.getElementById('guidelineInput').value || '[]');
       if (!Array.isArray(parsed) || !parsed.length) throw new Error('empty');
-      oralState.prompts = parsed.map((p, i) => ({
-        q: String(p.q || `Prompt ${i + 1}`),
-        guide: String(p.guide || ''),
-        basic: String(p.basic || ''),
-        desc: String(p.desc || p.basic || ''),
-        mode: 'desc'
-      }));
-      safeSaveJson(STORAGE_ORAL_KEY, oralState);
-      renderOralBuilder();
-      closeGuidelineModal();
+      oralState.prompts = parsed.map((p, i) => ({ q: String(p.q || `Prompt ${i + 1}`), guide: String(p.guide || ''), basic: String(p.basic || ''), desc: String(p.desc || p.basic || ''), mode: 'desc' }));
+      safeSaveJson(STORAGE_ORAL_KEY, oralState); renderOralBuilder(); closeGuidelineModal();
       showToast(`✅ Loaded ${oralState.prompts.length} custom oral prompts!`);
-    } catch (e) {
-      showToast('⚠️ Please paste a valid JSON array.');
-    }
+    } catch (e) { showToast('⚠️ Please paste a valid JSON array.'); }
   }
 
-  // ===== Utilities & Init =====
-  function escapeHtml(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-  function escapeAttr(s) {
-    return escapeHtml(s).replace(/"/g, '&quot;');
-  }
+  function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
   }
 
-  function init() {
+  async function init() {
     applyAllZhuyin();
     privatePassages = safeLoadJson(STORAGE_PASSAGES_KEY, []);
     const savedOral = safeLoadJson(STORAGE_ORAL_KEY, null);
-    if (savedOral && Array.isArray(savedOral.prompts) && savedOral.prompts.length) {
-      oralState = savedOral;
-    }
+    if (savedOral && Array.isArray(savedOral.prompts) && savedOral.prompts.length) oralState = savedOral;
     populatePassageSelector();
     renderOralBuilder();
-    if (window.speechSynthesis) {
-      populateVoices();
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-    }
+    await refreshTakesUI('read');
+    await refreshTakesUI('oral');
+    if (window.speechSynthesis) { populateVoices(); window.speechSynthesis.onvoiceschanged = populateVoices; }
   }
   init();
 </script>
