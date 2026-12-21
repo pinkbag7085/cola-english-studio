@@ -6,140 +6,236 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Cola English">
-<title>Cola English Interactive Studio</title>
+<title>Cola English Studio — Unified Hub</title>
 <style>
+  :root {
+    --bg: #FDFBF7;
+    --surface: #FFFDF9;
+    --border: #E6DEC8;
+    --border-strong: #D4C8A8;
+    --text: #2B2D42;
+    --muted: #646B7D;
+    --indigo: #4F63D2;
+    --indigo-bg: #EEF1FD;
+    --indigo-bd: #C5CEFA;
+    --emerald: #2F8F6B;
+    --emerald-bg: #EAF8F2;
+    --emerald-bd: #B4E5D1;
+    --amber: #B77416;
+    --amber-bg: #FEF6E4;
+    --amber-bd: #F6DA9D;
+    --rose: #C24B65;
+    --rose-bg: #FDF0F3;
+    --rose-bd: #F5C2CE;
+    --sky: #2A7AB0;
+    --sky-bg: #EDF6FC;
+    --sky-bd: #BCE0F5;
+    --radius: 20px;
+  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
-    background: #f3f7fc;
-    color: #17253b;
-    padding: 20px 16px 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    padding: 20px 16px 48px;
   }
-  .wrap { max-width: 960px; margin: 0 auto; }
+
+  /* 3-Part Taiwan Vertical Zhuyin + Full Tone Marks */
+  .zy-unit { display: inline-flex; align-items: center; vertical-align: middle; margin-right: 1px; line-height: 1.1; }
+  .zy-han { font-size: 1em; line-height: 1.1; }
+  .zy-col { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; margin-left: 1px; line-height: 0.92; }
+  .zy-dot { font-size: 0.52em; line-height: 0.72; margin-bottom: -1px; color: #4A5266; font-weight: 700; }
+  .zy-bpmf { writing-mode: vertical-rl; text-orientation: upright; font-size: 0.48em; letter-spacing: -0.06em; line-height: 0.96; color: #4A5266; font-weight: 700; }
+  .zy-tone { font-size: 0.56em; line-height: 1; margin-left: -1px; align-self: center; color: #4A5266; font-weight: 800; }
+
+  .wrap { max-width: 980px; margin: 0 auto; }
   .hero {
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
-    color: #fff;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
     border-radius: 22px;
-    padding: 24px 24px;
+    padding: 22px 24px;
     margin-bottom: 20px;
-    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.22);
+    box-shadow: 0 6px 20px rgba(43, 45, 66, 0.05);
   }
-  .hero h1 { margin: 0 0 6px; font-size: 24px; }
-  .hero p { margin: 0; font-size: 15px; opacity: 0.92; }
+  .hero h1 { margin: 0 0 6px; font-size: 25px; font-weight: 900; }
+  .hero p { margin: 0; font-size: 15px; color: var(--muted); }
+
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
+  @media (max-width: 680px) {
+    .grid { grid-template-columns: 1fr; }
+  }
   .card {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
     text-decoration: none;
     color: inherit;
-    background: #fff;
-    border: 2px solid #d9e3f0;
-    border-radius: 20px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
     padding: 20px;
-    box-shadow: 0 6px 18px rgba(23, 37, 59, 0.06);
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    box-shadow: 0 4px 14px rgba(43, 45, 66, 0.04);
+    transition: transform 0.14s ease, border-color 0.15s ease;
   }
-  .card:active { transform: scale(0.98); border-color: #2563eb; }
-  .card.listening {
-    background: #fffdf9;
-    border-color: #e6dec8;
+  .card:hover { border-color: var(--indigo); transform: translateY(-2px); }
+  .card:active { transform: scale(0.98); }
+  .card.oral { border-color: var(--emerald-bd); background: #FAFDFB; }
+  .card.err { border-color: var(--rose-bd); background: #FFF9FA; }
+
+  .card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%; font-weight: 900; font-size: 14px;
+    background: var(--indigo-bg); border: 1.5px solid var(--indigo-bd); color: var(--indigo);
   }
-  .card.oral {
-    background: #fafdfb;
-    border-color: #b4e5d1;
-  }
+  .step-num.sky { background: var(--sky-bg); border-color: var(--sky-bd); color: var(--sky); }
+  .step-num.emerald { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald); }
+  .step-num.rose { background: var(--rose-bg); border-color: var(--rose-bd); color: var(--rose); }
+
   .badge {
-    display: inline-block;
-    background: #dbeafe;
-    color: #1d4ed8;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--text);
   }
-  .badge.listening {
-    background: #eef2ff;
-    color: #312e81;
-    border: 1px solid #818cf8;
-  }
-  .badge.oral {
-    background: #eaf8f2;
-    color: #2f8f6b;
-    border: 1px solid #6ec7a4;
-  }
-  .card h2 { margin: 0 0 8px; font-size: 20px; }
-  .card p { margin: 0 0 14px; font-size: 14px; color: #52637a; line-height: 1.5; }
+  .badge.indigo { background: var(--indigo-bg); border-color: var(--indigo-bd); color: var(--indigo); }
+  .badge.sky { background: var(--sky-bg); border-color: var(--sky-bd); color: var(--sky); }
+  .badge.emerald { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald); }
+  .badge.rose { background: var(--rose-bg); border-color: var(--rose-bd); color: var(--rose); }
+
+  .card h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+  .card p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.65; }
+
   .cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 8px 18px;
-    border-radius: 12px;
-    background: #2563eb;
-    color: #fff;
-    font-weight: 800;
-    font-size: 15px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 8px 16px; border-radius: 12px;
+    font-weight: 800; font-size: 15px; width: 100%;
+    border: 1.5px solid var(--indigo); background: var(--indigo-bg); color: var(--indigo);
   }
-  .cta.listening {
-    background: #eef2ff;
-    color: #312e81;
-    border: 2px solid #818cf8;
-  }
-  .cta.oral {
-    background: #eaf8f2;
-    color: #2f8f6b;
-    border: 2px solid #6ec7a4;
-  }
+  .cta.sky { border-color: var(--sky); background: var(--sky-bg); color: var(--sky); }
+  .cta.emerald { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+  .cta.rose { border-color: var(--rose); background: var(--rose-bg); color: var(--rose); }
+
   .tip {
-    margin-top: 22px;
-    background: #fffbeb;
-    border: 2px solid #fde68a;
+    margin-top: 20px;
+    background: var(--amber-bg);
+    border: 1.5px solid var(--amber-bd);
     border-radius: 16px;
-    padding: 14px 16px;
+    padding: 14px 18px;
     font-size: 14px;
-    color: #92400e;
+    color: var(--amber);
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hero">
-    <h1>🚀 Cola English Interactive Studio</h1>
-    <p>1. Interactive Lesson &bull; 2. Listening Studio &bull; 3. Reading &amp; Oral Studio (iPad Touch Ready)</p>
-  </div>
+  <header class="hero">
+    <h1>🚀 Cola English Studio (<span data-zh="英(ㄧㄥ)語(ㄩˇ)學(ㄒㄩㄝˊ)習(ㄒㄧˊ)中(ㄓㄨㄥ)心(ㄒㄧㄣ)"></span>)</h1>
+    <p>Follow the steps in order (<span data-zh="依(ㄧ)照(ㄓㄠˋ)學(ㄒㄩㄝˊ)習(ㄒㄧˊ)順(ㄕㄨㄣˋ)序(ㄒㄩˋ)點(ㄉㄧㄢˇ)選(ㄒㄩㄢˇ)"></span>): <strong>1. Interactive → 2. Listening → 3. Reading &amp; Oral → 4. Error Bank</strong></p>
+  </header>
 
-  <div class="grid">
+  <main class="grid">
+    <!-- 1. Interactive Studio -->
     <a class="card" href="./G2_Unit5_Interactive_Lesson.html">
-      <div class="badge">1. Interactive &bull; Unit 5</div>
-      <h2>📚 Unit 5: My Birthday Studio</h2>
-      <p>12 Months, Ordinals, Short/Long I Phonics + Weak-Spot Boosters (Do/Does + have, in vs. on, 2-Sentence Q&amp;A, COPS).</p>
-      <div class="cta">▶ Start Unit 5 Lesson</div>
+      <div>
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="badge indigo">Daily Learning • Unit 5</span>
+        </div>
+        <h2>📚 Interactive Studio (<span data-zh="互(ㄏㄨˋ)動(ㄉㄨㄥˋ)課(ㄎㄜˋ)堂(ㄊㄤˊ)"></span>)</h2>
+        <p>Animated video slides, English pronunciation, Sentence Train, and Boss Quiz (Unit 5 active now; modular A/B/C/D upgrade in Chunk 3).</p>
+      </div>
+      <div class="cta">▶ Open Interactive Studio (<span data-zh="進(ㄐㄧㄣˋ)入(ㄖㄨˋ)課(ㄎㄜˋ)堂(ㄊㄤˊ)"></span>)</div>
     </a>
 
-    <a class="card listening" href="./Cola_Listening_Studio.html">
-      <div class="badge listening">2. Listening &bull; Unit 4 &amp; Unit 5</div>
-      <h2>🎧 Listening &amp; Flashcard Studio</h2>
-      <p>Offline US/UK TTS exam room with 3s Echo Pause, Exam + Study modes, 2-miss subtle hints, and Saved Error Bank (2-streak mastery).</p>
-      <div class="cta listening">▶ Open Listening Studio</div>
+    <!-- 2. Listening Studio -->
+    <a class="card" href="./Cola_Listening_Studio.html">
+      <div>
+        <div class="card-head">
+          <span class="step-num sky">2</span>
+          <span class="badge sky">Listening Prep • Unit 4 &amp; 5</span>
+        </div>
+        <h2>🎧 Listening Studio (<span data-zh="聽(ㄊㄧㄥ)力(ㄌㄧˋ)考(ㄎㄠˇ)場(ㄔㄤˇ)"></span>)</h2>
+        <p>Offline US/UK TTS exam room with 3s Echo Pause, Exam + Study modes, 2-miss subtle hints, and automatic Error Bank sync.</p>
+      </div>
+      <div class="cta sky">▶ Open Listening Studio (<span data-zh="聽(ㄊㄧㄥ)力(ㄌㄧˋ)練(ㄌㄧㄢˋ)習(ㄒㄧˊ)"></span>)</div>
     </a>
 
+    <!-- 3. Reading & Oral Studio -->
     <a class="card oral" href="./Cola_Oral_Reading_Studio.html">
-      <div class="badge oral">3. Reading &amp; Oral &bull; NEW</div>
-      <h2>🎙️ Reading &amp; Oral Studio</h2>
-      <p>Sentence-by-sentence Read-Aloud shadowing (0.7x–1.0x + 3s Echo + Mic Playback + Private Import) &amp; 8-Question Self-Introduction Builder.</p>
-      <div class="cta oral">▶ Open Reading &amp; Oral Studio</div>
+      <div>
+        <div class="card-head">
+          <span class="step-num emerald">3</span>
+          <span class="badge emerald">Pre-Exam Sprint • 5-Take Recorder</span>
+        </div>
+        <h2>🎙️ Reading &amp; Oral Studio (<span data-zh="朗(ㄌㄤˇ)讀(ㄉㄨˊ)與(ㄩˇ)口(ㄎㄡˇ)試(ㄕˋ)"></span>)</h2>
+        <p>Sentence-by-sentence Read-Aloud shadowing, private passage importer, 8-Question Self-Introduction Builder, and 5-take progress playback.</p>
+      </div>
+      <div class="cta emerald">▶ Open Reading &amp; Oral (<span data-zh="朗(ㄌㄤˇ)讀(ㄉㄨˊ)口(ㄎㄡˇ)試(ㄕˋ)"></span>)</div>
     </a>
-  </div>
+
+    <!-- 4. Standalone Error Bank -->
+    <a class="card err" href="./Cola_Error_Bank.html">
+      <div>
+        <div class="card-head">
+          <span class="step-num rose">4</span>
+          <span class="badge rose" id="hubErrBadge">Active Errors: 0</span>
+        </div>
+        <h2>🗂️ Error Bank (<span data-zh="專(ㄓㄨㄢ)屬(ㄕㄨˇ)錯(ㄘㄨㄛˋ)題(ㄊㄧˊ)本(ㄅㄣˇ)"></span>)</h2>
+        <p>Standalone review hub collecting mistakes across studios. Pass 2 times in a row to graduate, or 1-tap Save to Google Drive.</p>
+      </div>
+      <div class="cta rose">▶ Open Error Bank (<span data-zh="檢(ㄐㄧㄢˇ)視(ㄕˋ)錯(ㄘㄨㄛˋ)題(ㄊㄧˊ)"></span>)</div>
+    </a>
+  </main>
 
   <div class="tip">
-    <strong>iPad Tip:</strong> In Safari, tap the <strong>Share</strong> button (top right) &rarr; <strong>Add to Home Screen</strong> to save this studio as an app icon!
+    <strong>iPad Tip (<span data-zh="小(ㄒㄧㄠˇ)提(ㄊㄧˊ)醒(ㄒㄧㄥˇ)"></span>):</strong> In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> to keep Cola English Studio as a 1-tap app icon!
   </div>
 </div>
+
+<script>
+  const TONE_MARKS = new Set(['ˊ', 'ˇ', 'ˋ']);
+  const NEUTRAL_TONE = '˙';
+  function zhuyinHtml(text) {
+    return text.replace(/([\u4e00-\u9fff])\(([\u3105-\u312f˙ˊˇˋ]+)\)/g, (_, han, raw) => {
+      let neutral = '', tone = '', bpmf = raw;
+      if (bpmf.startsWith(NEUTRAL_TONE)) { neutral = NEUTRAL_TONE; bpmf = bpmf.slice(1); }
+      else if (bpmf.endsWith(NEUTRAL_TONE)) { neutral = NEUTRAL_TONE; bpmf = bpmf.slice(0, -1); }
+      else if (bpmf.length > 0 && TONE_MARKS.has(bpmf[bpmf.length - 1])) { tone = bpmf[bpmf.length - 1]; bpmf = bpmf.slice(0, -1); }
+      const dotHtml = neutral ? `<span class="zy-dot">${neutral}</span>` : '';
+      const toneHtml = tone ? `<span class="zy-tone">${tone}</span>` : '';
+      return `<span class="zy-unit"><span class="zy-han">${han}</span><span class="zy-col">${dotHtml}<span class="zy-bpmf">${bpmf}</span></span>${toneHtml}</span>`;
+    });
+  }
+  document.querySelectorAll('[data-zh]').forEach(el => { el.innerHTML = zhuyinHtml(el.getAttribute('data-zh') || ''); });
+
+  // Live Active Error Bank count (checks both unified & legacy listening keys)
+  (function updateHubErrorCount() {
+    let active = 0;
+    try {
+      const unified = JSON.parse(localStorage.getItem('cola_unified_error_bank_v1') || '[]');
+      const seen = new Set();
+      if (Array.isArray(unified)) {
+        unified.forEach(item => {
+          if (item && (item.streak || 0) < 2) { active++; seen.add(item.id); }
+        });
+      }
+      const legacy = JSON.parse(localStorage.getItem('cola_listening_error_bank_v1') || '{}');
+      if (legacy && typeof legacy === 'object' && !Array.isArray(legacy)) {
+        Object.values(legacy).forEach(entry => {
+          if (entry && entry.key && !seen.has('listen::' + entry.key) && (entry.streak || 0) < 2) active++;
+        });
+      }
+    } catch (e) {}
+    const badge = document.getElementById('hubErrBadge');
+    if (badge) badge.textContent = `Active Errors: ${active}`;
+  })();
+</script>
 </body>
 </html>
