@@ -1,0 +1,1249 @@
+{
+  "schema": "cola_unit_v1",
+  "unitId": "g2_u1",
+  "unitCode": "U1",
+  "shortTitle": "Unit 1: My Body",
+  "fullTitle": "Unit 1: My Body & Actions",
+  "modules": [
+    {
+      "id": "1A",
+      "code": "1A",
+      "name": "Body Parts & Actions",
+      "desc": "Body Words & Imperatives"
+    },
+    {
+      "id": "1B",
+      "code": "1B",
+      "name": "Have/Has & How Many",
+      "desc": "do/does + Base Verb have"
+    },
+    {
+      "id": "1C",
+      "code": "1C",
+      "name": "a/an & Plurals",
+      "desc": "a/an & Irregular Plurals"
+    },
+    {
+      "id": "1D",
+      "code": "1D",
+      "name": "Vowels, y, -mb & Blends",
+      "desc": "y Rules, Silent b & L1-L2"
+    }
+  ],
+  "learnCards": [
+    {
+      "id": "u1_l1",
+      "module": "1A",
+      "title": "Body Parts & Fingers vs. Thumbs",
+      "rule": "Learn all 14 body parts: head, neck, shoulder, arm, elbow, hand, finger, thumb, stomach, back, leg, knee, foot (feet), and toe. Remember: hands have 8 fingers and 2 thumbs!",
+      "audio": "I have eight fingers and two thumbs. I can bend my knees and clap my hands.",
+      "quickCheck": {
+        "q": "Which body part is between your arm and your wrist, and bends in the middle of your arm?",
+        "options": [
+          "knee",
+          "elbow",
+          "shoulder"
+        ],
+        "answer": 1,
+        "feedback": "Great! Your elbow is in the middle of your arm; your knee is on your leg."
+      }
+    },
+    {
+      "id": "u1_l2",
+      "module": "1A",
+      "title": "Action Commands (Imperatives) & can / cannot",
+      "rule": "Match each body part with its action verb: Stomp your feet, Clap your hands, Snap/Wiggle your fingers, Touch your legs, Scratch your head, Bend your knees, Point to your elbow, Wash your face.",
+      "audio": "Stomp your feet and snap your fingers! Can you wiggle your toes?",
+      "quickCheck": {
+        "q": "Choose the matching action command for your knees:",
+        "options": [
+          "Clap your knees.",
+          "Bend your knees.",
+          "Snap your knees."
+        ],
+        "answer": 1,
+        "feedback": "Correct! We bend our knees, clap our hands, and snap our fingers."
+      }
+    },
+    {
+      "id": "u1_l3",
+      "module": "1B",
+      "title": "have / has & How many ... do / does ... have?",
+      "rule": "Use HAS with He / She / It / One Name. Use HAVE with I / You / We / They. SUPER TRAP: Inside a question with DO or DOES, ALWAYS use base verb HAVE! ('How many toes does he have?' — NEVER 'does he has').",
+      "audio": "How many toes does she have? She has ten toes!",
+      "quickCheck": {
+        "q": "Pick the ONLY 100% correct question:",
+        "options": [
+          "How many legs does it has?",
+          "How many legs do it have?",
+          "How many legs does it have?"
+        ],
+        "answer": 2,
+        "feedback": "Yes! 'it' uses DOES, and after DOES we must use base verb HAVE."
+      }
+    },
+    {
+      "id": "u1_l4",
+      "module": "1C",
+      "title": "Singular a / an vs. Regular & Irregular Plurals",
+      "rule": "Use AN before vowel sounds (a, e, i, o, u): an arm, an egg, an igloo, an orange, an umbrella. Use A before consonant sounds: a toe, a finger, a taxi. Memorize 4 irregular plurals: a man -> two men, a foot -> two feet, a tooth -> many teeth, one child -> two children.",
+      "audio": "One child has two feet and many teeth. I have an arm and a thumb.",
+      "quickCheck": {
+        "q": "Which sentence has NO plural mistake?",
+        "options": [
+          "I have two feets.",
+          "The children are on the playground.",
+          "She has two tooths."
+        ],
+        "answer": 1,
+        "feedback": "Spot on! 'feet', 'teeth', 'men', and 'children' NEVER take -s."
+      }
+    },
+    {
+      "id": "u1_l5",
+      "module": "1D",
+      "title": "Vowels, Consonants & The Letter Y Rule",
+      "rule": "The 5 vowels are a, e, i, o, u. The other letters are consonants. Special letter Y: at the START of a word, Y is a CONSONANT (yo-yo, yarn, yellow, yes). At the END of a word, Y is a VOWEL (dry, sky, sunny, body).",
+      "audio": "Yellow and yes start with consonant Y. Sky and body end with vowel Y.",
+      "quickCheck": {
+        "q": "In which word is the letter 'y' acting as a VOWEL?",
+        "options": [
+          "yellow",
+          "yo-yo",
+          "sunny"
+        ],
+        "answer": 2,
+        "feedback": "Awesome! At the end of 'sunny', y makes a vowel sound /i/."
+      }
+    },
+    {
+      "id": "u1_l6",
+      "module": "1D",
+      "title": "Silent -mb & L-Blends / R-Blends (L1–L2)",
+      "rule": "When a word ends in -mb, the letter 'b' is SILENT: thumb, climb, comb. Practice L-blends (bl, pl, cl, gl: black, block, plate, plug, clock, clown, glass, glove) and R-blends (br, pr, cr, gr: brush, bread, pram, prince, crown, crab, grapes, grass).",
+      "audio": "Look at my thumb! The prince eats bread and grapes on a black plate.",
+      "quickCheck": {
+        "q": "In the word 'climb', which letter is silent?",
+        "options": [
+          "c",
+          "l",
+          "b"
+        ],
+        "answer": 2,
+        "feedback": "Right! In -mb words (thumb, climb, comb), the final 'b' is silent."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "u1_f1",
+      "module": "1A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Spell the body part on your hand that is NOT a finger (silent b at the end).",
+      "back": "thumb",
+      "phonics": "th-u-mb (silent b)",
+      "cross": "Don't forget the silent 'b' at the end of thumb!"
+    },
+    {
+      "id": "u1_f2",
+      "module": "1A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Spell the body part where your leg bends (starts with silent k).",
+      "back": "knee",
+      "phonics": "kn-ee (silent k, Long E)",
+      "cross": "Starts with silent 'k' — never write 'nee'!"
+    },
+    {
+      "id": "u1_f3",
+      "module": "1A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Spell the body part above your arm and beside your neck.",
+      "back": "shoulder",
+      "phonics": "sh-oul-der (2 syllables)",
+      "cross": "Watch the 'ou' spelling in sh-ou-l-der."
+    },
+    {
+      "id": "u1_f4",
+      "module": "1A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Spell the body part in the front of your body where food goes.",
+      "back": "stomach",
+      "phonics": "stom-ach (ch = /k/)",
+      "cross": "Ends in -ch sounding like /k/, not -ck."
+    },
+    {
+      "id": "u1_f5",
+      "module": "1B",
+      "tag": "HAVE_HAS_DO_DOES",
+      "front": "Complete: How many toes ___ she ___?",
+      "back": "does ... have",
+      "phonics": "does + base verb have",
+      "cross": "Never write 'does she has'!"
+    },
+    {
+      "id": "u1_f6",
+      "module": "1B",
+      "tag": "HAVE_HAS_DO_DOES",
+      "front": "Complete: Ben and Mia ___ twenty fingers and toes altogether.",
+      "back": "have",
+      "phonics": "plural subject -> have",
+      "cross": "Two names = they -> use HAVE, not HAS."
+    },
+    {
+      "id": "u1_f7",
+      "module": "1C",
+      "tag": "A_AN_ARTICLE",
+      "front": "Choose a or an: ___ arm, ___ elbow, ___ umbrella",
+      "back": "an arm, an elbow, an umbrella",
+      "phonics": "a, e, i, o, u -> an",
+      "cross": "Use 'an' before vowel sounds a, e, i, o, u."
+    },
+    {
+      "id": "u1_f8",
+      "module": "1C",
+      "tag": "IRREGULAR_PLURAL",
+      "front": "What is the irregular plural of: foot, tooth, man, child?",
+      "back": "feet, teeth, men, children",
+      "phonics": "oo->ee, a->e, +ren",
+      "cross": "NEVER add -s (no feets, teeths, mens, childrens)!"
+    },
+    {
+      "id": "u1_f9",
+      "module": "1D",
+      "tag": "Y_VOWEL_CONSONANT",
+      "front": "Is 'y' a vowel or a consonant in 'yarn' vs. 'sky'?",
+      "back": "yarn: consonant / sky: vowel",
+      "phonics": "start=consonant, end=vowel",
+      "cross": "Check WHERE the 'y' sits in the word!"
+    },
+    {
+      "id": "u1_f10",
+      "module": "1D",
+      "tag": "SILENT_MB_TRAP",
+      "front": "Name 3 words with a silent 'b' at the end (-mb).",
+      "back": "thumb, climb, comb",
+      "phonics": "-mb -> /m/ (b is silent)",
+      "cross": "All three end in -mb with a silent b."
+    },
+    {
+      "id": "u1_f11",
+      "module": "1D",
+      "tag": "CONSONANT_BLENDS",
+      "front": "Which L-blend starts these pairs? (black/block, plate/plug, clock/clown, glass/glove)",
+      "back": "bl-, pl-, cl-, gl-",
+      "phonics": "L-blends (Lesson 1)",
+      "cross": "Hear both consonant sounds smoothly together."
+    },
+    {
+      "id": "u1_f12",
+      "module": "1D",
+      "tag": "CONSONANT_BLENDS",
+      "front": "Which R-blend starts these pairs? (brush/bread, pram/prince, crown/crab, grapes/grass)",
+      "back": "br-, pr-, cr-, gr-",
+      "phonics": "R-blends (Lesson 2)",
+      "cross": "Don't mix up br- (bread) and pr- (prince)!"
+    }
+  ],
+  "sentenceTrain": [
+    {
+      "id": "u1_t1",
+      "module": "1A",
+      "hint": "Action command with two feet",
+      "answer": "Stomp your feet and clap your hands.",
+      "tokens": [
+        "hands.",
+        "your",
+        "Stomp",
+        "and",
+        "feet",
+        "clap",
+        "your"
+      ]
+    },
+    {
+      "id": "u1_t2",
+      "module": "1B",
+      "hint": "How many question with 'she' (remember base verb!)",
+      "answer": "How many toes does she have?",
+      "tokens": [
+        "does",
+        "toes",
+        "How",
+        "have?",
+        "she",
+        "many"
+      ]
+    },
+    {
+      "id": "u1_t3",
+      "module": "1B",
+      "hint": "How many question with 'you'",
+      "answer": "How many legs do you have?",
+      "tokens": [
+        "you",
+        "How",
+        "have?",
+        "do",
+        "many",
+        "legs"
+      ]
+    },
+    {
+      "id": "u1_t4",
+      "module": "1C",
+      "hint": "Irregular plural of child + be-verb",
+      "answer": "The children are on the playground.",
+      "tokens": [
+        "playground.",
+        "are",
+        "The",
+        "the",
+        "on",
+        "children"
+      ]
+    },
+    {
+      "id": "u1_t5",
+      "module": "1C",
+      "hint": "Irregular plural of foot",
+      "answer": "I have two feet and ten toes.",
+      "tokens": [
+        "ten",
+        "two",
+        "I",
+        "toes.",
+        "have",
+        "feet",
+        "and"
+      ]
+    },
+    {
+      "id": "u1_t6",
+      "module": "1D",
+      "hint": "Silent -mb word in a sentence",
+      "answer": "He can climb with his thumb.",
+      "tokens": [
+        "climb",
+        "thumb.",
+        "He",
+        "his",
+        "can",
+        "with"
+      ]
+    }
+  ],
+  "quiz1": [
+    {
+      "id": "u1_q1_1",
+      "module": "1A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Look at your hand. You have eight fingers and two ___.",
+      "options": [
+        "toes",
+        "thumbs",
+        "elbows",
+        "knees"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Not a finger — ends with silent b.",
+      "zhHint": "大(ㄉㄚˋ)拇(ㄇㄨˇ)指(ㄓˇ)字(ㄗˋ)尾(ㄨㄟˇ)有(ㄧㄡˇ)不(ㄅㄨˋ)發(ㄈㄚ)音(ㄧㄣ)的(˙ㄉㄜ) b！",
+      "explanation": "A hand has 8 fingers and 2 thumbs."
+    },
+    {
+      "id": "u1_q1_2",
+      "module": "1A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which action goes with 'your hands'?",
+      "options": [
+        "Stomp",
+        "Clap",
+        "Bend",
+        "Scratch"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "You hit your two palms together.",
+      "zhHint": "拍(ㄆㄞ)手(ㄕㄡˇ)是(ㄕˋ) Clap your hands！",
+      "explanation": "We clap our hands."
+    },
+    {
+      "id": "u1_q1_3",
+      "module": "1A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which action goes with 'your feet'?",
+      "options": [
+        "Stomp",
+        "Snap",
+        "Wash",
+        "Wiggle"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "Make a loud step on the floor.",
+      "zhHint": "跺(ㄉㄨㄛˋ)腳(ㄐㄧㄠˇ)是(ㄕˋ) Stomp your feet！",
+      "explanation": "We stomp our feet."
+    },
+    {
+      "id": "u1_q1_4",
+      "module": "1A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which body part connects your head to your shoulders?",
+      "options": [
+        "knee",
+        "elbow",
+        "neck",
+        "toe"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "It holds up your head.",
+      "zhHint": "連(ㄌㄧㄢˊ)接(ㄐㄧㄝ)頭(ㄊㄡˊ)和(ㄏㄢˋ)肩(ㄐㄧㄢ)膀(ㄅㄤˇ)的(˙ㄉㄜ)是(ㄕˋ)脖(ㄅㄛˊ)子(˙ㄗ)！",
+      "explanation": "Your neck connects your head and shoulders."
+    },
+    {
+      "id": "u1_q1_5",
+      "module": "1A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Choose the correct spelling for the middle part of your leg:",
+      "options": [
+        "nee",
+        "knea",
+        "knee",
+        "kni"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Starts with silent 'k' + double 'e'.",
+      "zhHint": "膝(ㄒㄧ)蓋(ㄍㄞˋ)開(ㄎㄞ)頭(ㄊㄡˊ)有(ㄧㄡˇ)不(ㄅㄨˋ)發(ㄈㄚ)音(ㄧㄣ)的(˙ㄉㄜ) k！",
+      "explanation": "'knee' is spelled k-n-e-e."
+    },
+    {
+      "id": "u1_q1_6",
+      "module": "1B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "How many toes ___ she have?",
+      "options": [
+        "do",
+        "does",
+        "is",
+        "are"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Subject is 'she' -> use does.",
+      "zhHint": "主(ㄓㄨˇ)詞(ㄘˊ)是(ㄕˋ) she，助(ㄓㄨˋ)動(ㄉㄨㄥˋ)詞(ㄘˊ)要(ㄧㄠˋ)用(ㄩㄥˋ) does！",
+      "explanation": "Use 'does' with he/she/it."
+    },
+    {
+      "id": "u1_q1_7",
+      "module": "1B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "How many legs ___ you have?",
+      "options": [
+        "does",
+        "is",
+        "do",
+        "has"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Subject is 'you' -> use do.",
+      "zhHint": "主(ㄓㄨˇ)詞(ㄘˊ)是(ㄕˋ) you，助(ㄓㄨˋ)動(ㄉㄨㄥˋ)詞(ㄘˊ)要(ㄧㄠˋ)用(ㄩㄥˋ) do！",
+      "explanation": "Use 'do' with I/you/we/they."
+    },
+    {
+      "id": "u1_q1_8",
+      "module": "1B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "How many arms does the robot ___?",
+      "options": [
+        "has",
+        "having",
+        "have",
+        "had"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "After do/does, ALWAYS use base verb 'have'!",
+      "zhHint": "do 或(ㄏㄨㄛˋ) does 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)一(ㄧˊ)定(ㄉㄧㄥˋ)用(ㄩㄥˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) have！",
+      "explanation": "Always use base verb 'have' after 'does'."
+    },
+    {
+      "id": "u1_q1_9",
+      "module": "1B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "My dog ___ four legs and a short tail.",
+      "options": [
+        "have",
+        "has",
+        "do",
+        "are"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "My dog = it -> use has.",
+      "zhHint": "一(ㄧ)隻(ㄓ)狗(ㄍㄡˇ)等(ㄉㄥˇ)於(ㄩˊ) it，要(ㄧㄠˋ)用(ㄩㄥˋ) has！",
+      "explanation": "Singular subject 'My dog' takes 'has'."
+    },
+    {
+      "id": "u1_q1_10",
+      "module": "1B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Leo and Mia ___ two elbows each.",
+      "options": [
+        "has",
+        "is",
+        "have",
+        "does"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Two people = they -> use have.",
+      "zhHint": "兩(ㄌㄧㄤˇ)個(˙ㄍㄜ)人(ㄖㄣˊ)是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ) they，要(ㄧㄠˋ)用(ㄩㄥˋ) have！",
+      "explanation": "Plural subject takes 'have'."
+    },
+    {
+      "id": "u1_q1_11",
+      "module": "1C",
+      "type": "single",
+      "weakSpotTag": "A_AN_ARTICLE",
+      "category": "Grammar",
+      "prompt": "I hurt ___ arm on the slide.",
+      "options": [
+        "a",
+        "an",
+        "two",
+        "are"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "'arm' starts with vowel sound /a/.",
+      "zhHint": "arm 是(ㄕˋ)母(ㄇㄨˇ)音(ㄧㄣ) a 開(ㄎㄞ)頭(ㄊㄡˊ)，要(ㄧㄠˋ)用(ㄩㄥˋ) an！",
+      "explanation": "Use 'an' before vowel-sound words like arm."
+    },
+    {
+      "id": "u1_q1_12",
+      "module": "1C",
+      "type": "single",
+      "weakSpotTag": "A_AN_ARTICLE",
+      "category": "Grammar",
+      "prompt": "He has ___ umbrella and ___ taxi toy.",
+      "options": [
+        "a / an",
+        "an / a",
+        "an / an",
+        "a / a"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "umbrella = vowel sound (an); taxi = consonant (a).",
+      "zhHint": "umbrella 用(ㄩㄥˋ) an，taxi 用(ㄩㄥˋ) a！",
+      "explanation": "an umbrella, a taxi."
+    },
+    {
+      "id": "u1_q1_13",
+      "module": "1C",
+      "type": "single",
+      "weakSpotTag": "IRREGULAR_PLURAL",
+      "category": "Grammar",
+      "prompt": "I have two ___.",
+      "options": [
+        "foot",
+        "foots",
+        "feet",
+        "feets"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Irregular plural of foot — NO -s!",
+      "zhHint": "foot 的(˙ㄉㄜ)複(ㄈㄨˋ)數(ㄕㄨˋ)是(ㄕˋ) feet，不(ㄅㄨˋ)要(ㄧㄠˋ)加(ㄐㄧㄚ) s！",
+      "explanation": "One foot -> two feet."
+    },
+    {
+      "id": "u1_q1_14",
+      "module": "1C",
+      "type": "single",
+      "weakSpotTag": "IRREGULAR_PLURAL",
+      "category": "Grammar",
+      "prompt": "Brush your ___ every night!",
+      "options": [
+        "tooth",
+        "tooths",
+        "teeths",
+        "teeth"
+      ],
+      "answers": [
+        3
+      ],
+      "enHint": "Irregular plural of tooth — NO -s!",
+      "zhHint": "tooth 的(˙ㄉㄜ)複(ㄈㄨˋ)數(ㄕㄨˋ)是(ㄕˋ) teeth，不(ㄅㄨˋ)要(ㄧㄠˋ)加(ㄐㄧㄚ) s！",
+      "explanation": "One tooth -> many teeth."
+    },
+    {
+      "id": "u1_q1_15",
+      "module": "1C",
+      "type": "single",
+      "weakSpotTag": "IRREGULAR_PLURAL",
+      "category": "Grammar",
+      "prompt": "The ___ are playing on the grass.",
+      "options": [
+        "child",
+        "childs",
+        "children",
+        "childrens"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "'are' needs plural; plural of child is children.",
+      "zhHint": "are 要(ㄧㄠˋ)搭(ㄉㄚ)配(ㄆㄟˋ)複(ㄈㄨˋ)數(ㄕㄨˋ) children！",
+      "explanation": "One child -> two children."
+    },
+    {
+      "id": "u1_q1_16",
+      "module": "1D",
+      "type": "single",
+      "weakSpotTag": "Y_VOWEL_CONSONANT",
+      "category": "Phonics",
+      "prompt": "In which word is 'y' a CONSONANT?",
+      "options": [
+        "sky",
+        "dry",
+        "yellow",
+        "body"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "At the START of a word, y is a consonant.",
+      "zhHint": "y 在(ㄗㄞˋ)字(ㄗˋ)首(ㄕㄡˇ)時(ㄕˊ)是(ㄕˋ)子(ㄗˇ)音(ㄧㄣ)！",
+      "explanation": "'yellow' starts with consonant y."
+    },
+    {
+      "id": "u1_q1_17",
+      "module": "1D",
+      "type": "single",
+      "weakSpotTag": "Y_VOWEL_CONSONANT",
+      "category": "Phonics",
+      "prompt": "In which word is 'y' a VOWEL?",
+      "options": [
+        "yes",
+        "yarn",
+        "yo-yo",
+        "sunny"
+      ],
+      "answers": [
+        3
+      ],
+      "enHint": "At the END of a word, y is a vowel.",
+      "zhHint": "y 在(ㄗㄞˋ)字(ㄗˋ)尾(ㄨㄟˇ)時(ㄕˊ)是(ㄕˋ)母(ㄇㄨˇ)音(ㄧㄣ)！",
+      "explanation": "'sunny' ends with vowel y."
+    },
+    {
+      "id": "u1_q1_18",
+      "module": "1D",
+      "type": "single",
+      "weakSpotTag": "SILENT_MB_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word has a SILENT letter 'b'?",
+      "options": [
+        "crab",
+        "comb",
+        "block",
+        "bread"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Look for -mb at the end!",
+      "zhHint": "字(ㄗˋ)尾(ㄨㄟˇ)是(ㄕˋ) mb 時(ㄕˊ)，b 不(ㄅㄨˋ)發(ㄈㄚ)音(ㄧㄣ)！",
+      "explanation": "'comb' ends in -mb (silent b)."
+    },
+    {
+      "id": "u1_q1_19",
+      "module": "1D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Which word starts with the same blend as 'clock'?",
+      "options": [
+        "glass",
+        "plate",
+        "clown",
+        "block"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Look for cl- at the beginning.",
+      "zhHint": "找(ㄓㄠˇ)跟(ㄍㄣ) clock 一(ㄧˊ)樣(ㄧㄤˋ) cl 開(ㄎㄞ)頭(ㄊㄡˊ)的(˙ㄉㄜ)字(ㄗˋ)！",
+      "explanation": "clock and clown both start with cl-."
+    },
+    {
+      "id": "u1_q1_20",
+      "module": "1D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Which word starts with the same blend as 'grapes'?",
+      "options": [
+        "crab",
+        "grass",
+        "bread",
+        "prince"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Look for gr- at the beginning.",
+      "zhHint": "找(ㄓㄠˇ)跟(ㄍㄣ) grapes 一(ㄧˊ)樣(ㄧㄤˋ) gr 開(ㄎㄞ)頭(ㄊㄡˊ)的(˙ㄉㄜ)字(ㄗˋ)！",
+      "explanation": "grapes and grass both start with gr-."
+    }
+  ],
+  "quiz2": [
+    {
+      "id": "u1_q2_1",
+      "module": "1C",
+      "type": "multi",
+      "weakSpotTag": "IRREGULAR_PLURAL",
+      "category": "Grammar",
+      "prompt": "Select ALL correct irregular plural words:",
+      "options": [
+        "feet",
+        "feets",
+        "teeth",
+        "children"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "enHint": "Irregular plurals NEVER add -s.",
+      "zhHint": "不(ㄅㄨˋ)規(ㄍㄨㄟ)則(ㄗㄜˊ)複(ㄈㄨˋ)數(ㄕㄨˋ)絕(ㄐㄩㄝˊ)對(ㄉㄨㄟˋ)不(ㄅㄨˋ)加(ㄐㄧㄚ) s！",
+      "explanation": "feet, teeth, and children are correct; 'feets' is wrong."
+    },
+    {
+      "id": "u1_q2_2",
+      "module": "1D",
+      "type": "multi",
+      "weakSpotTag": "SILENT_MB_TRAP",
+      "category": "Phonics",
+      "prompt": "Select ALL words where the letter 'b' is SILENT:",
+      "options": [
+        "thumb",
+        "climb",
+        "crab",
+        "comb"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "enHint": "Words ending in -mb have a silent b.",
+      "zhHint": "找(ㄓㄠˇ)出(ㄔㄨ)字(ㄗˋ)尾(ㄨㄟˇ)是(ㄕˋ) mb 的(˙ㄉㄜ)字(ㄗˋ)！",
+      "explanation": "thumb, climb, and comb have a silent b; crab does not."
+    },
+    {
+      "id": "u1_q2_3",
+      "module": "1D",
+      "type": "multi",
+      "weakSpotTag": "Y_VOWEL_CONSONANT",
+      "category": "Phonics",
+      "prompt": "Select ALL words where 'y' acts as a VOWEL:",
+      "options": [
+        "dry",
+        "yo-yo",
+        "body",
+        "sky"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "enHint": "Y at the END of a word is a vowel.",
+      "zhHint": "y 在(ㄗㄞˋ)字(ㄗˋ)尾(ㄨㄟˇ)才(ㄘㄞˊ)是(ㄕˋ)母(ㄇㄨˇ)音(ㄧㄣ)喔(˙ㄛ)！",
+      "explanation": "dry, body, and sky end in vowel y."
+    },
+    {
+      "id": "u1_q2_4",
+      "module": "1C",
+      "type": "multi",
+      "weakSpotTag": "A_AN_ARTICLE",
+      "category": "Grammar",
+      "prompt": "Select ALL phrases that correctly use 'an':",
+      "options": [
+        "an egg",
+        "an toe",
+        "an igloo",
+        "an orange"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "enHint": "Use 'an' before a, e, i, o, u.",
+      "zhHint": "a, e, i, o, u 開(ㄎㄞ)頭(ㄊㄡˊ)才(ㄘㄞˊ)用(ㄩㄥˋ) an！",
+      "explanation": "an egg, an igloo, an orange are correct; 'toe' needs 'a'."
+    },
+    {
+      "id": "u1_q2_5",
+      "module": "1B",
+      "type": "multi",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Select ALL 100% grammatically correct sentences:",
+      "options": [
+        "How many fingers does Ben have?",
+        "How many toes does Mia has?",
+        "They have two knees.",
+        "She has ten toes."
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "enHint": "Check do/does + base verb 'have'.",
+      "zhHint": "助(ㄓㄨˋ)動(ㄉㄨㄥˋ)詞(ㄘˊ)後(ㄏㄡˋ)用(ㄩㄥˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) have！",
+      "explanation": "Only 'does Mia has' is wrong."
+    },
+    {
+      "id": "u1_q2_6",
+      "module": "1A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which command means moving your fingers back and forth?",
+      "options": [
+        "Wiggle your fingers.",
+        "Stomp your fingers.",
+        "Bend your head.",
+        "Clap your toes."
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "Think of a wiggly worm!",
+      "zhHint": "擺(ㄅㄞˇ)動(ㄉㄨㄥˋ)手(ㄕㄡˇ)指(ㄓˇ)是(ㄕˋ) Wiggle your fingers！",
+      "explanation": "Wiggle your fingers."
+    },
+    {
+      "id": "u1_q2_7",
+      "module": "1A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Choose the correct sentence:",
+      "options": [
+        "I can scratching my head.",
+        "I can scratch my head.",
+        "I can to scratch my head.",
+        "I cans scratch my head."
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "After 'can', use the base verb.",
+      "zhHint": "can 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)要(ㄧㄠˋ)接(ㄐㄧㄝ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ)動(ㄉㄨㄥˋ)詞(ㄘˊ)！",
+      "explanation": "can + base verb (scratch)."
+    },
+    {
+      "id": "u1_q2_8",
+      "module": "1A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which word is spelled CORRECTLY?",
+      "options": [
+        "sholder",
+        "shoudler",
+        "shoulder",
+        "shulder"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "sh-ou-l-der.",
+      "zhHint": "肩(ㄐㄧㄢ)膀(ㄅㄤˇ)拼(ㄆㄧㄣ)作(ㄗㄨㄛˋ) s-h-o-u-l-d-e-r！",
+      "explanation": "shoulder."
+    },
+    {
+      "id": "u1_q2_9",
+      "module": "1A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Point to your ___. It is between your upper arm and lower arm.",
+      "options": [
+        "ankle",
+        "elbow",
+        "stomach",
+        "back"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Your arm bends here.",
+      "zhHint": "手(ㄕㄡˇ)臂(ㄅㄧˋ)彎(ㄨㄢ)曲(ㄑㄩ)的(˙ㄉㄜ)地(ㄉㄧˋ)方(ㄈㄤ)是(ㄕˋ)手(ㄕㄡˇ)肘(ㄓㄡˇ) elbow！",
+      "explanation": "elbow."
+    },
+    {
+      "id": "u1_q2_10",
+      "module": "1A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "My ___ hurts because I ate too much ice cream!",
+      "options": [
+        "thumb",
+        "stomach",
+        "elbow",
+        "shoulder"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Where does food go?",
+      "zhHint": "吃(ㄔ)太(ㄊㄞˋ)多(ㄉㄨㄛ)會(ㄏㄨㄟˋ)痛(ㄊㄨㄥˋ)的(˙ㄉㄜ)是(ㄕˋ)肚(ㄉㄨˋ)子(˙ㄗ) stomach！",
+      "explanation": "stomach."
+    },
+    {
+      "id": "u1_q2_11",
+      "module": "1B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "How many teeth ___ the baby ___?",
+      "options": [
+        "do / has",
+        "does / has",
+        "does / have",
+        "do / have"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "the baby = it -> does + base verb have.",
+      "zhHint": "the baby 是(ㄕˋ)單(ㄉㄢ)數(ㄕㄨˋ)，用(ㄩㄥˋ) does 加(ㄐㄧㄚ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) have！",
+      "explanation": "does the baby have?"
+    },
+    {
+      "id": "u1_q2_12",
+      "module": "1B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "How many shoulders ___ your brothers ___?",
+      "options": [
+        "does / have",
+        "do / have",
+        "do / has",
+        "does / has"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "brothers (plural) = they -> do + have.",
+      "zhHint": "brothers 有(ㄧㄡˇ) s 是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，要(ㄧㄠˋ)用(ㄩㄥˋ) do！",
+      "explanation": "do your brothers have?"
+    },
+    {
+      "id": "u1_q2_13",
+      "module": "1B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "That spider ___ eight legs!",
+      "options": [
+        "have",
+        "has",
+        "do",
+        "are"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "That spider = it -> has.",
+      "zhHint": "一(ㄧ)隻(ㄓ)蜘(ㄓ)蛛(ㄓㄨ)用(ㄩㄥˋ) has！",
+      "explanation": "That spider has eight legs."
+    },
+    {
+      "id": "u1_q2_14",
+      "module": "1B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Find the sentence with an ERROR:",
+      "options": [
+        "How many feet does a cat have?",
+        "A cat has four feet.",
+        "How many feet does a cat has?",
+        "Cats have four feet."
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Look closely at the verb after 'does'.",
+      "zhHint": "注(ㄓㄨˋ)意(ㄧˋ) does 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)不(ㄅㄨˋ)能(ㄋㄥˊ)用(ㄩㄥˋ) has！",
+      "explanation": "'does a cat has' is wrong; it must be 'have'."
+    },
+    {
+      "id": "u1_q2_15",
+      "module": "1B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "We ___ two hands and ten toes.",
+      "options": [
+        "has",
+        "is",
+        "have",
+        "does"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "We -> have.",
+      "zhHint": "We 要(ㄧㄠˋ)配(ㄆㄟˋ) have！",
+      "explanation": "We have..."
+    },
+    {
+      "id": "u1_q2_16",
+      "module": "1C",
+      "type": "single",
+      "weakSpotTag": "IRREGULAR_PLURAL",
+      "category": "Grammar",
+      "prompt": "There are three ___ waiting for the bus.",
+      "options": [
+        "man",
+        "mans",
+        "men",
+        "mens"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Irregular plural of man is men.",
+      "zhHint": "man 的(˙ㄉㄜ)複(ㄈㄨˋ)數(ㄕㄨˋ)是(ㄕˋ) men！",
+      "explanation": "three men."
+    },
+    {
+      "id": "u1_q2_17",
+      "module": "1C",
+      "type": "single",
+      "weakSpotTag": "IRREGULAR_PLURAL",
+      "category": "Grammar",
+      "prompt": "One ___ is reading, and two ___ are drawing.",
+      "options": [
+        "child / childs",
+        "children / child",
+        "child / children",
+        "childs / children"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "One child -> two children.",
+      "zhHint": "單(ㄉㄢ)數(ㄕㄨˋ) child，複(ㄈㄨˋ)數(ㄕㄨˋ) children！",
+      "explanation": "One child, two children."
+    },
+    {
+      "id": "u1_q2_18",
+      "module": "1C",
+      "type": "single",
+      "weakSpotTag": "A_AN_ARTICLE",
+      "category": "Grammar",
+      "prompt": "Which phrase is WRONG?",
+      "options": [
+        "a finger",
+        "an arm",
+        "an taxi",
+        "an egg"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "'taxi' starts with consonant /t/.",
+      "zhHint": "taxi 是(ㄕˋ)子(ㄗˇ)音(ㄧㄣ)開(ㄎㄞ)頭(ㄊㄡˊ)，要(ㄧㄠˋ)用(ㄩㄥˋ) a！",
+      "explanation": "It should be 'a taxi'."
+    },
+    {
+      "id": "u1_q2_19",
+      "module": "1C",
+      "type": "single",
+      "weakSpotTag": "IRREGULAR_PLURAL",
+      "category": "Grammar",
+      "prompt": "My left ___ is bigger than my right ___.",
+      "options": [
+        "feet / foot",
+        "foot / foot",
+        "feet / feet",
+        "foots / foots"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "One left foot, one right foot (singular!).",
+      "zhHint": "左(ㄗㄨㄛˇ)腳(ㄐㄧㄠˇ)一(ㄧ)隻(ㄓ)、右(ㄧㄡˋ)腳(ㄐㄧㄠˇ)一(ㄧ)隻(ㄓ)，都(ㄉㄡ)用(ㄩㄥˋ)單(ㄉㄢ)數(ㄕㄨˋ) foot！",
+      "explanation": "Both are singular: foot / foot."
+    },
+    {
+      "id": "u1_q2_20",
+      "module": "1C",
+      "type": "single",
+      "weakSpotTag": "A_AN_ARTICLE",
+      "category": "Grammar",
+      "prompt": "She eats ___ orange and ___ egg.",
+      "options": [
+        "a / a",
+        "an / an",
+        "a / an",
+        "an / a"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Both 'orange' (o) and 'egg' (e) start with vowels.",
+      "zhHint": "orange 和(ㄏㄢˋ) egg 都(ㄉㄡ)是(ㄕˋ)母(ㄇㄨˇ)音(ㄧㄣ)開(ㄎㄞ)頭(ㄊㄡˊ)！",
+      "explanation": "an orange and an egg."
+    },
+    {
+      "id": "u1_q2_21",
+      "module": "1D",
+      "type": "single",
+      "weakSpotTag": "Y_VOWEL_CONSONANT",
+      "category": "Phonics",
+      "prompt": "Which list has ONLY vowels?",
+      "options": [
+        "a, e, i, o, y",
+        "a, e, i, o, u",
+        "a, e, u, b, c",
+        "e, i, o, u, w"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Remember the 5 vowel letters!",
+      "zhHint": "五(ㄨˇ)個(˙ㄍㄜ)母(ㄇㄨˇ)音(ㄧㄣ)字(ㄗˋ)母(ㄇㄨˇ)是(ㄕˋ) a, e, i, o, u！",
+      "explanation": "The 5 vowels are a, e, i, o, u."
+    },
+    {
+      "id": "u1_q2_22",
+      "module": "1D",
+      "type": "single",
+      "weakSpotTag": "Y_VOWEL_CONSONANT",
+      "category": "Phonics",
+      "prompt": "In the word 'yes', the letter 'y' is a ___.",
+      "options": [
+        "vowel",
+        "consonant",
+        "silent letter",
+        "plural"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "'y' is at the beginning of 'yes'.",
+      "zhHint": "y 在(ㄗㄞˋ)字(ㄗˋ)首(ㄕㄡˇ)時(ㄕˊ)是(ㄕˋ)子(ㄗˇ)音(ㄧㄣ)！",
+      "explanation": "Initial y is a consonant."
+    },
+    {
+      "id": "u1_q2_23",
+      "module": "1D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Which pair has the SAME beginning blend?",
+      "options": [
+        "plate / prince",
+        "brush / block",
+        "crown / crab",
+        "glass / grass"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Check both letters of the blend!",
+      "zhHint": "crown 和(ㄏㄢˋ) crab 都(ㄉㄡ)是(ㄕˋ) cr 開(ㄎㄞ)頭(ㄊㄡˊ)！",
+      "explanation": "crown & crab both start with cr-."
+    },
+    {
+      "id": "u1_q2_24",
+      "module": "1D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Put the ___ on the table and wear your ___!",
+      "options": [
+        "pram / plug",
+        "plate / glove",
+        "grass / brush",
+        "block / bread"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "You eat from a plate and wear a glove on your hand.",
+      "zhHint": "盤(ㄆㄢˊ)子(˙ㄗ) plate、手(ㄕㄡˇ)套(ㄊㄠˋ) glove！",
+      "explanation": "plate (pl-) and glove (gl-)."
+    },
+    {
+      "id": "u1_q2_25",
+      "module": "1D",
+      "type": "single",
+      "weakSpotTag": "SILENT_MB_TRAP",
+      "category": "Phonics",
+      "prompt": "Read aloud: 'He can climb with his thumb.' How many silent 'b' letters are in this sentence?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Count both 'climb' and 'thumb'!",
+      "zhHint": "climb 和(ㄏㄢˋ) thumb 各(ㄍㄜˋ)有(ㄧㄡˇ)一(ㄧ)個(˙ㄍㄜ)不(ㄅㄨˋ)發(ㄈㄚ)音(ㄧㄣ)的(˙ㄉㄜ) b！",
+      "explanation": "2 silent 'b' letters (climb, thumb)."
+    }
+  ]
+}
