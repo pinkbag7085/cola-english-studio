@@ -1,0 +1,1248 @@
+{
+  "schema": "cola_unit_v1",
+  "unitId": "g2_u2",
+  "unitCode": "U2",
+  "shortTitle": "Unit 2: My Face",
+  "fullTitle": "Unit 2: My Face & Descriptions",
+  "modules": [
+    {
+      "id": "2A",
+      "code": "2A",
+      "name": "Face & Adjectives",
+      "desc": "Face Parts & Opposites"
+    },
+    {
+      "id": "2B",
+      "code": "2B",
+      "name": "do/does & don't/doesn't",
+      "desc": "Questions & Short Answers"
+    },
+    {
+      "id": "2C",
+      "code": "2C",
+      "name": "Be vs. Do & Uncountable hair",
+      "desc": "Never 'a hair' or 'hairs'!"
+    },
+    {
+      "id": "2D",
+      "code": "2D",
+      "name": "Syllables & L3–L4 Blends",
+      "desc": "fl/fr/dr/tr & s-blends"
+    }
+  ],
+  "learnCards": [
+    {
+      "id": "u2_l1",
+      "module": "2A",
+      "title": "Face Parts & Describing Adjectives",
+      "rule": "Face parts: hair, nose, eye, ear, mouth, chin, freckles. Describing adjectives: big/small, long/short, pretty/ugly, thick/thin, fat/thin, blond, curly, straight.",
+      "audio": "She has long curly blond hair, big eyes, and cute freckles.",
+      "quickCheck": {
+        "q": "What is the opposite of 'curly hair'?",
+        "options": [
+          "thick hair",
+          "straight hair",
+          "blond hair"
+        ],
+        "answer": 1,
+        "feedback": "Yes! Curly hair <-> straight hair."
+      }
+    },
+    {
+      "id": "u2_l2",
+      "module": "2B",
+      "title": "do / does Questions ALWAYS Use Base Verb 'have'",
+      "rule": "When a question starts with Do or Does, the verb MUST be base verb HAVE: 'Does he have green hair?' (O) — NEVER 'Does he has green hair?' (X).",
+      "audio": "Does he have big ears? No, he doesn't. He has small ears.",
+      "quickCheck": {
+        "q": "Choose the ONLY correct question:",
+        "options": [
+          "Does she has curly hair?",
+          "Do she have curly hair?",
+          "Does she have curly hair?"
+        ],
+        "answer": 2,
+        "feedback": "Correct! Does + she + base verb HAVE."
+      }
+    },
+    {
+      "id": "u2_l3",
+      "module": "2B",
+      "title": "Negative Short Answers: don't vs. doesn't",
+      "rule": "Match the subject carefully: No, I / you / we / they DON'T. No, he / she / it / (one name) DOESN'T. For full answers: I/You/We/They HAVE big eyes; He/She/It/Name HAS long hair.",
+      "audio": "Do you have small eyes? No, I don't. Does Leo have freckles? No, he doesn't.",
+      "quickCheck": {
+        "q": "Do they have thick hair? Choose the correct negative short answer:",
+        "options": [
+          "No, they doesn't.",
+          "No, they don't.",
+          "No, they aren't."
+        ],
+        "answer": 1,
+        "feedback": "Great! 'Do they...' -> 'No, they don't.'"
+      }
+    },
+    {
+      "id": "u2_l4",
+      "module": "2C",
+      "title": "SUPER TRAP: Be-Verb Questions Use Be-Verb Answers!",
+      "rule": "If a question starts with Am / Is / Are, answer with Am / Is / Are — NEVER use don't/doesn't! Example: 'Is he a boy? No, he is not.' (O) — NEVER 'No, he doesn't.' (X). 'Are you a teacher? No, I am not.' (O).",
+      "audio": "Are you a teacher? No, I am not. Is she pretty? Yes, she is.",
+      "quickCheck": {
+        "q": "Is he a teacher? Pick the ONLY correct answer:",
+        "options": [
+          "No, he doesn't.",
+          "No, he don't.",
+          "No, he is not."
+        ],
+        "answer": 2,
+        "feedback": "Yes! Be-verb question ('Is he...?') MUST get a be-verb answer ('No, he is not.')."
+      }
+    },
+    {
+      "id": "u2_l5",
+      "module": "2C",
+      "title": "Uncountable Noun: 'hair' (NO 'a/an', NO '-s'!)",
+      "rule": "Hair has too many strands to count! NEVER put 'a/an' before hair and NEVER add '-s' to hair. Say 'thin hair', 'thick hair', 'blond hair' — NEVER 'a blond hair' or 'thin hairs'!",
+      "audio": "Do you have thin hair or thick hair? I have thick black hair.",
+      "quickCheck": {
+        "q": "Which sentence is 100% correct?",
+        "options": [
+          "She has a long hair.",
+          "She has long hairs.",
+          "She has long hair."
+        ],
+        "answer": 2,
+        "feedback": "Awesome! 'hair' is uncountable: no 'a' and no '-s'."
+      }
+    },
+    {
+      "id": "u2_l6",
+      "module": "2D",
+      "title": "Syllables & L3–L4 Blends (fl/fr/dr/tr & s-blends)",
+      "rule": "Count syllables by clapping vowel beats: straight (1), freckles (2), curly (2). Practice L3 blends (fl, fr, dr, tr: fly, flag, frog, friend, dress, drum, tree, truck) and L4 s-blends (sc, sk, sm, sn, sl, sp, st, sw: scarf, skates, smile, snail, slide, spade, stool, swan).",
+      "audio": "My friend plays a drum near the tree. Look at the snail smile on the slide!",
+      "quickCheck": {
+        "q": "How many syllables are in the word 'freckles'?",
+        "options": [
+          "1 syllable",
+          "2 syllables",
+          "3 syllables"
+        ],
+        "answer": 1,
+        "feedback": "Right! freck-les has 2 syllables."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "u2_f1",
+      "module": "2A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Spell the small brown dots on a face (2 syllables).",
+      "back": "freckles",
+      "phonics": "freck-les (fr- blend)",
+      "cross": "Don't forget the 'ck' and final 's'!"
+    },
+    {
+      "id": "u2_f2",
+      "module": "2A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Spell the adjective for hair that is NOT curly (silent gh).",
+      "back": "straight",
+      "phonics": "str-aigh-t (Long A, silent gh)",
+      "cross": "1 syllable! Watch the silent 'gh'."
+    },
+    {
+      "id": "u2_f3",
+      "module": "2A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "What is the opposite of 'thin hair'?",
+      "back": "thick hair",
+      "phonics": "th-i-ck (Short I)",
+      "cross": "thin hair (稀疏) <-> thick hair (厚重)."
+    },
+    {
+      "id": "u2_f4",
+      "module": "2A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Spell the adjective for yellow/gold hair.",
+      "back": "blond",
+      "phonics": "bl-o-nd (L1 + L6 blends)",
+      "cross": "No 'a' before hair: 'blond hair'."
+    },
+    {
+      "id": "u2_f5",
+      "module": "2B",
+      "tag": "HAVE_HAS_DO_DOES",
+      "front": "Fix the error: 'Does he has big ears?'",
+      "back": "Does he have big ears?",
+      "phonics": "Does + base verb HAVE",
+      "cross": "NEVER use 'has' after 'does'!"
+    },
+    {
+      "id": "u2_f6",
+      "module": "2B",
+      "tag": "HAVE_HAS_DO_DOES",
+      "front": "Answer negatively: 'Does Emma have freckles?'",
+      "back": "No, she doesn't.",
+      "phonics": "Does -> doesn't",
+      "cross": "Match 'Emma' -> 'she' -> 'doesn't'."
+    },
+    {
+      "id": "u2_f7",
+      "module": "2B",
+      "tag": "HAVE_HAS_DO_DOES",
+      "front": "Complete: 'Ben and Daisy ___ black hair.' (has / have)",
+      "back": "have",
+      "phonics": "2 names = they -> have",
+      "cross": "Two names together are plural -> HAVE."
+    },
+    {
+      "id": "u2_f8",
+      "module": "2C",
+      "tag": "SUBJECT_VERB_AGREE",
+      "front": "Fix the error: 'Are you a teacher? No, I don't.'",
+      "back": "No, I am not.",
+      "phonics": "Be-verb Q -> Be-verb A",
+      "cross": "Never answer an Are/Is question with don't/doesn't!"
+    },
+    {
+      "id": "u2_f9",
+      "module": "2C",
+      "tag": "UNCOUNTABLE_HAIR",
+      "front": "Fix TWO errors: 'He has a short hairs.'",
+      "back": "He has short hair.",
+      "phonics": "hair = uncountable",
+      "cross": "Drop BOTH 'a' AND '-s' for hair!"
+    },
+    {
+      "id": "u2_f10",
+      "module": "2D",
+      "tag": "SYLLABLE_TRAP",
+      "front": "How many syllables? 'straight', 'curly', 'freckles', 'syllables'",
+      "back": "1, 2, 2, 3",
+      "phonics": "straight(1), cur-ly(2), freck-les(2), syl-la-bles(3)",
+      "cross": "'straight' is long to spell but only 1 syllable!"
+    },
+    {
+      "id": "u2_f11",
+      "module": "2D",
+      "tag": "CONSONANT_BLENDS",
+      "front": "Name 2 words each for fl-, fr-, dr-, tr- (Lesson 3).",
+      "back": "fly/flag, frog/friend, dress/drum, tree/truck",
+      "phonics": "L3 blends",
+      "cross": "Watch the silent 'i' in friend (fr-ie-nd)!"
+    },
+    {
+      "id": "u2_f12",
+      "module": "2D",
+      "tag": "CONSONANT_BLENDS",
+      "front": "Name 4 s-blend words from Lesson 4 (sc/sk/sm/sn/sl/sp/st/sw).",
+      "back": "scarf, skates, smile, snail (also slide, spade, stool, swan)",
+      "phonics": "L4 s-blends",
+      "cross": "Hear the crisp /s/ before the second consonant."
+    }
+  ],
+  "sentenceTrain": [
+    {
+      "id": "u2_t1",
+      "module": "2A",
+      "hint": "Question asking about hair color",
+      "answer": "What color hair do you have?",
+      "tokens": [
+        "hair",
+        "What",
+        "have?",
+        "do",
+        "color",
+        "you"
+      ]
+    },
+    {
+      "id": "u2_t2",
+      "module": "2B",
+      "hint": "Does question + base verb have",
+      "answer": "Does he have big ears?",
+      "tokens": [
+        "big",
+        "Does",
+        "ears?",
+        "have",
+        "he"
+      ]
+    },
+    {
+      "id": "u2_t3",
+      "module": "2B",
+      "hint": "Two names take plural 'have'",
+      "answer": "Ben and Daisy have black hair.",
+      "tokens": [
+        "black",
+        "have",
+        "Ben",
+        "hair.",
+        "Daisy",
+        "and"
+      ]
+    },
+    {
+      "id": "u2_t4",
+      "module": "2C",
+      "hint": "Be-verb question answered with be-verb",
+      "answer": "Are you a teacher? No, I am not.",
+      "tokens": [
+        "not.",
+        "Are",
+        "No,",
+        "a",
+        "you",
+        "am",
+        "teacher?",
+        "I"
+      ]
+    },
+    {
+      "id": "u2_t5",
+      "module": "2C",
+      "hint": "Uncountable hair (no a, no s)",
+      "answer": "She has long straight blond hair.",
+      "tokens": [
+        "blond",
+        "She",
+        "hair.",
+        "straight",
+        "has",
+        "long"
+      ]
+    },
+    {
+      "id": "u2_t6",
+      "module": "2D",
+      "hint": "L3/L4 blends in one sentence",
+      "answer": "My friend can smile on the slide.",
+      "tokens": [
+        "slide.",
+        "My",
+        "can",
+        "the",
+        "friend",
+        "on",
+        "smile"
+      ]
+    }
+  ],
+  "quiz1": [
+    {
+      "id": "u2_q1_1",
+      "module": "2A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which part of the face is below your mouth?",
+      "options": [
+        "nose",
+        "ear",
+        "chin",
+        "eye"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Touch below your lower lip.",
+      "zhHint": "嘴(ㄗㄨㄟˇ)巴(ㄅㄚ)下(ㄒㄧㄚˋ)面(ㄇㄧㄢˋ)是(ㄕˋ)下(ㄒㄧㄚˋ)巴(ㄅㄚ) chin！",
+      "explanation": "Your chin is below your mouth."
+    },
+    {
+      "id": "u2_q1_2",
+      "module": "2A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "What is the opposite of 'pretty'?",
+      "options": [
+        "ugly",
+        "blond",
+        "curly",
+        "thick"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "Think of the opposite pair.",
+      "zhHint": "pretty 的(˙ㄉㄜ)相(ㄒㄧㄤ)反(ㄈㄢˇ)詞(ㄘˊ)是(ㄕˋ) ugly！",
+      "explanation": "pretty <-> ugly."
+    },
+    {
+      "id": "u2_q1_3",
+      "module": "2A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "My sister has ___ hair. It has lots of waves and loops!",
+      "options": [
+        "straight",
+        "curly",
+        "small",
+        "ugly"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Loops and waves = curly.",
+      "zhHint": "捲(ㄐㄩㄢˇ)髮(ㄈㄚˇ)是(ㄕˋ) curly hair！",
+      "explanation": "curly hair."
+    },
+    {
+      "id": "u2_q1_4",
+      "module": "2A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "She has cute brown ___ on her cheeks and nose.",
+      "options": [
+        "chins",
+        "freckles",
+        "ears",
+        "mouths"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Small brown dots on the face.",
+      "zhHint": "臉(ㄌㄧㄢˇ)上(ㄕㄤˋ)的(˙ㄉㄜ)雀(ㄑㄩㄝˋ)斑(ㄅㄢ)叫(ㄐㄧㄠˋ) freckles！",
+      "explanation": "freckles."
+    },
+    {
+      "id": "u2_q1_5",
+      "module": "2A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Choose the correct spelling for hair with NO curls:",
+      "options": [
+        "strait",
+        "straite",
+        "straight",
+        "stright"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Includes silent 'gh'.",
+      "zhHint": "直(ㄓˊ)髮(ㄈㄚˇ) straight 中(ㄓㄨㄥ)間(ㄐㄧㄢ)有(ㄧㄡˇ)不(ㄅㄨˋ)發(ㄈㄚ)音(ㄧㄣ)的(˙ㄉㄜ) gh！",
+      "explanation": "straight."
+    },
+    {
+      "id": "u2_q1_6",
+      "module": "2B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Does he ___ big ears?",
+      "options": [
+        "has",
+        "have",
+        "is",
+        "are"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "After 'Does', ALWAYS use base verb have!",
+      "zhHint": "Does 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)必(ㄅㄧˋ)須(ㄒㄩ)用(ㄩㄥˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) have！",
+      "explanation": "Does he have big ears?"
+    },
+    {
+      "id": "u2_q1_7",
+      "module": "2B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Do you have small eyes? No, I ___.",
+      "options": [
+        "doesn't",
+        "am not",
+        "don't",
+        "hasn't"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "I -> don't.",
+      "zhHint": "主(ㄓㄨˇ)詞(ㄘˊ)是(ㄕˋ) I，否(ㄈㄡˇ)定(ㄉㄧㄥˋ)用(ㄩㄥˋ) don't！",
+      "explanation": "No, I don't."
+    },
+    {
+      "id": "u2_q1_8",
+      "module": "2B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Does Max have a big mouth? No, he ___.",
+      "options": [
+        "don't",
+        "doesn't",
+        "isn't",
+        "aren't"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "he -> doesn't.",
+      "zhHint": "主(ㄓㄨˇ)詞(ㄘˊ)是(ㄕˋ) he，否(ㄈㄡˇ)定(ㄉㄧㄥˋ)用(ㄩㄥˋ) doesn't！",
+      "explanation": "No, he doesn't."
+    },
+    {
+      "id": "u2_q1_9",
+      "module": "2B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Emma and Lucas ___ brown eyes.",
+      "options": [
+        "has",
+        "is",
+        "have",
+        "does"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Two people = they -> have.",
+      "zhHint": "兩(ㄌㄧㄤˇ)個(˙ㄍㄜ)人(ㄖㄣˊ)是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，要(ㄧㄠˋ)用(ㄩㄥˋ) have！",
+      "explanation": "Plural subject takes 'have'."
+    },
+    {
+      "id": "u2_q1_10",
+      "module": "2B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "___ your cat have green eyes?",
+      "options": [
+        "Do",
+        "Does",
+        "Is",
+        "Are"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "your cat = it -> Does.",
+      "zhHint": "一(ㄧ)隻(ㄓ)貓(ㄇㄠ)是(ㄕˋ) it，要(ㄧㄠˋ)用(ㄩㄥˋ) Does！",
+      "explanation": "Does your cat have...?"
+    },
+    {
+      "id": "u2_q1_11",
+      "module": "2C",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Are you a teacher? No, I ___ not.",
+      "options": [
+        "do",
+        "does",
+        "am",
+        "is"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Be-verb question -> be-verb answer!",
+      "zhHint": "Are 問(ㄨㄣˋ)句(ㄐㄩˋ)要(ㄧㄠˋ)用(ㄩㄥˋ) be 動(ㄉㄨㄥˋ)詞(ㄘˊ) am 回(ㄏㄨㄟˊ)答(ㄉㄚˊ)！",
+      "explanation": "No, I am not."
+    },
+    {
+      "id": "u2_q1_12",
+      "module": "2C",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Is he a boy? No, he ___.",
+      "options": [
+        "doesn't",
+        "don't",
+        "is not",
+        "has not"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Question starts with 'Is' -> answer with 'is not'!",
+      "zhHint": "Is 問(ㄨㄣˋ)句(ㄐㄩˋ)不(ㄅㄨˋ)可(ㄎㄜˇ)以(ㄧˇ)用(ㄩㄥˋ) doesn't 回(ㄏㄨㄟˊ)答(ㄉㄚˊ)！",
+      "explanation": "No, he is not."
+    },
+    {
+      "id": "u2_q1_13",
+      "module": "2C",
+      "type": "single",
+      "weakSpotTag": "UNCOUNTABLE_HAIR",
+      "category": "Grammar",
+      "prompt": "Do you have thin ___?",
+      "options": [
+        "hair",
+        "hairs",
+        "a hair",
+        "an hair"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "'hair' is uncountable — never add -s!",
+      "zhHint": "hair 不(ㄅㄨˋ)可(ㄎㄜˇ)數(ㄕㄨˇ)，絕(ㄐㄩㄝˊ)對(ㄉㄨㄟˋ)不(ㄅㄨˋ)可(ㄎㄜˇ)加(ㄐㄧㄚ) s！",
+      "explanation": "thin hair."
+    },
+    {
+      "id": "u2_q1_14",
+      "module": "2C",
+      "type": "single",
+      "weakSpotTag": "UNCOUNTABLE_HAIR",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY correct sentence:",
+      "options": [
+        "He has a black hair.",
+        "He has black hairs.",
+        "He has black hair.",
+        "He have black hair."
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "No 'a', no '-s', and 'He' takes 'has'.",
+      "zhHint": "He 配(ㄆㄟˋ) has，而(ㄦˊ)且(ㄑㄧㄝˇ) hair 不(ㄅㄨˋ)加(ㄐㄧㄚ) a 也(ㄧㄝˇ)不(ㄅㄨˋ)加(ㄐㄧㄚ) s！",
+      "explanation": "He has black hair."
+    },
+    {
+      "id": "u2_q1_15",
+      "module": "2C",
+      "type": "single",
+      "weakSpotTag": "UNCOUNTABLE_HAIR",
+      "category": "Grammar",
+      "prompt": "What color ___ do you have?",
+      "options": [
+        "hairs",
+        "hair",
+        "a hair",
+        "the hairs"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Uncountable 'hair'.",
+      "zhHint": "問(ㄨㄣˋ)髮(ㄈㄚˇ)色(ㄙㄜˋ)是(ㄕˋ) What color hair！",
+      "explanation": "What color hair do you have?"
+    },
+    {
+      "id": "u2_q1_16",
+      "module": "2D",
+      "type": "single",
+      "weakSpotTag": "SYLLABLE_TRAP",
+      "category": "Phonics",
+      "prompt": "How many syllables are in 'straight'?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "Clap once: straight!",
+      "zhHint": "straight 只(ㄓˇ)有(ㄧㄡˇ)一(ㄧ)個(˙ㄍㄜ)母(ㄇㄨˇ)音(ㄧㄣ)節(ㄐㄧㄝˊ)拍(ㄆㄞ)！",
+      "explanation": "straight = 1 syllable."
+    },
+    {
+      "id": "u2_q1_17",
+      "module": "2D",
+      "type": "single",
+      "weakSpotTag": "SYLLABLE_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word has 2 syllables, just like 'freckles'?",
+      "options": [
+        "nose",
+        "curly",
+        "chin",
+        "blond"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "cur-ly = 2 beats!",
+      "zhHint": "cur-ly 跟(ㄍㄣ) freck-les 都(ㄉㄡ)是(ㄕˋ)兩(ㄌㄧㄤˇ)個(˙ㄍㄜ)音(ㄧㄣ)節(ㄐㄧㄝˊ)！",
+      "explanation": "curly (2 syllables)."
+    },
+    {
+      "id": "u2_q1_18",
+      "module": "2D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Which word starts with the same blend as 'frog'?",
+      "options": [
+        "flag",
+        "friend",
+        "dress",
+        "tree"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Look for fr- at the start.",
+      "zhHint": "frog 和(ㄏㄢˋ) friend 都(ㄉㄡ)是(ㄕˋ) fr 開(ㄎㄞ)頭(ㄊㄡˊ)！",
+      "explanation": "frog and friend start with fr-."
+    },
+    {
+      "id": "u2_q1_19",
+      "module": "2D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Which word starts with an s-blend?",
+      "options": [
+        "drum",
+        "skates",
+        "truck",
+        "fly"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "s-blends start with s + consonant.",
+      "zhHint": "skates 是(ㄕˋ) sk 開(ㄎㄞ)頭(ㄊㄡˊ)的(˙ㄉㄜ) s-blend！",
+      "explanation": "skates (sk-)."
+    },
+    {
+      "id": "u2_q1_20",
+      "module": "2D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "The white ___ swims on the lake. (starts with sw-)",
+      "options": [
+        "snail",
+        "stool",
+        "swan",
+        "spade"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "A white bird starting with sw-.",
+      "zhHint": "天(ㄊㄧㄢ)鵝(ㄜˊ)是(ㄕˋ) sw 開(ㄎㄞ)頭(ㄊㄡˊ)的(˙ㄉㄜ) swan！",
+      "explanation": "swan (sw-)."
+    }
+  ],
+  "quiz2": [
+    {
+      "id": "u2_q2_1",
+      "module": "2C",
+      "type": "multi",
+      "weakSpotTag": "UNCOUNTABLE_HAIR",
+      "category": "Grammar",
+      "prompt": "Select ALL 100% correct sentences about hair:",
+      "options": [
+        "She has thick hair.",
+        "He has a blond hair.",
+        "Do you have thin hair?",
+        "They have curly hairs."
+      ],
+      "answers": [
+        0,
+        2
+      ],
+      "enHint": "Remember: hair NEVER uses 'a' or '-s'!",
+      "zhHint": "hair 不(ㄅㄨˋ)能(ㄋㄥˊ)加(ㄐㄧㄚ) a 也(ㄧㄝˇ)不(ㄅㄨˋ)能(ㄋㄥˊ)加(ㄐㄧㄚ) s！",
+      "explanation": "Only 'thick hair' and 'thin hair' are correct."
+    },
+    {
+      "id": "u2_q2_2",
+      "module": "2B",
+      "type": "multi",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Select ALL correct questions:",
+      "options": [
+        "Does she have freckles?",
+        "Does he has small eyes?",
+        "Do they have long hair?",
+        "How many eyes does it have?"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "enHint": "Always use base verb 'have' after do/does.",
+      "zhHint": "do 或(ㄏㄨㄛˋ) does 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)都(ㄉㄡ)要(ㄧㄠˋ)用(ㄩㄥˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) have！",
+      "explanation": "Only 'Does he has' is wrong."
+    },
+    {
+      "id": "u2_q2_3",
+      "module": "2C",
+      "type": "multi",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Select ALL correct Q&A pairs:",
+      "options": [
+        "Is he tall? No, he isn't.",
+        "Is she a student? No, she doesn't.",
+        "Are you happy? No, I am not.",
+        "Does he have a nose? No, he doesn't."
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "enHint": "Be-verb questions need be-verb answers; Do/Does questions need don't/doesn't!",
+      "zhHint": "Be 動(ㄉㄨㄥˋ)詞(ㄘˊ)問(ㄨㄣˋ)就(ㄐㄧㄡˋ)用(ㄩㄥˋ) Be 動(ㄉㄨㄥˋ)詞(ㄘˊ)答(ㄉㄚˊ)！",
+      "explanation": "'Is she...? No, she doesn't.' mixes up be-verb and do-verb."
+    },
+    {
+      "id": "u2_q2_4",
+      "module": "2D",
+      "type": "multi",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Select ALL s-blend words (Lesson 4):",
+      "options": [
+        "scarf",
+        "smile",
+        "drum",
+        "snail"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "enHint": "s-blends start with s + another consonant.",
+      "zhHint": "s 開(ㄎㄞ)頭(ㄊㄡˊ)的(˙ㄉㄜ)子(ㄗˇ)音(ㄧㄣ)群(ㄑㄩㄣˊ)才(ㄘㄞˊ)是(ㄕˋ) s-blend！",
+      "explanation": "scarf, smile, snail are s-blends; drum is dr-."
+    },
+    {
+      "id": "u2_q2_5",
+      "module": "2D",
+      "type": "multi",
+      "weakSpotTag": "SYLLABLE_TRAP",
+      "category": "Phonics",
+      "prompt": "Select ALL 2-syllable words:",
+      "options": [
+        "freckles",
+        "pretty",
+        "straight",
+        "ugly"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "enHint": "Clap each word: freck-les, pret-ty, ug-ly.",
+      "zhHint": "拍(ㄆㄞ)手(ㄕㄡˇ)數(ㄕㄨˇ)音(ㄧㄣ)節(ㄐㄧㄝˊ)：straight 只(ㄓˇ)有(ㄧㄡˇ)一(ㄧ)拍(ㄆㄞ)！",
+      "explanation": "freckles, pretty, and ugly have 2 syllables."
+    },
+    {
+      "id": "u2_q2_6",
+      "module": "2A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "My grandma has ___ hair (not thick).",
+      "options": [
+        "fat",
+        "thin",
+        "big",
+        "pretty"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Opposite of thick hair.",
+      "zhHint": "稀(ㄒㄧ)疏(ㄕㄨ)的(˙ㄉㄜ)頭(ㄊㄡˊ)髮(ㄈㄚˇ)是(ㄕˋ) thin hair！",
+      "explanation": "thin hair."
+    },
+    {
+      "id": "u2_q2_7",
+      "module": "2A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Look at my picture! I do not have a funny ___ and a big ___.",
+      "options": [
+        "nose / mouth",
+        "hairs / eyes",
+        "chins / ears",
+        "freckle / hair"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "Notice 'a' needs singular countable nouns!",
+      "zhHint": "a 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)要(ㄧㄠˋ)配(ㄆㄟˋ)單(ㄉㄢ)數(ㄕㄨˋ)名(ㄇㄧㄥˊ)詞(ㄘˊ) nose 和(ㄏㄢˋ) mouth！",
+      "explanation": "a funny nose and a big mouth."
+    },
+    {
+      "id": "u2_q2_8",
+      "module": "2A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which pair is NOT an opposite pair?",
+      "options": [
+        "big / small",
+        "long / short",
+        "thick / thin",
+        "blond / curly"
+      ],
+      "answers": [
+        3
+      ],
+      "enHint": "Blond is a color; curly is a shape.",
+      "zhHint": "blond 是(ㄕˋ)顏(ㄧㄢˊ)色(ㄙㄜˋ)，curly 是(ㄕˋ)捲(ㄐㄩㄢˇ)度(ㄉㄨˋ)，不(ㄅㄨˋ)是(ㄕˋ)反(ㄈㄢˇ)義(ㄧˋ)詞(ㄘˊ)！",
+      "explanation": "blond / curly are not opposites."
+    },
+    {
+      "id": "u2_q2_9",
+      "module": "2A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "He has a big ___ on his face when he is happy.",
+      "options": [
+        "smile",
+        "stool",
+        "spade",
+        "scarf"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "Starts with sm-.",
+      "zhHint": "開(ㄎㄞ)心(ㄒㄧㄣ)時(ㄕˊ)臉(ㄌㄧㄢˇ)上(ㄕㄤˋ)會(ㄏㄨㄟˋ)有(ㄧㄡˇ)微(ㄨㄟˊ)笑(ㄒㄧㄠˋ) smile！",
+      "explanation": "smile."
+    },
+    {
+      "id": "u2_q2_10",
+      "module": "2A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which word is spelled CORRECTLY?",
+      "options": [
+        "frekles",
+        "freckles",
+        "freckels",
+        "frackles"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "fr-e-ck-l-e-s.",
+      "zhHint": "雀(ㄑㄩㄝˋ)斑(ㄅㄢ)拼(ㄆㄧㄣ)作(ㄗㄨㄛˋ) f-r-e-c-k-l-e-s！",
+      "explanation": "freckles."
+    },
+    {
+      "id": "u2_q2_11",
+      "module": "2B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Does Owen ___ straight hair? Yes, he ___.",
+      "options": [
+        "has / does",
+        "have / does",
+        "have / do",
+        "has / is"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Does + have; answer with does.",
+      "zhHint": "Does 後(ㄏㄡˋ)用(ㄩㄥˋ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) have，回(ㄏㄨㄟˊ)答(ㄉㄚˊ)也(ㄧㄝˇ)用(ㄩㄥˋ) does！",
+      "explanation": "Does Owen have...? Yes, he does."
+    },
+    {
+      "id": "u2_q2_12",
+      "module": "2B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Do you and Zoe ___ freckles? No, we ___.",
+      "options": [
+        "has / doesn't",
+        "have / don't",
+        "have / aren't",
+        "has / don't"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "you and Zoe = we -> have / don't.",
+      "zhHint": "兩(ㄌㄧㄤˇ)個(˙ㄍㄜ)人(ㄖㄣˊ)用(ㄩㄥˋ) we，否(ㄈㄡˇ)定(ㄉㄧㄥˋ)用(ㄩㄥˋ) don't！",
+      "explanation": "have / don't."
+    },
+    {
+      "id": "u2_q2_13",
+      "module": "2B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "My little brother ___ not have big ears.",
+      "options": [
+        "do",
+        "does",
+        "is",
+        "are"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "My little brother = he -> does not have.",
+      "zhHint": "單(ㄉㄢ)數(ㄕㄨˋ)主(ㄓㄨˇ)詞(ㄘˊ)否(ㄈㄡˇ)定(ㄉㄧㄥˋ)用(ㄩㄥˋ) does not！",
+      "explanation": "does not have."
+    },
+    {
+      "id": "u2_q2_14",
+      "module": "2B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "Spot the WRONG sentence:",
+      "options": [
+        "Does it have two eyes?",
+        "Yes, it does.",
+        "No, it doesn't.",
+        "It have two eyes."
+      ],
+      "answers": [
+        3
+      ],
+      "enHint": "'It' needs 'has', not 'have'.",
+      "zhHint": "It 是(ㄕˋ)第(ㄉㄧˋ)三(ㄙㄢ)人(ㄖㄣˊ)稱(ㄔㄥ)單(ㄉㄢ)數(ㄕㄨˋ)，要(ㄧㄠˋ)用(ㄩㄥˋ) has！",
+      "explanation": "'It have' is wrong; it must be 'It has'."
+    },
+    {
+      "id": "u2_q2_15",
+      "module": "2B",
+      "type": "single",
+      "weakSpotTag": "HAVE_HAS_DO_DOES",
+      "category": "Grammar",
+      "prompt": "How many ears ___ Nora and Jack ___?",
+      "options": [
+        "does / have",
+        "do / have",
+        "do / has",
+        "does / has"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Nora and Jack = they -> do + have.",
+      "zhHint": "兩(ㄌㄧㄤˇ)個(˙ㄍㄜ)人(ㄖㄣˊ)用(ㄩㄥˋ) do 加(ㄐㄧㄚ)原(ㄩㄢˊ)形(ㄒㄧㄥˊ) have！",
+      "explanation": "do Nora and Jack have?"
+    },
+    {
+      "id": "u2_q2_16",
+      "module": "2C",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Is Mia pretty? Yes, ___.",
+      "options": [
+        "she does",
+        "she is",
+        "she's",
+        "she has"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Be-verb question, and no contraction in positive short answer!",
+      "zhHint": "Is 問(ㄨㄣˋ)句(ㄐㄩˋ)用(ㄩㄥˋ) is 答(ㄉㄚˊ)，肯(ㄎㄣˇ)定(ㄉㄧㄥˋ)簡(ㄐㄧㄢˇ)答(ㄉㄚˊ)不(ㄅㄨˋ)縮(ㄙㄨㄛ)寫(ㄒㄧㄝˇ)！",
+      "explanation": "Yes, she is."
+    },
+    {
+      "id": "u2_q2_17",
+      "module": "2C",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "Are they your friends? No, ___.",
+      "options": [
+        "they don't",
+        "they doesn't",
+        "they are not",
+        "they isn't"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Question starts with 'Are' -> answer with 'are not'.",
+      "zhHint": "Are 問(ㄨㄣˋ)句(ㄐㄩˋ)要(ㄧㄠˋ)用(ㄩㄥˋ) are not 回(ㄏㄨㄟˊ)答(ㄉㄚˊ)！",
+      "explanation": "No, they are not."
+    },
+    {
+      "id": "u2_q2_18",
+      "module": "2C",
+      "type": "single",
+      "weakSpotTag": "UNCOUNTABLE_HAIR",
+      "category": "Grammar",
+      "prompt": "Which sentence has a MISTAKE?",
+      "options": [
+        "Her hair is long.",
+        "My hair is black.",
+        "His hairs are short.",
+        "Do you have thick hair?"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "'hair' is uncountable -> singular 'is', NO '-s'!",
+      "zhHint": "hair 不(ㄅㄨˋ)可(ㄎㄜˇ)加(ㄐㄧㄚ) s，也(ㄧㄝˇ)要(ㄧㄠˋ)配(ㄆㄟˋ) is！",
+      "explanation": "It should be 'His hair is short.'"
+    },
+    {
+      "id": "u2_q2_19",
+      "module": "2C",
+      "type": "single",
+      "weakSpotTag": "SUBJECT_VERB_AGREE",
+      "category": "Grammar",
+      "prompt": "___ your brother tall? No, he ___.",
+      "options": [
+        "Does / doesn't",
+        "Is / isn't",
+        "Is / doesn't",
+        "Do / don't"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "'tall' is an adjective -> use be-verb Is / isn't!",
+      "zhHint": "形(ㄒㄧㄥˊ)容(ㄖㄨㄥˊ)詞(ㄘˊ) tall 要(ㄧㄠˋ)用(ㄩㄥˋ) Be 動(ㄉㄨㄥˋ)詞(ㄘˊ) Is / isn't！",
+      "explanation": "Is your brother tall? No, he isn't."
+    },
+    {
+      "id": "u2_q2_20",
+      "module": "2C",
+      "type": "single",
+      "weakSpotTag": "UNCOUNTABLE_HAIR",
+      "category": "Grammar",
+      "prompt": "Choose the best answer: 'What color is your hair?'",
+      "options": [
+        "My hair are brown.",
+        "My hairs is brown.",
+        "My hair is brown.",
+        "My hair have brown."
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "'hair' is uncountable -> takes singular 'is'.",
+      "zhHint": "hair 不(ㄅㄨˋ)可(ㄎㄜˇ)數(ㄕㄨˇ)，視(ㄕˋ)為(ㄨㄟˊ)單(ㄉㄢ)數(ㄕㄨˋ)配(ㄆㄟˋ) is！",
+      "explanation": "My hair is brown."
+    },
+    {
+      "id": "u2_q2_21",
+      "module": "2D",
+      "type": "single",
+      "weakSpotTag": "SYLLABLE_TRAP",
+      "category": "Phonics",
+      "prompt": "How many syllables are in the word 'syllables'?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "syl-la-bles = 3!",
+      "zhHint": "syl-la-bles 有(ㄧㄡˇ)三(ㄙㄢ)個(˙ㄍㄜ)音(ㄧㄣ)節(ㄐㄧㄝˊ)！",
+      "explanation": "3 syllables."
+    },
+    {
+      "id": "u2_q2_22",
+      "module": "2D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Which pair has the SAME beginning blend?",
+      "options": [
+        "fly / frog",
+        "dress / drum",
+        "tree / flag",
+        "slide / smile"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "dr- in dress and drum!",
+      "zhHint": "dress 和(ㄏㄢˋ) drum 都(ㄉㄡ)是(ㄕˋ) dr 開(ㄎㄞ)頭(ㄊㄡˊ)！",
+      "explanation": "dress & drum (dr-)."
+    },
+    {
+      "id": "u2_q2_23",
+      "module": "2D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Dig in the garden with a ___ and sit on a ___.",
+      "options": [
+        "spade / stool",
+        "swan / skates",
+        "scarf / snail",
+        "truck / tree"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "spade = shovel; stool = small seat.",
+      "zhHint": "鏟(ㄔㄢˇ)子(˙ㄗ) spade、凳(ㄉㄥˋ)子(˙ㄗ) stool！",
+      "explanation": "spade (sp-) and stool (st-)."
+    },
+    {
+      "id": "u2_q2_24",
+      "module": "2D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Which word does NOT start with an s-blend?",
+      "options": [
+        "skates",
+        "scarf",
+        "truck",
+        "swan"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "s-blends begin with the letter 's'.",
+      "zhHint": "找(ㄓㄠˇ)不(ㄅㄨˋ)是(ㄕˋ) s 開(ㄎㄞ)頭(ㄊㄡˊ)的(˙ㄉㄜ)字(ㄗˋ)！",
+      "explanation": "'truck' starts with tr-, not an s-blend."
+    },
+    {
+      "id": "u2_q2_25",
+      "module": "2D",
+      "type": "single",
+      "weakSpotTag": "SYLLABLE_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word has ONLY 1 syllable?",
+      "options": [
+        "freckles",
+        "pretty",
+        "blond",
+        "curly"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Clap: blond = 1 beat!",
+      "zhHint": "blond 只(ㄓˇ)有(ㄧ)個(˙ㄍㄜ)音(ㄧㄣ)節(ㄐㄧㄝˊ)！",
+      "explanation": "blond (1 syllable)."
+    }
+  ]
+}
