@@ -1,0 +1,143 @@
+[題號] Part A - Q1
+[題型] MC2
+[音檔台詞] excited
+[題目] Listen and choose the word with the SAME number of syllables. (聽音檔，選出音節數相同的字)
+[選項] January, November
+[正解] November
+[解析] ex-ci-ted (3音節) 與 No-vem-ber (3音節) 相同；Jan-u-ar-y 是 4 個音節。
+---
+[題號] Part A - Q2
+[題型] MC2
+[音檔台詞] February
+[題目] Listen and choose the word with the SAME number of syllables. (聽音檔，選出音節數相同的字)
+[選項] alligator, December
+[正解] alligator
+[解析] Feb-ru-ar-y (4音節) 與 al-li-ga-tor (4音節) 相同；De-cem-ber 是 3 個音節。
+---
+[題號] Part A - Q3
+[題型] MC2
+[音檔台詞] hungry
+[題目] Listen and choose the word with the SAME number of syllables. (聽音檔，選出音節數相同的字)
+[選項] bored, April
+[正解] April
+[解析] hun-gry (2音節) 與 A-pril (2音節) 相同；bored 只有 1 個音節。
+---
+[題號] Part A - Q4
+[題型] MC2
+[音檔台詞] summer
+[題目] Listen and choose the word with the SAME number of syllables. (聽音檔，選出音節數相同的字)
+[選項] crazy, June
+[正解] crazy
+[解析] sum-mer (2音節) 與 cra-zy (2音節) 相同；June 只有 1 個音節。
+---
+[題號] Part A - Q5
+[題型] MC2
+[音檔台詞] birthday
+[題目] Listen and choose the word with the SAME number of syllables. (聽音檔，選出音節數相同的字)
+[選項] scared, July
+[正解] July
+[解析] birth-day (2音節) 與 Ju-ly (2音節) 相同；scared 只有 1 個音節。
+---
+[題號] Part B - Q6
+[題型] PART_B
+[音檔台詞] envelope
+[題目] Type the beginning letter and choose vowel or consonant. (聽音檔，輸入開頭字母並選出母音或子音)
+[選項] vowel, consonant
+[正解] e - vowel
+[解析] envelope 以母音 e (Short E) 開頭，屬於母音 (vowel)。
+---
+[題號] Part B - Q7
+[題型] PART_B
+[音檔台詞] umbrella
+[題目] Type the beginning letter and choose vowel or consonant. (聽音檔，輸入開頭字母並選出母音或子音)
+[選項] vowel, consonant
+[正解] u - vowel
+[解析] umbrella 以母音 u (Short U) 開頭，屬於母音 (vowel)。
+---
+[題號] Part B - Q8
+[題型] PART_B
+[音檔台詞] pillow
+[題目] Type the beginning letter and choose vowel or consonant. (聽音檔，輸入開頭字母並選出母音或子音)
+[選項] vowel, consonant
+[正解] p - consonant
+[解析] pillow 以 p 開頭，p 是子音 (consonant)。
+---
+[題號] Part B - Q9
+[題型] PART_B
+[音檔台詞] igloo
+[題目] Type the beginning letter and choose vowel or consonant. (聽音檔，輸入開頭字母並選出母音或子音)
+[選項] vowel, consonant
+[正解] i - vowel
+[解析] igloo 以母音 i (Short I) 開頭，屬於母音 (vowel)。
+---
+[題號] Part B - Q10
+[題型] PART_B
+[音檔台詞] December
+[題目] Type the beginning letter and choose vowel or consonant. (聽音檔，輸入開頭字母並選出母音或子音)
+[選項] vowel, consonant
+[正解] d - consonant
+[解析] December 以 d 開頭，d 是子音 (consonant)。
+---
+[題號] Part C - Q11
+[題型] MC3
+[音檔台詞] sheep
+[題目] Listen and choose the word with the SAME vowel sound. (聽音檔，選出母音發音相同的字)
+[選項] sled, key, tent
+[正解] key
+[解析] Long E: sheep (ee) 與 key (ey) 都是長母音 E /iː/；sled 與 tent 是短母音 E (Short E)。
+---
+[題號] Part C - Q12
+[題型] MC3
+[音檔台詞] bell
+[題目] Listen and choose the word with the SAME vowel sound. (聽音檔，選出母音發音相同的字)
+[選項] peach, desk, tree
+[正解] desk
+[解析] Short E: bell 與 desk 都是短母音 E /ɛ/；peach (ea) 與 tree (ee) 是長母音 E (Long E)。
+---
+[題號] Part C - Q13
+[題型] MC3
+[音檔台詞] kite
+[題目] Listen and choose the word with the SAME vowel sound. (聽音檔，選出母音發音相同的字)
+[選項] pig, pie, milk
+[正解] pie
+[解析] Long I: kite (i-e) 與 pie (ie) 都是長母音 I /aɪ/；pig 與 milk 是短母音 I (Short I)。
+---
+[題號] Part C - Q14
+[題型] MC3
+[音檔台詞] swim
+[題目] Listen and choose the word with the SAME vowel sound. (聽音檔，選出母音發音相同的字)
+[選項] fish, sky, light
+[正解] fish
+[解析] Short I: swim 與 fish 都是短母音 I /ɪ/；sky (y) 與 light (igh) 是長母音 I (Long I)。
+---
+[題號] Part C - Q15
+[題型] MC3
+[音檔台詞] night
+[題目] Listen and choose the word with the SAME vowel sound. (聽音檔，選出母音發音相同的字)
+[選項] chin, twin, fly
+[正解] fly
+[解析] Long I: night (igh) 與 fly (y) 都是長母音 I /aɪ/；chin 與 twin 是短母音 I (Short I)。
+---
+[題號] Part D - Q16
+[題型] MC3
+[音檔台詞] Is Daisy thirsty?
+[題目] Listen and choose the ONLY 100% correct positive short answer. (聽問句，選出唯一正確的肯定簡答)
+[選項] Yes, she's.; Yes, she is.; Yes, she does.
+[正解] Yes, she is.
+[解析] Be動詞問句 (Is Daisy...?) 要用 Be動詞回答，且肯定簡答絕不可縮寫 (Yes, she is.)！
+---
+[題號] Part D - Q17
+[題型] MC3
+[音檔台詞] Jack says, I am very tired. What should Jack do?
+[題目] Listen and choose the best command for Jack. (聽句子，選出最適合給 Jack 的建議)
+[選項] Drink some water.; Eat a sandwich.; Take a nap.
+[正解] Take a nap.
+[解析] Unit 4 固定搭配：tired -> Take a nap. (thirsty -> Drink water; hungry -> Eat a sandwich)。
+---
+[題號] Part D - Q18
+[題型] MC3
+[音檔台詞] When is Nora's birthday? It is on April twelfth.
+[題目] Listen carefully. When is Nora's birthday? (仔細聽句子，Nora 的生日是幾月幾號？)
+[選項] April 2nd; April 12th; April 20th
+[正解] April 12th
+[解析] 音檔說 April twelfth，twelfth 是第 12 (12th)，注意不要和 2nd (second) 或 20th (twentieth) 混淆！
