@@ -273,9 +273,12 @@
       <h1 style="margin:0; font-size:21px; font-weight:900;">📚 Interactive Studio (<span data-zh="互(ㄏㄨˋ)動(ㄉㄨㄥˋ)課(ㄎㄜˋ)堂(ㄊㄤˊ)與(ㄩˇ)字(ㄗˋ)卡(ㄎㄚˇ)"></span>)</h1>
       <div style="font-size:13px; color:var(--muted);">LEVEL 1 — Current Unit (<span data-zh="目(ㄇㄨˋ)前(ㄑㄧㄢˊ)單(ㄉㄢ)元(ㄩㄢˊ)，未(ㄨㄟˋ)選(ㄒㄩㄢˇ)單(ㄉㄢ)元(ㄩㄢˊ)反(ㄈㄢˇ)灰(ㄏㄨㄟ)"></span>)</div>
     </div>
-    <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <button type="button" class="unit-pill active" id="unit-g2_u5" onclick="loadUnit('g2_u5')">✓ Unit 5: Birthdays</button>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="unit-pill dimmed" id="unit-g2_u1" onclick="loadUnit('g2_u1')">Unit 1: Body</button>
+      <button type="button" class="unit-pill dimmed" id="unit-g2_u2" onclick="loadUnit('g2_u2')">Unit 2: Face</button>
+      <button type="button" class="unit-pill dimmed" id="unit-g2_u3" onclick="loadUnit('g2_u3')">Unit 3: Clothing</button>
       <button type="button" class="unit-pill dimmed" id="unit-g2_u4" onclick="loadUnit('g2_u4')">Unit 4: Feelings</button>
+      <button type="button" class="unit-pill active" id="unit-g2_u5" onclick="loadUnit('g2_u5')">✓ Unit 5: Birthdays</button>
     </div>
   </section>
 
@@ -528,12 +531,19 @@
   async function loadUnit(unitId) {
     stopAllAudioAndTimers();
     currentUnitId = unitId;
-    ['g2_u5', 'g2_u4'].forEach(id => {
+    const UNIT_LABELS = {
+      g2_u1: 'Unit 1: Body',
+      g2_u2: 'Unit 2: Face',
+      g2_u3: 'Unit 3: Clothing',
+      g2_u4: 'Unit 4: Feelings',
+      g2_u5: 'Unit 5: Birthdays'
+    };
+    Object.keys(UNIT_LABELS).forEach(id => {
       const btn = document.getElementById('unit-' + id);
       if (!btn) return;
       const isAct = id === unitId;
       btn.className = 'unit-pill ' + (isAct ? 'active' : 'dimmed');
-      btn.textContent = (isAct ? '✓ ' : '') + (id === 'g2_u5' ? 'Unit 5: Birthdays' : 'Unit 4: Feelings');
+      btn.textContent = (isAct ? '✓ ' : '') + UNIT_LABELS[id];
     });
     try {
       currentUnit = await fetchUnitData(unitId);
