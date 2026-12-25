@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "entries": [
     {
       "key": "kangaroo",
@@ -379,6 +379,258 @@
       "audioScript": "June, July, and August are hot months. Emma wears shorts and a T-shirt.",
       "unit": "G2_Unit5",
       "date": "2026-12-18"
+    },
+    {
+      "key": "MC2|strawberry",
+      "type": "MC2",
+      "audioScript": "strawberry",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC2|scooter",
+      "type": "MC2",
+      "audioScript": "scooter",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC2|squirrel",
+      "type": "MC2",
+      "audioScript": "squirrel",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC2|playground",
+      "type": "MC2",
+      "audioScript": "playground",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC2|dragonfly",
+      "type": "MC2",
+      "audioScript": "dragonfly",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "PART_B|spade",
+      "type": "PART_B",
+      "audioScript": "spade",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "PART_B|ostrich",
+      "type": "PART_B",
+      "audioScript": "ostrich",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "PART_B|scrub",
+      "type": "PART_B",
+      "audioScript": "scrub",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "PART_B|acorn",
+      "type": "PART_B",
+      "audioScript": "acorn",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "PART_B|stool",
+      "type": "PART_B",
+      "audioScript": "stool",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|screen",
+      "type": "MC3",
+      "audioScript": "screen",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|springtime",
+      "type": "MC3",
+      "audioScript": "springtime",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|square",
+      "type": "MC3",
+      "audioScript": "square",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|snow",
+      "type": "MC3",
+      "audioScript": "snow",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|grape",
+      "type": "MC3",
+      "audioScript": "grape",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|lucas sees a green frog and a white swan near the slide",
+      "type": "MC3",
+      "audioScript": "Lucas sees a green frog and a white swan near the slide.",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|emma puts her skates on the wooden stool and smiles at her friend",
+      "type": "MC3",
+      "audioScript": "Emma puts her skates on the wooden stool and smiles at her friend.",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "TF|owen sprays water on the little green sprout on the street",
+      "type": "TF",
+      "audioScript": "Owen sprays water on the little green sprout on the street.",
+      "unit": "G2_Phonics_L1_L5",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC2|excited",
+      "type": "MC2",
+      "audioScript": "excited",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC2|february",
+      "type": "MC2",
+      "audioScript": "February",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC2|hungry",
+      "type": "MC2",
+      "audioScript": "hungry",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC2|summer",
+      "type": "MC2",
+      "audioScript": "summer",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC2|birthday",
+      "type": "MC2",
+      "audioScript": "birthday",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "PART_B|envelope",
+      "type": "PART_B",
+      "audioScript": "envelope",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "PART_B|umbrella",
+      "type": "PART_B",
+      "audioScript": "umbrella",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "PART_B|pillow",
+      "type": "PART_B",
+      "audioScript": "pillow",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "PART_B|igloo",
+      "type": "PART_B",
+      "audioScript": "igloo",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "PART_B|december",
+      "type": "PART_B",
+      "audioScript": "December",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|sheep",
+      "type": "MC3",
+      "audioScript": "sheep",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|bell",
+      "type": "MC3",
+      "audioScript": "bell",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|kite",
+      "type": "MC3",
+      "audioScript": "kite",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|swim",
+      "type": "MC3",
+      "audioScript": "swim",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|night",
+      "type": "MC3",
+      "audioScript": "night",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|is daisy thirsty",
+      "type": "MC3",
+      "audioScript": "Is Daisy thirsty?",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|jack says, i am very tired. what should jack do",
+      "type": "MC3",
+      "audioScript": "Jack says, I am very tired. What should Jack do?",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
+    },
+    {
+      "key": "MC3|when is nora's birthday? it is on april twelfth",
+      "type": "MC3",
+      "audioScript": "When is Nora's birthday? It is on April twelfth.",
+      "unit": "G2_Unit4_Unit5_R2",
+      "date": "2026-12-25"
     }
   ]
 }
