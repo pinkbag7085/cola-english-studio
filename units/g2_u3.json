@@ -1,0 +1,1251 @@
+{
+  "schema": "cola_unit_v1",
+  "unitId": "g2_u3",
+  "unitCode": "U3",
+  "shortTitle": "Unit 3: My Clothing",
+  "fullTitle": "Unit 3: My Clothing & Long/Short A",
+  "modules": [
+    {
+      "id": "3A",
+      "code": "3A",
+      "name": "Clothing & Opposites",
+      "desc": "Clothes, Colors & old/new"
+    },
+    {
+      "id": "3B",
+      "code": "3B",
+      "name": "this/that/these/those",
+      "desc": "Near/Far & is/are Match"
+    },
+    {
+      "id": "3C",
+      "code": "3C",
+      "name": ", but & Plural-Only Nouns",
+      "desc": "pants/glasses & a pair of"
+    },
+    {
+      "id": "3D",
+      "code": "3D",
+      "name": "Long/Short A & L5–L6",
+      "desc": "a-e/ai/ay/eigh & Blends"
+    }
+  ],
+  "learnCards": [
+    {
+      "id": "u3_l1",
+      "module": "3A",
+      "title": "Clothing Words & Describing Opposites",
+      "rule": "Clothing words: hat, coat, jacket, shirt, T-shirt, sweater, skirt, dress, pants, shorts, socks, stockings, shoes, underwear, glasses. Key opposites: old <-> new, dirty <-> clean.",
+      "audio": "This sweater is new and clean. Those shoes are old and dirty.",
+      "quickCheck": {
+        "q": "What is the opposite of 'dirty'?",
+        "options": [
+          "old",
+          "clean",
+          "new"
+        ],
+        "answer": 1,
+        "feedback": "Yes! dirty <-> clean, and old <-> new."
+      }
+    },
+    {
+      "id": "u3_l2",
+      "module": "3B",
+      "title": "this / that (Singular + is) vs. these / those (Plural + are)",
+      "rule": "NEAR: this (1, is) / these (2+, are). FAR: that (1, is) / those (2+, are). Examples: 'This apple is red.' 'That apple is red.' 'These apples are red.' 'Those apples are red.'",
+      "audio": "This shirt is blue, and those skirts are green.",
+      "quickCheck": {
+        "q": "Choose the correct sentence for TWO coats far away:",
+        "options": [
+          "That coats are old.",
+          "Those coats are old.",
+          "These coat is old."
+        ],
+        "answer": 1,
+        "feedback": "Spot on! Far + plural = Those ... are."
+      }
+    },
+    {
+      "id": "u3_l3",
+      "module": "3C",
+      "title": "Using ', but' to Connect Opposite Ideas",
+      "rule": "Use ', but' to join two opposite sentences — ALWAYS put a comma BEFORE 'but'! Example: 'These coats are old, but those coats are new.' 'This shirt is dirty, but that shirt is clean.'",
+      "audio": "This shirt is dirty, but that shirt is clean.",
+      "quickCheck": {
+        "q": "Which sentence uses 'but' with correct punctuation and meaning?",
+        "options": [
+          "This hat is new but that hat is new.",
+          "This hat is old, but that hat is new.",
+          "This hat is old but, that hat is new."
+        ],
+        "answer": 1,
+        "feedback": "Great! Comma goes BEFORE 'but', and 'old' contrasts with 'new'."
+      }
+    },
+    {
+      "id": "u3_l4",
+      "module": "3C",
+      "title": "Plural-Only Clothing Nouns & 'a pair of'",
+      "rule": "Clothes with two legs/parts are ALWAYS PLURAL (use ARE, never 'a/an'): pants, shorts, socks, stockings, tights, shoes, glasses. Example: 'What color are your glasses?' 'Her socks are green.' To count them, use 'a pair of' / 'three pairs of': 'I have a pair of new shoes.' 'She has three pairs of glasses.'",
+      "audio": "What color are your pants? My pants are blue. I have a pair of new shoes.",
+      "quickCheck": {
+        "q": "Pick the ONLY 100% correct question:",
+        "options": [
+          "What color is your glasses?",
+          "What color are your glasses?",
+          "What color is your pants?"
+        ],
+        "answer": 1,
+        "feedback": "Yes! 'glasses' and 'pants' are plural-only nouns, so they ALWAYS take ARE!"
+      }
+    },
+    {
+      "id": "u3_l5",
+      "module": "3D",
+      "title": "Long A (a-e, ai, ay, eigh) vs. Short A (-a- / a-)",
+      "rule": "Long A says its name /eɪ/: a-e (cape, cake, lake, rake, tape), ai (rain, train, brain), ay (hay), eigh (eight, weigh, sleigh). Short A says /æ/: cap, ran, hat, at, am, pan, rack, rat, rag, tag, black, hand, fan.",
+      "audio": "The cape is in the rain. Eight cakes are on the sleigh. Put the cap on the hat.",
+      "quickCheck": {
+        "q": "Which word has a DIFFERENT vowel sound from the others? (weigh / black / cake)",
+        "options": [
+          "weigh",
+          "black",
+          "cake"
+        ],
+        "answer": 1,
+        "feedback": "Awesome! 'weigh' and 'cake' are Long A; 'black' is Short A!"
+      }
+    },
+    {
+      "id": "u3_l6",
+      "module": "3D",
+      "title": "3-Letter Blends (L5) & Ending Blends (L6)",
+      "rule": "Lesson 5 (3-letter blends): scr- (scrub, screw), spr- (spray, sprout), str- (string, street), squ- (squid, squash). Lesson 6 (ending blends): -nd (pond, sand), -nk (tank, skunk), -nt (plant, tent), -mp (stamp, lamp).",
+      "audio": "Scrub the street and spray the sprout! A skunk sits by the pond near the tent and lamp.",
+      "quickCheck": {
+        "q": "Which word ends with the same blend as 'lamp'?",
+        "options": [
+          "plant",
+          "stamp",
+          "tank"
+        ],
+        "answer": 1,
+        "feedback": "Right! lamp and stamp both end with -mp."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "u3_f1",
+      "module": "3A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "Spell the warm knitted top you wear in winter.",
+      "back": "sweater",
+      "phonics": "sw-ea-ter (ea = Short E)",
+      "cross": "Watch 'ea' sounding like Short E in sw-ea-ter!"
+    },
+    {
+      "id": "u3_f2",
+      "module": "3A",
+      "tag": "SPELLING_LETTER_SWAP",
+      "front": "What are the 2 opposite pairs in Unit 3?",
+      "back": "old <-> new, dirty <-> clean",
+      "phonics": "Used with ', but'",
+      "cross": "Don't mix up old/new with dirty/clean."
+    },
+    {
+      "id": "u3_f3",
+      "module": "3B",
+      "tag": "THIS_THAT_THESE_THOSE",
+      "front": "Near + Singular vs. Near + Plural?",
+      "back": "this (is) / these (are)",
+      "phonics": "this apple is / these apples are",
+      "cross": "Check singular vs. plural noun before picking is/are!"
+    },
+    {
+      "id": "u3_f4",
+      "module": "3B",
+      "tag": "THIS_THAT_THESE_THOSE",
+      "front": "Far + Singular vs. Far + Plural?",
+      "back": "that (is) / those (are)",
+      "phonics": "that skirt is / those skirts are",
+      "cross": "Never write 'those skirt' or 'that skirts'!"
+    },
+    {
+      "id": "u3_f5",
+      "module": "3C",
+      "tag": "COMMA_BUT_TRAP",
+      "front": "Where does the comma go when joining two sentences with 'but'?",
+      "back": "Right BEFORE 'but' (, but)",
+      "phonics": "Clause 1, but Clause 2.",
+      "cross": "Never put the comma AFTER 'but'!"
+    },
+    {
+      "id": "u3_f6",
+      "module": "3C",
+      "tag": "PLURAL_ONLY_NOUN",
+      "front": "Name 5 plural-only clothing nouns that ALWAYS use 'are'.",
+      "back": "pants, shorts, socks, stockings, glasses (also shoes, tights)",
+      "phonics": "Always plural -> ARE",
+      "cross": "Never say 'a pants' or 'my glasses is'!"
+    },
+    {
+      "id": "u3_f7",
+      "module": "3C",
+      "tag": "PLURAL_ONLY_NOUN",
+      "front": "How do you say '一雙新鞋' and '三副眼鏡'?",
+      "back": "a pair of new shoes / three pairs of glasses",
+      "phonics": "a pair of / three pairs of",
+      "cross": "Add '-s' to 'pairs' when counting 2 or more!"
+    },
+    {
+      "id": "u3_f8",
+      "module": "3D",
+      "tag": "LONG_SHORT_A_TRAP",
+      "front": "List the 4 Long A spelling patterns from Unit 3.",
+      "back": "a-e, ai, ay, eigh",
+      "phonics": "cape, rain, hay, eight",
+      "cross": "'eigh' (eight, weigh, sleigh) is Long A!"
+    },
+    {
+      "id": "u3_f9",
+      "module": "3D",
+      "tag": "LONG_SHORT_A_TRAP",
+      "front": "Minimal pairs: cape vs. cap; rain vs. ran. Which has Long A?",
+      "back": "cape (a-e) and rain (ai)",
+      "phonics": "Long A vs. Short A",
+      "cross": "Magic 'e' or vowel team 'ai' makes Long A!"
+    },
+    {
+      "id": "u3_f10",
+      "module": "3D",
+      "tag": "LONG_SHORT_A_TRAP",
+      "front": "Which two rhyme? (train, pan, game, brain)",
+      "back": "train & brain",
+      "phonics": "-ain rime",
+      "cross": "Rhyming words share the EXACT ending sound (-ain)!"
+    },
+    {
+      "id": "u3_f11",
+      "module": "3D",
+      "tag": "CONSONANT_BLENDS",
+      "front": "Name 4 three-letter blends from Lesson 5.",
+      "back": "scr- (scrub/screw), spr- (spray/sprout), str- (string/street), squ- (squid/squash)",
+      "phonics": "L5 3-letter blends",
+      "cross": "Hear all 3 letters cleanly at the start!"
+    },
+    {
+      "id": "u3_f12",
+      "module": "3D",
+      "tag": "CONSONANT_BLENDS",
+      "front": "Name 4 ending blends from Lesson 6.",
+      "back": "-nd (pond/sand), -nk (tank/skunk), -nt (plant/tent), -mp (stamp/lamp)",
+      "phonics": "L6 ending blends",
+      "cross": "Don't drop the final consonant (-nt vs -nd)!"
+    }
+  ],
+  "sentenceTrain": [
+    {
+      "id": "u3_t1",
+      "module": "3B",
+      "hint": "Near singular + far singular with ', but'",
+      "answer": "This shirt is dirty, but that shirt is clean.",
+      "tokens": [
+        "that",
+        "dirty,",
+        "This",
+        "clean.",
+        "is",
+        "but",
+        "shirt",
+        "is",
+        "shirt"
+      ]
+    },
+    {
+      "id": "u3_t2",
+      "module": "3B",
+      "hint": "Near plural + far plural with ', but'",
+      "answer": "These coats are old, but those coats are new.",
+      "tokens": [
+        "old,",
+        "coats",
+        "These",
+        "new.",
+        "are",
+        "those",
+        "but",
+        "coats",
+        "are"
+      ]
+    },
+    {
+      "id": "u3_t3",
+      "module": "3C",
+      "hint": "Plural-only noun 'glasses' uses 'are'",
+      "answer": "What color are your glasses?",
+      "tokens": [
+        "glasses?",
+        "color",
+        "What",
+        "your",
+        "are"
+      ]
+    },
+    {
+      "id": "u3_t4",
+      "module": "3C",
+      "hint": "Using 'a pair of' for shoes",
+      "answer": "I have a pair of new shoes.",
+      "tokens": [
+        "shoes.",
+        "a",
+        "new",
+        "I",
+        "of",
+        "have",
+        "pair"
+      ]
+    },
+    {
+      "id": "u3_t5",
+      "module": "3C",
+      "hint": "Counting 3 pairs of glasses",
+      "answer": "She has three pairs of glasses.",
+      "tokens": [
+        "glasses.",
+        "three",
+        "has",
+        "of",
+        "She",
+        "pairs"
+      ]
+    },
+    {
+      "id": "u3_t6",
+      "module": "3D",
+      "hint": "Long A words in one sentence",
+      "answer": "Eight cakes are on the sleigh.",
+      "tokens": [
+        "sleigh.",
+        "are",
+        "cakes",
+        "the",
+        "Eight",
+        "on"
+      ]
+    }
+  ],
+  "quiz1": [
+    {
+      "id": "u3_q1_1",
+      "module": "3A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "You wear a warm ___ when it is cold outside.",
+      "options": [
+        "sweater",
+        "shorts",
+        "glasses",
+        "socks"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "A warm top for cold weather.",
+      "zhHint": "天(ㄊㄧㄢ)冷(ㄌㄥˇ)穿(ㄔㄨㄢ)的(˙ㄉㄜ)毛(ㄇㄠˊ)衣(ㄧ)是(ㄕˋ) sweater！",
+      "explanation": "sweater."
+    },
+    {
+      "id": "u3_q1_2",
+      "module": "3A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "My shoes are muddy. They are very ___!",
+      "options": [
+        "clean",
+        "new",
+        "dirty",
+        "yellow"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Muddy = not clean.",
+      "zhHint": "沾(ㄓㄢ)滿(ㄇㄢˇ)泥(ㄋㄧˊ)巴(ㄅㄚ)就(ㄐㄧㄡˋ)是(ㄕˋ)髒(ㄗㄤ)的(˙ㄉㄜ) dirty！",
+      "explanation": "dirty."
+    },
+    {
+      "id": "u3_q1_3",
+      "module": "3A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "What is the opposite of 'old'?",
+      "options": [
+        "dirty",
+        "new",
+        "clean",
+        "short"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "old <-> new.",
+      "zhHint": "old 的(˙ㄉㄜ)反(ㄈㄢˇ)義(ㄧˋ)詞(ㄘˊ)是(ㄕˋ) new！",
+      "explanation": "old <-> new."
+    },
+    {
+      "id": "u3_q1_4",
+      "module": "3A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which clothing item goes on your head?",
+      "options": [
+        "skirt",
+        "hat",
+        "shoes",
+        "pants"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "You wear it on top of your head.",
+      "zhHint": "戴(ㄉㄞˋ)在(ㄗㄞˋ)頭(ㄊㄡˊ)上(ㄕㄤˋ)的(˙ㄉㄜ)是(ㄕˋ)帽(ㄇㄠˋ)子(˙ㄗ) hat！",
+      "explanation": "hat."
+    },
+    {
+      "id": "u3_q1_5",
+      "module": "3A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Choose the correct spelling:",
+      "options": [
+        "sweter",
+        "sweater",
+        "sweeter",
+        "sweatar"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "sw-ea-ter.",
+      "zhHint": "毛(ㄇㄠˊ)衣(ㄧ)拼(ㄆㄧㄣ)作(ㄗㄨㄛˋ) s-w-e-a-t-e-r！",
+      "explanation": "sweater."
+    },
+    {
+      "id": "u3_q1_6",
+      "module": "3B",
+      "type": "single",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "The skirts ___ old.",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "has"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "'skirts' has -s -> plural -> are!",
+      "zhHint": "skirts 是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，要(ㄧㄠˋ)用(ㄩㄥˋ) are！",
+      "explanation": "The skirts are old."
+    },
+    {
+      "id": "u3_q1_7",
+      "module": "3B",
+      "type": "single",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "This sweater ___ new.",
+      "options": [
+        "are",
+        "is",
+        "am",
+        "have"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "'This sweater' is singular -> is!",
+      "zhHint": "This sweater 是(ㄕˋ)單(ㄉㄢ)數(ㄕㄨˋ)，要(ㄧㄠˋ)用(ㄩㄥˋ) is！",
+      "explanation": "This sweater is new."
+    },
+    {
+      "id": "u3_q1_8",
+      "module": "3B",
+      "type": "single",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "___ apples right here in my hand are red.",
+      "options": [
+        "This",
+        "That",
+        "These",
+        "Those"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Near + plural = These!",
+      "zhHint": "近(ㄐㄧㄣˋ)的(˙ㄉㄜ)複(ㄈㄨˋ)數(ㄕㄨˋ)要(ㄧㄠˋ)用(ㄩㄥˋ) These！",
+      "explanation": "These apples are red."
+    },
+    {
+      "id": "u3_q1_9",
+      "module": "3B",
+      "type": "single",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "___ jackets over there on the wall are blue.",
+      "options": [
+        "This",
+        "That",
+        "These",
+        "Those"
+      ],
+      "answers": [
+        3
+      ],
+      "enHint": "Far + plural = Those!",
+      "zhHint": "遠(ㄩㄢˇ)的(˙ㄉㄜ)複(ㄈㄨˋ)數(ㄕㄨˋ)要(ㄧㄠˋ)用(ㄩㄥˋ) Those！",
+      "explanation": "Those jackets are blue."
+    },
+    {
+      "id": "u3_q1_10",
+      "module": "3B",
+      "type": "single",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "___ hat far away on the chair is pink.",
+      "options": [
+        "That",
+        "Those",
+        "These",
+        "This"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "Far + singular = That!",
+      "zhHint": "遠(ㄩㄢˇ)的(˙ㄉㄜ)單(ㄉㄢ)數(ㄕㄨˋ)要(ㄧㄠˋ)用(ㄩㄥˋ) That！",
+      "explanation": "That hat is pink."
+    },
+    {
+      "id": "u3_q1_11",
+      "module": "3C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_ONLY_NOUN",
+      "category": "Grammar",
+      "prompt": "What color ___ your glasses?",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "does"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "'glasses' is plural-only -> ALWAYS use are!",
+      "zhHint": "glasses 永(ㄩㄥˇ)遠(ㄩㄢˇ)是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，要(ㄧㄠˋ)用(ㄩㄥˋ) are！",
+      "explanation": "What color are your glasses?"
+    },
+    {
+      "id": "u3_q1_12",
+      "module": "3C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_ONLY_NOUN",
+      "category": "Grammar",
+      "prompt": "Her socks ___ green.",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "has"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "'socks' is plural -> are!",
+      "zhHint": "socks 有(ㄧㄡˇ)兩(ㄌㄧㄤˇ)隻(ㄓ)是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，要(ㄧㄠˋ)用(ㄩㄥˋ) are！",
+      "explanation": "Her socks are green."
+    },
+    {
+      "id": "u3_q1_13",
+      "module": "3C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_ONLY_NOUN",
+      "category": "Grammar",
+      "prompt": "I have ___ of new shoes.",
+      "options": [
+        "a",
+        "a pair",
+        "two pair",
+        "an pair"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "One pair = a pair of.",
+      "zhHint": "一(ㄧˋ)雙(ㄕㄨㄤ)新(ㄒㄧㄣ)鞋(ㄒㄧㄝˊ)是(ㄕˋ) a pair of new shoes！",
+      "explanation": "a pair of new shoes."
+    },
+    {
+      "id": "u3_q1_14",
+      "module": "3C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_ONLY_NOUN",
+      "category": "Grammar",
+      "prompt": "She has three ___ of glasses.",
+      "options": [
+        "pair",
+        "pairs",
+        "a pair",
+        "paired"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Three (plural) -> pairs!",
+      "zhHint": "三(ㄙㄢ)副(ㄈㄨˋ)要(ㄧㄠˋ)加(ㄐㄧㄚ) s：three pairs of！",
+      "explanation": "three pairs of glasses."
+    },
+    {
+      "id": "u3_q1_15",
+      "module": "3C",
+      "type": "single",
+      "weakSpotTag": "COMMA_BUT_TRAP",
+      "category": "Grammar",
+      "prompt": "This coat is clean___ that coat is dirty.",
+      "options": [
+        " but",
+        ", but",
+        "but,",
+        ", and"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Opposite ideas -> comma BEFORE 'but'!",
+      "zhHint": "表(ㄅㄧㄠˇ)示(ㄕˋ)相(ㄒㄧㄤ)反(ㄈㄢˇ)用(ㄩㄥˋ) but，且(ㄑㄧㄝˇ)前(ㄑㄧㄢˊ)面(ㄇㄧㄢˋ)要(ㄧㄠˋ)加(ㄐㄧㄚ)逗(ㄉㄡˋ)號(ㄏㄠˋ)！",
+      "explanation": ", but."
+    },
+    {
+      "id": "u3_q1_16",
+      "module": "3D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_A_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word has a DIFFERENT vowel sound? (weigh / black / cake)",
+      "options": [
+        "weigh",
+        "black",
+        "cake",
+        "(all same)"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "weigh & cake = Long A; black = Short A!",
+      "zhHint": "weigh 和(ㄏㄢˋ) cake 是(ㄕˋ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) A，black 是(ㄕˋ)短(ㄉㄨㄢˇ)母(ㄇㄨˇ)音(ㄧㄣ) A！",
+      "explanation": "black (Short A)."
+    },
+    {
+      "id": "u3_q1_17",
+      "module": "3D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_A_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word has a DIFFERENT vowel sound? (hand / fan / rain)",
+      "options": [
+        "hand",
+        "fan",
+        "rain",
+        "(all same)"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "hand & fan = Short A; rain = Long A!",
+      "zhHint": "hand 和(ㄏㄢˋ) fan 是(ㄕˋ)短(ㄉㄨㄢˇ) A，rain 是(ㄕˋ)長(ㄔㄤˊ) A！",
+      "explanation": "rain (Long A)."
+    },
+    {
+      "id": "u3_q1_18",
+      "module": "3D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_A_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word has a DIFFERENT vowel sound? (hat / hay / sleigh)",
+      "options": [
+        "hat",
+        "hay",
+        "sleigh",
+        "(all same)"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "hay & sleigh = Long A; hat = Short A!",
+      "zhHint": "hay 和(ㄏㄢˋ) sleigh 是(ㄕˋ)長(ㄔㄤˊ) A，hat 是(ㄕˋ)短(ㄉㄨㄢˇ) A！",
+      "explanation": "hat (Short A)."
+    },
+    {
+      "id": "u3_q1_19",
+      "module": "3D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Which word starts with the 3-letter blend 'str-'?",
+      "options": [
+        "spray",
+        "string",
+        "scrub",
+        "squid"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Look for s-t-r at the start.",
+      "zhHint": "找(ㄓㄠˇ) str 開(ㄎㄞ)頭(ㄊㄡˊ)的(˙ㄉㄜ)字(ㄗˋ) string！",
+      "explanation": "string (str-)."
+    },
+    {
+      "id": "u3_q1_20",
+      "module": "3D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Which word ends with the blend '-nk'?",
+      "options": [
+        "pond",
+        "plant",
+        "skunk",
+        "lamp"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Look for -nk at the end.",
+      "zhHint": "找(ㄓㄠˇ) nk 結(ㄐㄧㄝˊ)尾(ㄨㄟˇ)的(˙ㄉㄜ) skunk！",
+      "explanation": "skunk (-nk)."
+    }
+  ],
+  "quiz2": [
+    {
+      "id": "u3_q2_1",
+      "module": "3C",
+      "type": "multi",
+      "weakSpotTag": "PLURAL_ONLY_NOUN",
+      "category": "Grammar",
+      "prompt": "Select ALL plural-only clothing nouns that ALWAYS take 'are':",
+      "options": [
+        "pants",
+        "skirt",
+        "glasses",
+        "shorts"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "enHint": "Two-legged or paired items are plural-only!",
+      "zhHint": "成(ㄔㄥˊ)雙(ㄕㄨㄤ)成(ㄔㄥˊ)對(ㄉㄨㄟˋ)的(˙ㄉㄜ)衣(ㄧ)物(ㄨˋ)永(ㄩㄥˇ)遠(ㄩㄢˇ)是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)！",
+      "explanation": "pants, glasses, and shorts are plural-only; skirt is singular."
+    },
+    {
+      "id": "u3_q2_2",
+      "module": "3D",
+      "type": "multi",
+      "weakSpotTag": "LONG_SHORT_A_TRAP",
+      "category": "Phonics",
+      "prompt": "Select ALL words with the LONG A sound (/eɪ/):",
+      "options": [
+        "cape",
+        "cap",
+        "sleigh",
+        "rain"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "enHint": "Long A patterns: a-e, ai, ay, eigh.",
+      "zhHint": "找(ㄓㄠˇ)出(ㄔㄨ)長(ㄔㄤˊ)母(ㄇㄨˇ)音(ㄧㄣ) A（a-e, ai, ay, eigh）！",
+      "explanation": "cape, sleigh, and rain are Long A; cap is Short A."
+    },
+    {
+      "id": "u3_q2_3",
+      "module": "3D",
+      "type": "multi",
+      "weakSpotTag": "LONG_SHORT_A_TRAP",
+      "category": "Phonics",
+      "prompt": "Select the TWO rhyming words from this group:",
+      "options": [
+        "train",
+        "pan",
+        "game",
+        "brain"
+      ],
+      "answers": [
+        0,
+        3
+      ],
+      "enHint": "Rhyming words end with the exact same sound (-ain)!",
+      "zhHint": "押(ㄧㄚ)韻(ㄩㄣˋ)字(ㄗˋ)字(ㄗˋ)尾(ㄨㄟˇ)發(ㄈㄚ)音(ㄧㄣ)要(ㄧㄠˋ)完(ㄨㄢˊ)全(ㄑㄩㄢˊ)相(ㄒㄧㄤ)同(ㄊㄨㄥˊ)！",
+      "explanation": "train and brain rhyme (-ain)."
+    },
+    {
+      "id": "u3_q2_4",
+      "module": "3D",
+      "type": "multi",
+      "weakSpotTag": "LONG_SHORT_A_TRAP",
+      "category": "Phonics",
+      "prompt": "Select the TWO rhyming words from this group:",
+      "options": [
+        "lake",
+        "rake",
+        "rack",
+        "rat"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "enHint": "Look for the -ake rime!",
+      "zhHint": "lake 和(ㄏㄢˋ) rake 都(ㄉㄡ)押(ㄧㄚ) -ake 韻(ㄩㄣˋ)！",
+      "explanation": "lake and rake rhyme (-ake)."
+    },
+    {
+      "id": "u3_q2_5",
+      "module": "3B",
+      "type": "multi",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "Select ALL 100% grammatically correct sentences:",
+      "options": [
+        "This dress is pretty.",
+        "These pants are blue.",
+        "That shoes are clean.",
+        "Those hats are new."
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "enHint": "Check singular (this/that + is) vs. plural (these/those + are).",
+      "zhHint": "shoes 是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，不(ㄅㄨˋ)能(ㄋㄥˊ)配(ㄆㄟˋ)單(ㄉㄢ)數(ㄕㄨˋ) That！",
+      "explanation": "Only 'That shoes are clean' is wrong."
+    },
+    {
+      "id": "u3_q2_6",
+      "module": "3A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "My T-shirt was dirty, so Mom washed it. Now it is ___!",
+      "options": [
+        "old",
+        "clean",
+        "ugly",
+        "short"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Washed = clean!",
+      "zhHint": "洗(ㄒㄧˇ)乾(ㄍㄢ)淨(ㄐㄧㄥˋ)就(ㄐㄧㄡˋ)變(ㄅㄧㄢˋ)成(ㄔㄥˊ) clean！",
+      "explanation": "clean."
+    },
+    {
+      "id": "u3_q2_7",
+      "module": "3A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Look at the two sentences: 'Are your pants old? No, ___.'",
+      "options": [
+        "it is new",
+        "they are new",
+        "it are new",
+        "they is new"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "'pants' is plural -> pronoun 'they' + 'are'!",
+      "zhHint": "pants 是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，代(ㄉㄞˋ)名(ㄇㄧㄥˊ)詞(ㄘˊ)要(ㄧㄠˋ)用(ㄩㄥˋ) they are！",
+      "explanation": "No, they are new."
+    },
+    {
+      "id": "u3_q2_8",
+      "module": "3A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which clothing word is SINGULAR?",
+      "options": [
+        "stockings",
+        "tights",
+        "jacket",
+        "socks"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Only one item, no -s!",
+      "zhHint": "jacket 是(ㄕˋ)單(ㄉㄢ)數(ㄕㄨˋ)名(ㄇㄧㄥˊ)詞(ㄘˊ)！",
+      "explanation": "jacket."
+    },
+    {
+      "id": "u3_q2_9",
+      "module": "3A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "What color is ___ dress? (singular, near)",
+      "options": [
+        "these",
+        "those",
+        "this",
+        "are"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "Near + singular = this.",
+      "zhHint": "單(ㄉㄢ)數(ㄕㄨˋ) dress 配(ㄆㄟˋ) this！",
+      "explanation": "this dress."
+    },
+    {
+      "id": "u3_q2_10",
+      "module": "3A",
+      "type": "single",
+      "weakSpotTag": "SPELLING_LETTER_SWAP",
+      "category": "Vocab",
+      "prompt": "Which pair are NOT plural-only?",
+      "options": [
+        "pants / shorts",
+        "socks / stockings",
+        "hat / skirt",
+        "glasses / tights"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "You can wear ONE hat or ONE skirt.",
+      "zhHint": "hat 和(ㄏㄢˋ) skirt 可(ㄎㄜˇ)以(ㄧˇ)只(ㄓˇ)有(ㄧㄡˇ)一(ㄧ)件(ㄐㄧㄢˋ)！",
+      "explanation": "hat / skirt."
+    },
+    {
+      "id": "u3_q2_11",
+      "module": "3B",
+      "type": "single",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "___ T-shirts over there ___ clean.",
+      "options": [
+        "This / is",
+        "That / is",
+        "These / are",
+        "Those / are"
+      ],
+      "answers": [
+        3
+      ],
+      "enHint": "Over there (far) + T-shirts (plural) = Those / are.",
+      "zhHint": "遠(ㄩㄢˇ)方(ㄈㄤ)複(ㄈㄨˋ)數(ㄕㄨˋ)用(ㄩㄥˋ) Those ... are！",
+      "explanation": "Those T-shirts over there are clean."
+    },
+    {
+      "id": "u3_q2_12",
+      "module": "3B",
+      "type": "single",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "___ coat right here ___ gray.",
+      "options": [
+        "This / is",
+        "These / are",
+        "That / is",
+        "Those / are"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "Right here (near) + coat (singular) = This / is.",
+      "zhHint": "近(ㄐㄧㄣˋ)處(ㄔㄨˋ)單(ㄉㄢ)數(ㄕㄨˋ)用(ㄩㄥˋ) This ... is！",
+      "explanation": "This coat right here is gray."
+    },
+    {
+      "id": "u3_q2_13",
+      "module": "3B",
+      "type": "single",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "Find the sentence with a MISTAKE:",
+      "options": [
+        "This apple is red.",
+        "These apples are red.",
+        "That apples are red.",
+        "Those apples are red."
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "'That' is singular and cannot go with 'apples'!",
+      "zhHint": "That 只(ㄓˇ)能(ㄋㄥˊ)配(ㄆㄟˋ)單(ㄉㄢ)數(ㄕㄨˋ)，不(ㄅㄨˋ)能(ㄋㄥˊ)配(ㄆㄟˋ) apples！",
+      "explanation": "'That apples' is wrong."
+    },
+    {
+      "id": "u3_q2_14",
+      "module": "3B",
+      "type": "single",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "___ shorts are too small for me!",
+      "options": [
+        "This",
+        "That",
+        "These",
+        "Is"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "'shorts' is always plural -> These (or Those)!",
+      "zhHint": "shorts 是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，不(ㄅㄨˋ)能(ㄋㄥˊ)用(ㄩㄥˋ) This 或(ㄏㄨㄛˋ) That！",
+      "explanation": "These shorts are..."
+    },
+    {
+      "id": "u3_q2_15",
+      "module": "3B",
+      "type": "single",
+      "weakSpotTag": "THIS_THAT_THESE_THOSE",
+      "category": "Grammar",
+      "prompt": "What color ___ that sweater? ___ is orange.",
+      "options": [
+        "are / They",
+        "is / It",
+        "is / They",
+        "are / It"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "'that sweater' is singular -> is / It.",
+      "zhHint": "單(ㄉㄢ)數(ㄕㄨˋ)毛(ㄇㄠˊ)衣(ㄧ)用(ㄩㄥˋ) is 和(ㄏㄢˋ) It！",
+      "explanation": "is / It."
+    },
+    {
+      "id": "u3_q2_16",
+      "module": "3C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_ONLY_NOUN",
+      "category": "Grammar",
+      "prompt": "Choose the ONLY correct sentence:",
+      "options": [
+        "I have a pants.",
+        "I have a pair of pants.",
+        "I have a pairs of pants.",
+        "I have pants is blue."
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Use 'a pair of' for plural-only nouns!",
+      "zhHint": "褲(ㄎㄨˋ)子(˙ㄗ)要(ㄧㄠˋ)說(ㄕㄨㄛ) a pair of pants！",
+      "explanation": "I have a pair of pants."
+    },
+    {
+      "id": "u3_q2_17",
+      "module": "3C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_ONLY_NOUN",
+      "category": "Grammar",
+      "prompt": "Ben has two ___ of clean ___.",
+      "options": [
+        "pair / sock",
+        "pairs / socks",
+        "pair / socks",
+        "pairs / sock"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "two -> pairs; socks is plural!",
+      "zhHint": "two 後(ㄏㄡˋ)面(ㄇㄧㄢˋ)用(ㄩㄥˋ) pairs，襪(ㄨㄚˋ)子(˙ㄗ)用(ㄩㄥˋ) socks！",
+      "explanation": "two pairs of clean socks."
+    },
+    {
+      "id": "u3_q2_18",
+      "module": "3C",
+      "type": "single",
+      "weakSpotTag": "COMMA_BUT_TRAP",
+      "category": "Grammar",
+      "prompt": "Choose the best sentence using ', but':",
+      "options": [
+        "My socks are white, but my shoes are white.",
+        "My socks are clean, but my shoes are dirty.",
+        "My socks are clean but, my shoes are dirty.",
+        "My socks are clean, my shoes are dirty."
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Comma BEFORE 'but' + opposite ideas (clean vs. dirty)!",
+      "zhHint": "逗(ㄉㄡˋ)號(ㄏㄠˋ)在(ㄗㄞˋ) but 前(ㄑㄧㄢˊ)面(ㄇㄧㄢˋ)，且(ㄑㄧㄝˇ)前(ㄑㄧㄢˊ)後(ㄏㄡˋ)句(ㄐㄩˋ)意(ㄧˋ)相(ㄒㄧㄤ)反(ㄈㄢˇ)！",
+      "explanation": "clean, but ... dirty."
+    },
+    {
+      "id": "u3_q2_19",
+      "module": "3C",
+      "type": "single",
+      "weakSpotTag": "PLURAL_ONLY_NOUN",
+      "category": "Grammar",
+      "prompt": "Are your stockings pink? Yes, ___.",
+      "options": [
+        "it is",
+        "they are",
+        "they're",
+        "it are"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "Plural 'stockings' -> 'they are' (no contraction in positive short answer!).",
+      "zhHint": "stockings 是(ㄕˋ)複(ㄈㄨˋ)數(ㄕㄨˋ)，肯(ㄎㄣˇ)定(ㄉㄧㄥˋ)簡(ㄐㄧㄢˇ)答(ㄉㄚˊ)用(ㄩㄥˋ) they are 不(ㄅㄨˋ)縮(ㄙㄨㄛ)寫(ㄒㄧㄝˇ)！",
+      "explanation": "Yes, they are."
+    },
+    {
+      "id": "u3_q2_20",
+      "module": "3C",
+      "type": "single",
+      "weakSpotTag": "COMMA_BUT_TRAP",
+      "category": "Grammar",
+      "prompt": "That jacket is old, ___ this jacket is ___.",
+      "options": [
+        "and / old",
+        "but / new",
+        "but / old",
+        "and / dirty"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "', but' signals the opposite of 'old' -> 'new'!",
+      "zhHint": "看(ㄎㄢˋ)到(ㄉㄠˋ) old 搭(ㄉㄚ)配(ㄆㄟˋ) but，後(ㄏㄡˋ)面(ㄇㄧㄢˋ)要(ㄧㄠˋ)填(ㄊㄧㄢˊ)相(ㄒㄧㄤ)反(ㄈㄢˇ)詞(ㄘˊ) new！",
+      "explanation": "but / new."
+    },
+    {
+      "id": "u3_q2_21",
+      "module": "3D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_A_TRAP",
+      "category": "Phonics",
+      "prompt": "Which two words rhyme? (rag, band, tag, tape)",
+      "options": [
+        "rag & tag",
+        "rag & tape",
+        "band & tag",
+        "band & tape"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "rag and tag both end in -ag!",
+      "zhHint": "rag 和(ㄏㄢˋ) tag 都(ㄉㄡ)押(ㄧㄚ) -ag 韻(ㄩㄣˋ)！",
+      "explanation": "rag & tag."
+    },
+    {
+      "id": "u3_q2_22",
+      "module": "3D",
+      "type": "single",
+      "weakSpotTag": "LONG_SHORT_A_TRAP",
+      "category": "Phonics",
+      "prompt": "Which word has the SHORT A sound?",
+      "options": [
+        "eight",
+        "hay",
+        "tape",
+        "am"
+      ],
+      "answers": [
+        3
+      ],
+      "enHint": "am = Short A /æ/.",
+      "zhHint": "am 是(ㄕˋ)短(ㄉㄨㄢˇ)母(ㄇㄨˇ)音(ㄧㄣ) A！",
+      "explanation": "am (Short A)."
+    },
+    {
+      "id": "u3_q2_23",
+      "module": "3D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Use water to ___ the little green ___.",
+      "options": [
+        "spray / sprout",
+        "scrub / squid",
+        "string / street",
+        "screw / squash"
+      ],
+      "answers": [
+        0
+      ],
+      "enHint": "spray (spr-) and sprout (spr-)!",
+      "zhHint": "噴(ㄆㄣ)水(ㄕㄨㄟˇ) spray、嫩(ㄋㄣˋ)芽(ㄧㄚˊ) sprout，都(ㄉㄡ)是(ㄕˋ) spr 開(ㄎㄞ)頭(ㄊㄡˊ)！",
+      "explanation": "spray / sprout."
+    },
+    {
+      "id": "u3_q2_24",
+      "module": "3D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Put a ___ on the letter and turn on the ___.",
+      "options": [
+        "pond / sand",
+        "stamp / lamp",
+        "tank / tent",
+        "plant / skunk"
+      ],
+      "answers": [
+        1
+      ],
+      "enHint": "stamp (-mp) and lamp (-mp)!",
+      "zhHint": "郵(ㄧㄡˊ)票(ㄆㄧㄠˋ) stamp、檯(ㄊㄞˊ)燈(ㄉㄥ) lamp，都(ㄉㄡ)是(ㄕˋ) -mp 結(ㄐㄧㄝˊ)尾(ㄨㄟˇ)！",
+      "explanation": "stamp / lamp."
+    },
+    {
+      "id": "u3_q2_25",
+      "module": "3D",
+      "type": "single",
+      "weakSpotTag": "CONSONANT_BLENDS",
+      "category": "Phonics",
+      "prompt": "Which word starts with the same 3-letter blend as 'squid'?",
+      "options": [
+        "scrub",
+        "street",
+        "squash",
+        "spray"
+      ],
+      "answers": [
+        2
+      ],
+      "enHint": "squ- in squid and squash!",
+      "zhHint": "squid 和(ㄏㄢˋ) squash 都(ㄉㄡ)是(ㄕˋ) squ 開(ㄎㄞ)頭(ㄊㄡˊ)！",
+      "explanation": "squash (squ-)."
+    }
+  ]
+}
