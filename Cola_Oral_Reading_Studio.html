@@ -398,6 +398,104 @@
     50% { opacity: 0.55; }
   }
   .pulse-dot { animation: pulseGlow 1.1s infinite; }
+  /* Chunk 1.3: Unmistakable Live Recording Indicator & Mic Meter */
+  .rec-panel.is-recording {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16);
+  }
+  .btn.danger.is-recording {
+    background: var(--rose);
+    color: #fff;
+    border-color: #9f1239;
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.25);
+    animation: pulseGlow 1.1s infinite;
+  }
+  .rec-live-banner {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #fff1f2;
+    border: 2px solid var(--rose);
+    color: #9f1239;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .rec-live-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+  .rec-live-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #e11d48;
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.28);
+    animation: recDotPulse 0.9s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes recDotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.22); opacity: 0.5; }
+  }
+  .rec-live-timer {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e11d48;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .mic-meter-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mic-meter-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #be123c;
+  }
+  .mic-meter {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 26px;
+    padding: 3px 6px;
+    border-radius: 8px;
+    background: #ffe4e6;
+    border: 1px solid #fda4af;
+  }
+  .mic-bar {
+    width: 5px;
+    height: 4px;
+    border-radius: 3px;
+    background: #e11d48;
+    transition: height 60ms linear, background-color 120ms linear;
+  }
+  .mic-bar.active { background: #16a34a; }
+  .mic-bar.loud { background: #e11d48; }
+  .rec-err-banner {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fef2f2;
+    border: 2px solid #dc2626;
+    color: #991b1b;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.65;
+  }
   .take-meta {
     display: flex;
     flex-wrap: wrap;
@@ -626,7 +724,7 @@
       <div id="sentenceList"></div>
 
       <!-- Multi-Recording Progress Panel (Read-Aloud, Max 5 per Passage) -->
-      <div class="rec-panel">
+      <div class="rec-panel" id="recPanelRead">
         <div class="row-between">
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button type="button" class="btn danger" id="btnRecRead" onclick="toggleRecord('read')">🎙️ Record New Take (<span data-zh="錄(ㄌㄨˋ)新(ㄒㄧㄣ)版(ㄅㄢˇ)本(ㄅㄣˇ)"></span>)</button>
@@ -637,6 +735,22 @@
             <span class="badge" id="recStatusRead">Ready • 00:00</span>
           </div>
         </div>
+        <div class="rec-live-banner hidden" id="recLiveBannerRead" role="status" aria-live="polite">
+          <div class="rec-live-left">
+            <span class="rec-live-dot" aria-hidden="true"></span>
+            <span id="recLiveLabelRead">REC • <span data-zh="正(ㄓㄥˋ)在(ㄗㄞˋ)錄(ㄌㄨˋ)音(ㄧㄣ)中(ㄓㄨㄥ)…請(ㄑㄧㄥˇ)大(ㄉㄚˋ)聲(ㄕㄥ)唸(ㄋㄧㄢˋ)！"></span></span>
+            <span class="rec-live-timer" id="recLiveTimerRead">00:00</span>
+          </div>
+          <div class="mic-meter-wrap">
+            <span class="mic-meter-label">🎤 <span data-zh="音(ㄧㄣ)量(ㄌㄧㄤˋ)"></span></span>
+            <div class="mic-meter" id="micMeterRead" aria-label="Live microphone level">
+              <span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span>
+              <span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span>
+              <span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span>
+            </div>
+          </div>
+        </div>
+        <div class="rec-err-banner hidden" id="recErrWarnRead" role="alert"></div>
         <div class="cap-warning hidden" id="capWarnRead">
           🔒 Full (5 / 5)! Please delete 1 old recording below before recording a new take. (<span data-zh="已(ㄧˇ)滿(ㄇㄢˇ)五(ㄨˇ)筆(ㄅㄧˇ)，請(ㄑㄧㄥˇ)先(ㄒㄧㄢ)刪(ㄕㄢ)除(ㄔㄨˊ)一(ㄧ)筆(ㄅㄧˇ)舊(ㄐㄧㄡˋ)錄(ㄌㄨˋ)音(ㄧㄣ)再(ㄗㄞˋ)錄(ㄌㄨˋ)！"></span>)
         </div>
@@ -695,7 +809,7 @@
       <div class="speech-box" id="assembledSpeech"></div>
 
       <!-- Multi-Recording Progress Panel (Oral Speech, Max 5 Takes) -->
-      <div class="rec-panel">
+      <div class="rec-panel" id="recPanelOral">
         <div class="row-between">
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button type="button" class="btn primary" onclick="playFullSpeech()">🔊 Listen to My Speech (<span data-zh="聽(ㄊㄧㄥ)範(ㄈㄢˋ)讀(ㄉㄨˊ)"></span>)</button>
@@ -707,6 +821,22 @@
             <span class="badge" id="recStatusOral">Timer • 00:00</span>
           </div>
         </div>
+        <div class="rec-live-banner hidden" id="recLiveBannerOral" role="status" aria-live="polite">
+          <div class="rec-live-left">
+            <span class="rec-live-dot" aria-hidden="true"></span>
+            <span id="recLiveLabelOral">REC • <span data-zh="正(ㄓㄥˋ)在(ㄗㄞˋ)錄(ㄌㄨˋ)音(ㄧㄣ)中(ㄓㄨㄥ)…請(ㄑㄧㄥˇ)大(ㄉㄚˋ)聲(ㄕㄥ)講(ㄐㄧㄤˇ)！"></span></span>
+            <span class="rec-live-timer" id="recLiveTimerOral">00:00</span>
+          </div>
+          <div class="mic-meter-wrap">
+            <span class="mic-meter-label">🎤 <span data-zh="音(ㄧㄣ)量(ㄌㄧㄤˋ)"></span></span>
+            <div class="mic-meter" id="micMeterOral" aria-label="Live microphone level">
+              <span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span>
+              <span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span>
+              <span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span><span class="mic-bar"></span>
+            </div>
+          </div>
+        </div>
+        <div class="rec-err-banner hidden" id="recErrWarnOral" role="alert"></div>
         <div class="cap-warning hidden" id="capWarnOral">
           🔒 Full (5 / 5)! Please delete 1 old recording below before recording a new take. (<span data-zh="已(ㄧˇ)滿(ㄇㄢˇ)五(ㄨˇ)筆(ㄅㄧˇ)，請(ㄑㄧㄥˇ)先(ㄒㄧㄢ)刪(ㄕㄢ)除(ㄔㄨˊ)一(ㄧ)筆(ㄅㄧˇ)舊(ㄐㄧㄡˋ)錄(ㄌㄨˋ)音(ㄧㄣ)再(ㄗㄞˋ)錄(ㄌㄨˋ)！"></span>)
         </div>
@@ -1487,24 +1617,125 @@
     showToast('🗑️ Removed local passage.');
   }
 
-  // ===== 6. Real Browser MediaRecorder (Saves to IndexedDB, Hard Cap 5) =====
+  // ===== 6. Real Browser MediaRecorder (Saves to IndexedDB, Hard Cap 5, Chunk 1.3 Live REC UX) =====
   const recControllers = {
-    read: { active: false, recorder: null, chunks: [], sec: 0, timer: null },
-    oral: { active: false, recorder: null, chunks: [], sec: 0, timer: null }
+    read: { active: false, starting: false, recorder: null, chunks: [], sec: 0, timer: null, audioCtx: null, rafId: null },
+    oral: { active: false, starting: false, recorder: null, chunks: [], sec: 0, timer: null, audioCtx: null, rafId: null }
   };
   function pickRecorderMime() {
     if (typeof MediaRecorder === 'undefined') return '';
     return ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
   }
+  function getRecUi(kind) {
+    const isRead = kind === 'read';
+    return {
+      isRead,
+      panel: document.getElementById(isRead ? 'recPanelRead' : 'recPanelOral'),
+      btn: document.getElementById(isRead ? 'btnRecRead' : 'btnRecOral'),
+      badge: document.getElementById(isRead ? 'recStatusRead' : 'recStatusOral'),
+      liveBanner: document.getElementById(isRead ? 'recLiveBannerRead' : 'recLiveBannerOral'),
+      liveTimer: document.getElementById(isRead ? 'recLiveTimerRead' : 'recLiveTimerOral'),
+      meter: document.getElementById(isRead ? 'micMeterRead' : 'micMeterOral'),
+      errWarn: document.getElementById(isRead ? 'recErrWarnRead' : 'recErrWarnOral')
+    };
+  }
+  function clearRecError(kind) {
+    const ui = getRecUi(kind);
+    if (ui.errWarn) { ui.errWarn.classList.add('hidden'); ui.errWarn.innerHTML = ''; }
+  }
+  function showRecError(kind, enMsg, zhMsg) {
+    const ui = getRecUi(kind);
+    if (ui.errWarn) {
+      ui.errWarn.innerHTML = `⚠️ <strong>${escapeHtml(enMsg)}</strong><br>${zhuyinHtml(zhMsg)}`;
+      ui.errWarn.classList.remove('hidden');
+    }
+    if (ui.badge) ui.badge.textContent = '⚠️ Mic Not Active';
+    showToast('⚠️ ' + enMsg);
+  }
+  function resetMicBars(meterEl) {
+    if (!meterEl) return;
+    meterEl.querySelectorAll('.mic-bar').forEach(b => {
+      b.style.height = '4px';
+      b.classList.remove('active', 'loud');
+    });
+  }
+  function stopMicMeter(kind) {
+    const st = recControllers[kind];
+    const ui = getRecUi(kind);
+    if (st.rafId) { cancelAnimationFrame(st.rafId); st.rafId = null; }
+    if (st.audioCtx) { try { st.audioCtx.close(); } catch (e) {} st.audioCtx = null; }
+    resetMicBars(ui.meter);
+    if (ui.liveBanner) ui.liveBanner.classList.add('hidden');
+    if (ui.panel) ui.panel.classList.remove('is-recording');
+    if (ui.btn) ui.btn.classList.remove('is-recording');
+  }
+  function startMicMeter(kind, stream) {
+    const st = recControllers[kind];
+    const ui = getRecUi(kind);
+    if (!ui.meter) return;
+    const bars = Array.from(ui.meter.querySelectorAll('.mic-bar'));
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx || !stream) {
+      let tick = 0;
+      const fallbackLoop = () => {
+        if (!st.active) return;
+        tick++;
+        bars.forEach((b, i) => {
+          const h = 5 + Math.round((Math.sin(tick * 0.25 + i * 0.7) + 1) * 7);
+          b.style.height = h + 'px';
+          b.classList.toggle('active', h >= 9);
+        });
+        st.rafId = requestAnimationFrame(fallbackLoop);
+      };
+      st.rafId = requestAnimationFrame(fallbackLoop);
+      return;
+    }
+    try {
+      const ctx = new AudioCtx();
+      if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(() => {});
+      const src = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.65;
+      src.connect(analyser);
+      st.audioCtx = ctx;
+      const data = new Uint8Array(analyser.fftSize);
+      const loop = () => {
+        if (!st.active) return;
+        analyser.getByteTimeDomainData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) {
+          const v = (data[i] - 128) / 128;
+          sum += v * v;
+        }
+        const rms = Math.sqrt(sum / data.length);
+        const level = Math.min(1, rms * 5.2);
+        const litCount = Math.max(1, Math.round(level * bars.length));
+        bars.forEach((b, idx) => {
+          const isLit = idx < litCount;
+          const h = isLit ? Math.min(20, 6 + Math.round((idx + 1) * 1.15 + level * 6)) : 4;
+          b.style.height = h + 'px';
+          b.classList.toggle('active', isLit && idx < 9);
+          b.classList.toggle('loud', isLit && idx >= 9);
+        });
+        st.rafId = requestAnimationFrame(loop);
+      };
+      st.rafId = requestAnimationFrame(loop);
+    } catch (e) {
+      // Fallback: keep recording even if Web Audio analyser fails
+    }
+  }
   async function toggleRecord(kind) {
     const st = recControllers[kind];
-    const isRead = kind === 'read';
-    const btn = document.getElementById(isRead ? 'btnRecRead' : 'btnRecOral');
-    const badge = document.getElementById(isRead ? 'recStatusRead' : 'recStatusOral');
+    const ui = getRecUi(kind);
+    const { isRead, panel, btn, badge, liveBanner, liveTimer } = ui;
+
+    if (st.starting) return;
 
     if (st.active) {
       st.active = false;
       clearInterval(st.timer);
+      stopMicMeter(kind);
       if (st.recorder && st.recorder.state !== 'inactive') { try { st.recorder.stop(); } catch (e) {} }
       btn.innerHTML = isRead
         ? `🎙️ Record New Take (${zhuyinHtml('錄(ㄌㄨˋ)新(ㄒㄧㄣ)版(ㄅㄢˇ)本(ㄅㄣˇ)')})`
@@ -1517,37 +1748,80 @@
       return;
     }
 
+    clearRecError(kind);
     stopAllAudioAndTimers();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-      showToast('⚠️ Microphone recording requires HTTPS / iPad Safari permission.');
+      showRecError(
+        kind,
+        'Microphone recording is unavailable in this browser.',
+        '無(ㄨˊ)法(ㄈㄚˇ)啟(ㄑㄧˇ)動(ㄉㄨㄥˋ)錄(ㄌㄨˋ)音(ㄧㄣ)！請(ㄑㄧㄥˇ)使(ㄕˇ)用(ㄩㄥˋ) iPad Safari 並(ㄅㄧㄥˋ)確(ㄑㄩㄝˋ)認(ㄖㄣˋ)網(ㄨㄤˇ)址(ㄓˇ)為(ㄨㄟˊ) HTTPS。'
+      );
       return;
     }
 
+    st.starting = true;
+    badge.textContent = '⏳ Starting Mic...';
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mime = pickRecorderMime();
       const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-      st.recorder = rec; st.chunks = []; st.sec = 0; st.active = true;
+      st.recorder = rec; st.chunks = []; st.sec = 0; st.active = true; st.starting = false;
 
       rec.ondataavailable = e => { if (e.data && e.data.size > 0) st.chunks.push(e.data); };
+      rec.onerror = () => {
+        st.active = false;
+        clearInterval(st.timer);
+        stopMicMeter(kind);
+        stream.getTracks().forEach(t => t.stop());
+        showRecError(
+          kind,
+          'Recording stopped unexpectedly. Please try again.',
+          '錄(ㄌㄨˋ)音(ㄧㄣ)突(ㄊㄨˊ)然(ㄖㄢˊ)中(ㄓㄨㄥ)斷(ㄉㄨㄢˋ)，請(ㄑㄧㄥˇ)再(ㄗㄞˋ)按(ㄢˋ)一(ㄧ)次(ㄘˋ)重(ㄔㄨㄥˊ)錄(ㄌㄨˋ)！'
+        );
+      };
       rec.onstop = async () => {
         stream.getTracks().forEach(t => t.stop());
+        stopMicMeter(kind);
         const recMime = rec.mimeType || 'audio/mp4';
         const blob = new Blob(st.chunks, { type: recMime });
+        if (blob.size === 0) {
+          showRecError(
+            kind,
+            'No audio was captured. Check microphone permission and try again.',
+            '沒(ㄇㄟˊ)有(ㄧㄡˇ)錄(ㄌㄨˋ)到(ㄉㄠˋ)聲(ㄕㄥ)音(ㄧㄣ)！請(ㄑㄧㄥˇ)檢(ㄐㄧㄢˇ)查(ㄔㄚˊ)麥(ㄇㄞˋ)克(ㄎㄜˋ)風(ㄈㄥ)權(ㄑㄩㄢˊ)限(ㄒㄧㄢˋ)後(ㄏㄡˋ)再(ㄗㄞˋ)試(ㄕˋ)一(ㄧ)次(ㄘˋ)。'
+          );
+          return;
+        }
         await saveNewTakeRecord(kind, blob, st.sec, recMime);
         badge.textContent = `✅ Saved • ${formatDuration(st.sec)}`;
         showToast('✅ Saved to this iPad! Compare your takes below.');
       };
 
       rec.start();
-      btn.innerHTML = `⏹ Stop (${zhuyinHtml('停(ㄊㄧㄥˊ)止(ㄓˇ)錄(ㄌㄨˋ)音(ㄧㄣ)')})`;
+      if (panel) panel.classList.add('is-recording');
+      if (btn) {
+        btn.classList.add('is-recording');
+        btn.innerHTML = `⏹ Stop Recording (${zhuyinHtml('停(ㄊㄧㄥˊ)止(ㄓˇ)錄(ㄌㄨˋ)音(ㄧㄣ)')})`;
+      }
+      if (liveBanner) liveBanner.classList.remove('hidden');
+      if (liveTimer) liveTimer.textContent = '00:00';
       badge.textContent = '🔴 Recording • 00:00';
+      startMicMeter(kind, stream);
       st.timer = setInterval(() => {
         st.sec++;
-        badge.textContent = '🔴 Recording • ' + formatDuration(st.sec);
+        const fmt = formatDuration(st.sec);
+        badge.textContent = '🔴 Recording • ' + fmt;
+        if (liveTimer) liveTimer.textContent = fmt;
       }, 1000);
     } catch (err) {
-      showToast('⚠️ Mic permission denied. Allow Microphone in Safari settings.');
+      st.starting = false;
+      st.active = false;
+      stopMicMeter(kind);
+      showRecError(
+        kind,
+        'Microphone permission denied or no mic found. Allow Microphone in Safari Settings and tap again.',
+        '無(ㄨˊ)法(ㄈㄚˇ)開(ㄎㄞ)啟(ㄑㄧˇ)麥(ㄇㄞˋ)克(ㄎㄜˋ)風(ㄈㄥ)！請(ㄑㄧㄥˇ)在(ㄗㄞˋ) iPad Safari 網(ㄨㄤˇ)址(ㄓˇ)列(ㄌㄧㄝˋ)點(ㄉㄧㄢˇ)選(ㄒㄩㄢˇ)允(ㄩㄣˇ)許(ㄒㄩˇ)麥(ㄇㄞˋ)克(ㄎㄜˋ)風(ㄈㄥ)權(ㄑㄧㄥˇ)限(ㄒㄧㄢˋ)後(ㄏㄡˋ)再(ㄗㄞˋ)按(ㄢˋ)錄(ㄌㄨˋ)音(ㄧㄣ)。'
+      );
     }
   }
 
