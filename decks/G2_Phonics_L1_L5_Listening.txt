@@ -1,0 +1,143 @@
+[題號] Part A - Q1
+[題型] MC2
+[音檔台詞] strawberry
+[題目] Listen and choose the word with the SAME number of syllables. (聽音檔，選出音節數相同的字)
+[選項] umbrella, slide
+[正解] umbrella
+[解析] straw-ber-ry (3音節，str- blend) 與 um-brel-la (3音節) 相同；slide 只有 1 個音節。
+---
+[題號] Part A - Q2
+[題型] MC2
+[音檔台詞] scooter
+[題目] Listen and choose the word with the SAME number of syllables. (聽音檔，選出音節數相同的字)
+[選項] skates, spider
+[正解] spider
+[解析] scoo-ter (2音節，sc- s-blend) 與 spi-der (2音節，sp- s-blend) 相同；skates 只有 1 個音節。
+---
+[題號] Part A - Q3
+[題型] MC2
+[音檔台詞] squirrel
+[題目] Listen and choose the word with the SAME number of syllables. (聽音檔，選出音節數相同的字)
+[選項] squash, sweater
+[正解] sweater
+[解析] squir-rel (2音節，squ- 3-letter blend) 與 swea-ter (2音節，sw- s-blend) 相同；squash 是 1 音節。
+---
+[題號] Part A - Q4
+[題型] MC2
+[音檔台詞] playground
+[題目] Listen and choose the word with the SAME number of syllables. (聽音檔，選出音節數相同的字)
+[選項] princess, clock
+[正解] princess
+[解析] play-ground (2音節，pl- + gr- blends) 與 prin-cess (2音節，pr- blend) 相同；clock 是 1 音節。
+---
+[題號] Part A - Q5
+[題型] MC2
+[音檔台詞] dragonfly
+[題目] Listen and choose the word with the SAME number of syllables. (聽音檔，選出音節數相同的字)
+[選項] broom, broccoli
+[正解] broccoli
+[解析] dra-gon-fly (3音節，dr- + fl- blends) 與 broc-co-li (3音節，br- blend) 相同；broom 是 1 音節。
+---
+[題號] Part B - Q6
+[題型] PART_B
+[音檔台詞] spade
+[題目] Type the beginning letter and choose vowel or consonant. (聽音檔，輸入開頭字母並選出母音或子音)
+[選項] vowel, consonant
+[正解] s - consonant
+[解析] spade 以 s-blend (sp-) 開頭，開頭字母 s 是子音 (consonant)。
+---
+[題號] Part B - Q7
+[題型] PART_B
+[音檔台詞] ostrich
+[題目] Type the beginning letter and choose vowel or consonant. (聽音檔，輸入開頭字母並選出母音或子音)
+[選項] vowel, consonant
+[正解] o - vowel
+[解析] ostrich 以 o 開頭，a, e, i, o, u 皆為母音 (vowel)。
+---
+[題號] Part B - Q8
+[題型] PART_B
+[音檔台詞] scrub
+[題目] Type the beginning letter and choose vowel or consonant. (聽音檔，輸入開頭字母並選出母音或子音)
+[選項] vowel, consonant
+[正解] s - consonant
+[解析] scrub 是 Lesson 5 三字母子音群 scr-，開頭字母 s 是子音 (consonant)。
+---
+[題號] Part B - Q9
+[題型] PART_B
+[音檔台詞] acorn
+[題目] Type the beginning letter and choose vowel or consonant. (聽音檔，輸入開頭字母並選出母音或子音)
+[選項] vowel, consonant
+[正解] a - vowel
+[解析] acorn 以母音 a (Long A) 開頭，屬於母音 (vowel)。
+---
+[題號] Part B - Q10
+[題型] PART_B
+[音檔台詞] stool
+[題目] Type the beginning letter and choose vowel or consonant. (聽音檔，輸入開頭字母並選出母音或子音)
+[選項] vowel, consonant
+[正解] s - consonant
+[解析] stool 是 Lesson 4 s-blend (st-) 字彙，開頭字母 s 是子音 (consonant)。
+---
+[題號] Part C - Q11
+[題型] MC3
+[音檔台詞] screen
+[題目] Listen and choose the word with the SAME beginning blend. (聽音檔，選出相同開頭子音群的字)
+[選項] screw, spread, stream
+[正解] screw
+[解析] screen 與 screw 都是 Lesson 5 的 scr- 三字母子音群 (scr-een / scr-ew)。
+---
+[題號] Part C - Q12
+[題型] MC3
+[音檔台詞] springtime
+[題目] Listen and choose the word with the SAME beginning blend. (聽音檔，選出相同開頭子音群的字)
+[選項] scratch, sprint, strong
+[正解] sprint
+[解析] springtime 與 sprint 都是 Lesson 5 的 spr- 子音群 (spr-ing / spr-int)。
+---
+[題號] Part C - Q13
+[題型] MC3
+[音檔台詞] square
+[題目] Listen and choose the word with the SAME beginning blend. (聽音檔，選出相同開頭子音群的字)
+[選項] straw, scrub, squeeze
+[正解] squeeze
+[解析] square 與 squeeze 都是 Lesson 5 的 squ- 子音群 (squ-are / squ-eeze)。
+---
+[題號] Part C - Q14
+[題型] MC3
+[音檔台詞] snow
+[題目] Listen and choose the word with the SAME beginning blend. (聽音檔，選出相同開頭子音群的字)
+[選項] smile, snack, swan
+[正解] snack
+[解析] snow 與 snack 都是 Lesson 4 的 sn- s-blend (sn-ow / sn-ack)。
+---
+[題號] Part C - Q15
+[題型] MC3
+[音檔台詞] grape
+[題目] Listen and choose the word with the SAME beginning blend. (聽音檔，選出相同開頭子音群的字)
+[選項] crab, grass, plate
+[正解] grass
+[解析] grape 與 grass 都是 Lesson 2 的 gr- R-blend (gr-ape / gr-ass)。
+---
+[題號] Part D - Q16
+[題型] MC3
+[音檔台詞] Lucas sees a green frog and a white swan near the slide.
+[題目] Listen carefully. What color is the swan? (仔細聽句子，天鵝是什麼顏色？)
+[選項] green; white; black
+[正解] white
+[解析] 句子說 a green frog and a white swan，所以天鵝 (swan, sw-) 是白色 (white)。
+---
+[題號] Part D - Q17
+[題型] MC3
+[音檔台詞] Emma puts her skates on the wooden stool and smiles at her friend.
+[題目] Listen carefully. Where are Emma's skates? (仔細聽句子，溜冰鞋放在哪裡？)
+[選項] on the slide; on the wooden stool; on the grass
+[正解] on the wooden stool
+[解析] skates (sk-) 放在 wooden stool (st-) 上面。
+---
+[題號] Part D - Q18
+[題型] TF
+[音檔台詞] Owen sprays water on the little green sprout on the street.
+[題目] True or False: Owen sprays water on a big yellow squash. (是非題：Owen 噴水在黃色南瓜上嗎？)
+[選項] True, False
+[正解] False
+[解析] 音檔說的是 sprays water on the little green sprout (嫩芽 spr-)，不是 yellow squash (squ-)，所以是 False。
